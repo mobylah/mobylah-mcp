@@ -11,11 +11,9 @@
 
 The hosted product and the [JavaScript client](https://github.com/mobylah/mobylah-mcp/releases/tag/client-v0.1.0) have separate version numbers. See [all releases](https://github.com/mobylah/mobylah-mcp/releases).
 
-## Next target · Passes on Robinhood Chain testnet
+## Closed beta · [Passes 1.3](docs/releases/1.3-beta.md)
 
-A team wants to invite early holders to a limited beta. The agent prepares the terms. The owner chooses the token, snapshot block and minimum balance, then explicitly approves publication.
-
-The test for this milestone is two eligible wallets racing for the last seat. Exactly one gets in. A retry returns the existing invitation, and a server restart must preserve the limit. Balance checks, public claims and issuance are still planned.
+Try the guest Store with a sample balance. Invitations are limited to a single organizer and one scoped mobile check per eligible wallet. The next milestone is to confirm the full hosted claim flow with physical wallets and test token holders.
 
 ## Exploring
 

@@ -2,12 +2,15 @@
 // This client implements that subset. It never reconnects or retries a write.
 export const endpoint = 'https://mobylah.com/phone/mcp'
 const protocol = '2025-11-25'
+export const modern = '2026-07-28'
+const namespace = 'io.modelcontextprotocol/'
+const binding = 'com.mobylah/connection'
 
 export class PhoneError extends Error {}
 
 // Only surface known, actionable errors. A server response may contain phone data.
 function toolError(text) {
-  if (/Waiting for approval/.test(text)) return 'Approve the code in the phone first.'
+  if (/Waiting for (owner )?approval/.test(text)) return 'Approve the code in the phone first.'
   if (/owner has control|Control changed/.test(text)) return 'The owner took control. Stop and check the phone.'
   if (/Screen changed|current phone screen/.test(text)) return 'The screen changed. Read it again before acting.'
   if (/enable Store/.test(text)) return 'Enable Store in My phone and pair again.'
@@ -18,18 +21,30 @@ function toolError(text) {
 export class Mobylah {
   #fetch
   #session
+  #modern
   #nextId = 0
   #busy = false
   #active = false
 
-  constructor({ fetchImpl = globalThis.fetch } = {}) {
+  constructor({ fetchImpl = globalThis.fetch, protocolVersion = protocol } = {}) {
+    if (![protocol, modern].includes(protocolVersion)) throw new PhoneError('Unsupported MCP protocol.')
+    this.#modern = protocolVersion === modern
     this.#fetch = fetchImpl
   }
 
   async #request(method, body) {
     const headers = { Accept: 'application/json, text/event-stream' }
     if (body) headers['Content-Type'] = 'application/json'
-    if (this.#session) {
+    if (this.#modern) {
+      headers['MCP-Protocol-Version'] = modern
+      headers['Mcp-Method'] = body.method
+      if (body.method === 'tools/call') headers['Mcp-Name'] = body.params.name
+      body.params._meta = {
+        [namespace + 'clientCapabilities']: {},
+        [namespace + 'protocolVersion']: modern,
+        ...(this.#session ? { [binding]: this.#session } : {}),
+      }
+    } else if (this.#session) {
       headers['Mcp-Session-Id'] = this.#session
       headers['MCP-Protocol-Version'] = protocol
     }
@@ -63,6 +78,16 @@ export class Mobylah {
       if (data?.jsonrpc !== '2.0' || data.id !== id || data.error || !data.result) {
         throw new PhoneError('Invalid MCP reply. Check the phone before continuing.')
       }
+      if (this.#modern) {
+        if (data.result.resultType !== 'complete') throw new PhoneError('Expected a completed response.')
+        if (params.name === 'phone_pair' && !params.arguments.disconnect && !data.result.isError && !this.#session) {
+          const handle = data.result._meta?.[binding]
+          if (typeof handle !== 'string' || !/^mp_bound_[A-Za-z0-9_-]{43}$/.test(handle)) {
+            throw new PhoneError('Missing pairing metadata.')
+          }
+          this.#session = handle
+        }
+      }
       return data.result
     } finally {
       this.#busy = false
@@ -70,8 +95,16 @@ export class Mobylah {
   }
 
   async connect() {
-    if (this.#busy || this.#session) throw new PhoneError('This client already has a session.')
+    if (this.#busy || this.#session || this.#active) throw new PhoneError('This client already has a session.')
     try {
+      if (this.#modern) {
+        const info = await this.#rpc('server/discover', {})
+        if (!info.supportedVersions?.includes(modern) || !info.capabilities?.tools) {
+          throw new PhoneError('Incompatible phone server.')
+        }
+        this.#active = true
+        return info._meta?.[namespace + 'serverInfo']
+      }
       const info = await this.#rpc('initialize', {
         protocolVersion: protocol,
         capabilities: {},
@@ -125,10 +158,15 @@ export class Mobylah {
 
   async close() {
     if (this.#busy) throw new PhoneError('Wait for the previous call.')
-    if (!this.#session) return
     this.#active = false
+    if (!this.#session) return
     try {
-      await this.#request('DELETE')
+      if (this.#modern) {
+        const result = await this.#rpc('tools/call', { name: 'phone_pair', arguments: { disconnect: true } })
+        if (result.isError) throw new PhoneError('Check the pairing on your phone.')
+      } else {
+        await this.#request('DELETE')
+      }
     } finally {
       this.#session = undefined
     }

@@ -34,6 +34,6 @@ The approval window lasts up to two minutes. Approval allows this connection to 
 
 The initial request includes the draft. A second `campaign.draft` would create an additional one. For an uncertain result, inspect the original request before continuing. Request keys apply within a single connection.
 
-Passes currently stores draft terms. It does not check wallet balances, grant access, send invitations, reserve seats or submit on-chain transactions.
+The MCP example ends at a private draft. Anyone can try a sample in the [guest Store](https://mobylah.com/my-phone#store). The [1.3 beta](releases/1.3-beta.md) adds separate organizer-only invitations and one Mobile Check per successful claim.
 
 [Example code](../examples/passes.mjs) · [Tool reference](tools.md) · [Home](../README.md)

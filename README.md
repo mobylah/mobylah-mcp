@@ -60,7 +60,7 @@ Enter the code within three minutes and tell the agent to continue. Try tapping 
 
 - **Pixels** — Draw a cyan whale on a blank canvas and save it in Photos.
 - **Reader** — Look up Everest and K2, calculate the height difference and save both sources in Notes.
-- **Passes** — Ask the owner to approve a private invitation draft for Robinhood Chain holders. Passes saves drafts only, without checking balances or sending invitations.
+- **Passes** — Ask the owner to approve a private invitation draft for Robinhood Chain holders. Try the [guest Store](https://mobylah.com/my-phone#store) without a wallet. Only the organizer can open a [closed beta invitation](docs/releases/1.3-beta.md).
 
 [Copy a task](docs/connect.md) · [See the approval screen](docs/passes.md)
 
@@ -79,7 +79,7 @@ Use Node.js 24 or later from the repository root. Only the optional browser chec
 
 Each live example opens its own MCP session. Run these examples in a private terminal. The scripts use deterministic rules and need no model key.
 
-[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
+[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 beta](docs/releases/1.3-beta.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
 
 <details>
 <summary>Access, privacy and supported apps</summary>
