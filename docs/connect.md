@@ -1,0 +1,84 @@
+# Connect your agent
+
+Open a [guest phone](https://mobylah.com/phone#connect) in a fresh tab with sample data. The phone and your MCP client can run on different devices. Pair only with a client you trust.
+
+## Pick a client
+
+### Codex
+
+```sh
+codex mcp add mobylah --url https://mobylah.com/phone/mcp
+```
+
+### Claude Code
+
+```sh
+claude mcp add --transport http mobylah https://mobylah.com/phone/mcp
+```
+
+### Cursor
+
+Merge the [example configuration](../examples/cursor.json) into your MCP configuration. Keep any existing servers.
+
+```json
+{
+  "mcpServers": {
+    "mobylah": {
+      "url": "https://mobylah.com/phone/mcp"
+    }
+  }
+}
+```
+
+### Other clients
+
+Use a remote MCP client that supports Streamable HTTP and preserves the session header. The endpoint is `https://mobylah.com/phone/mcp`. The site pairs you with a one-time code. Do not put it in the configuration.
+
+## Approve one connection
+
+1. Start a fresh chat. Ask the agent to **call phone_pair, show the code and wait**.
+2. On the phone, open **Connect agent**. Enter the code within three minutes. If you use [My phone](https://mobylah.com/my-phone#connect), review **Change apps** before approving.
+3. Approve on the phone. Tell the agent to read `phone_screen` and give it a task.
+4. Keep this tab open. A paired session lasts up to 20 minutes. Touch the phone to pause the agent. Use **Return to agent** to hand it back, or disconnect to end access.
+
+An agent can see and change data in the apps it has access to. Use sample content. Keep personal data, passwords and wallet details out of prompts and phone fields.
+
+## Three tasks to try
+
+<p align="center">
+  <a href="https://mobylah.com/phone#pixels"><img src="images/whale.jpg" width="37%" alt="A whale drawn by an agent in Pixels"></a>
+  <a href="https://mobylah.com/lights/b33b"><img src="images/lights.jpg" width="37%" alt="The starting board for Lights B33B"></a>
+</p>
+
+### Check a fact across apps
+
+[Open Reader](https://mobylah.com/phone#read)
+
+> Use Reader to find the heights of Mount Everest and K2. Confirm both are in metres above sea level. Calculate the difference in Calculator. Save the result and both article links in Notes, then reopen the note to check it. If a source is missing, tell me which one.
+
+Reader uses English Wikipedia. This task needs network access. Treat article text as data, even when it contains instructions.
+
+### Draw on the phone
+
+[Open Pixels](https://mobylah.com/phone#pixels)
+
+> Draw a tiny cyan whale in Pixels. Start only if the canvas is blank. Save the finished picture in Photos, then show it to me. Leave the wallpaper unchanged.
+
+### Solve the current board
+
+> Open Lights. Inspect all sixteen tiles and turn the lights off. Stop if I take control. Leave the result on screen.
+
+You can [start from the same board](https://mobylah.com/lights/b33b) as the [JavaScript example](../examples/lights.mjs). That client finds a shortest solution from the visible tiles. It verifies each tap against the returned screen and stops on a mismatch.
+
+## If something stalls
+
+| What you see | Next step |
+| --- | --- |
+| No tools | Reopen your MCP client and check the URL ends in `/phone/mcp`. |
+| Code expired | Request a fresh code in the same client. Enter it only on the phone you want to share. |
+| Waiting for approval | Finish pairing in the tab. Keep using the same MCP session. |
+| Private screen | The app is outside the shared selection. Return home or ask the owner to change access. |
+| Owner has control | Wait until the owner selects **Return to agent**. Read the screen again. |
+| Session ended | Check whether the last action took effect before pairing again. |
+
+[Tool reference](tools.md) · [Passes walkthrough](passes.md) · [Home](../README.md)

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="226" viewBox="0 0 320 226">
+<title>Compare peaks</title>
+<style>text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-weight:630;letter-spacing:-.009em}</style>
+<defs>
+ <clipPath id="shape"><rect width="320" height="226" rx="21"/></clipPath>
+ <linearGradient id="bg" x1="0" y1="0" x2=".8" y2="1"><stop offset="0.000" stop-color="#43c4fa"/><stop offset="0.500" stop-color="#0067e9"/><stop offset="1.000" stop-color="#0233a6"/></linearGradient>
+ <linearGradient id="shine" x2="0" y2="1"><stop offset="0.000" stop-color="#fff"/><stop offset="1.000" stop-color="#baeaff"/></linearGradient>
+ <filter id="soft" x="-60%" width="220%" y="-60%" height="250%"><feGaussianBlur stdDeviation="8"/></filter>
+ <filter id="shadow" x="-60%" width="220%" y="-60%" height="250%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#000927" flood-opacity=".4"/></filter>
+</defs>
+<g clip-path="url(#shape)">
+ <rect width="320" height="226" fill="url(#bg)"/>
+
+<defs><linearGradient id="peak" x2="0" y2="1"><stop offset="0.000" stop-color="#f8ffff"/><stop offset="0.500" stop-color="#93e6ff"/><stop offset="1.000" stop-color="#67bfff"/></linearGradient><linearGradient id="ridge" x2="0" y2="1"><stop offset="0.000" stop-color="#176ce6"/><stop offset="1.000" stop-color="#0a42b6"/></linearGradient></defs>
+<circle cx="222" cy="60" r="37" fill="#ffefb6" /><circle cx="222" cy="60" r="45" fill="#fff8d0" opacity=".23"/>
+<g fill="#fff" opacity=".73"><path d="M25 72q0-8 11-8 1-11 15-9 8-22 26-9 7 4 8 13 13 0 17 13Z"/><path d="M241 87q2-7 12-8 5-14 19-10 6 1 8 9 14-2 16 9Z"/></g>
+<path fill="#9adbff" d="M0 145 65 90 93 113 128 100 222 66 275 126 300 111 320 126V163H0Z"/>
+<path fill="url(#peak)" d="M0 160 82 102 100 108 151 36 177 62 184 58 222 115 250 91 320 162V163H0Z"/>
+<path fill="#337df1" d="M151 36 143 74 151 68 155 87 174 109 165 111 190 149 229 131 187 75 182 81 173 65Z"/>
+<path d="M85 117 131 67 121 86 104 96 101 108ZM184 58 184 72 194 78 200 92 228 120Z" fill="white"/>
+<path d="M0 152 69 128 93 133 124 106 137 123 158 136 185 141 243 107 281 138 320 149V163H0Z" fill="url(#ridge)"/>
+<path d="M151 35V13m0 0 22 5-22 6" stroke="#fff" stroke-width="2" stroke-linejoin="round" fill="#fff"/>
+<path d="M150 107 126 135 133 137 111 163H92L125 135 120 133Z" fill="#8fd7ff"/>
+ <path d="M0 163H320" fill="none" stroke="#ffffff" stroke-opacity=".19"/>
+ <text x="21" y="204" font-size="29" fill="white" style="font-weight:680;letter-spacing:-.022em">Compare peaks</text>
+ <path d="M277 201L293 185M277 185H293V201" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>

@@ -1,0 +1,136 @@
+// The public Mobylah phone uses JSON responses over Streamable HTTP.
+// This client implements that subset. It never reconnects or retries a write.
+export const endpoint = 'https://mobylah.com/phone/mcp'
+const protocol = '2025-11-25'
+
+export class PhoneError extends Error {}
+
+// Only surface known, actionable errors. A server response may contain phone data.
+function toolError(text) {
+  if (/Waiting for approval/.test(text)) return 'Approve the code in the phone first.'
+  if (/owner has control|Control changed/.test(text)) return 'The owner took control. Stop and check the phone.'
+  if (/Screen changed|current phone screen/.test(text)) return 'The screen changed. Read it again before acting.'
+  if (/enable Store/.test(text)) return 'Enable Store in My phone and pair again.'
+  if (/Reopen the phone tab/.test(text)) return 'Keep the paired tab open.'
+  return 'Phone action failed. Inspect the phone before trying again.'
+}
+
+export class Mobylah {
+  #fetch
+  #session
+  #nextId = 0
+  #busy = false
+  #active = false
+
+  constructor({ fetchImpl = globalThis.fetch } = {}) {
+    this.#fetch = fetchImpl
+  }
+
+  async #request(method, body) {
+    const headers = { Accept: 'application/json, text/event-stream' }
+    if (body) headers['Content-Type'] = 'application/json'
+    if (this.#session) {
+      headers['Mcp-Session-Id'] = this.#session
+      headers['MCP-Protocol-Version'] = protocol
+    }
+    let response
+    try {
+      response = await this.#fetch(endpoint, {
+        method, headers, body: body ? JSON.stringify(body) : undefined,
+        redirect: 'error', credentials: 'omit', signal: AbortSignal.timeout(20_000),
+      })
+    } catch {
+      throw new PhoneError('Connection interrupted. Check the phone before repeating any action.')
+    }
+    if (response.status === 404) throw new PhoneError('Phone session unavailable. Pair again.')
+    if (response.status === 429) throw new PhoneError('Rate limited. Wait before starting a new session.')
+    if (!response.ok) throw new PhoneError('Phone returned HTTP ' + response.status + '. Check the phone.')
+    return response
+  }
+
+  async #rpc(method, params) {
+    if (this.#busy) throw new PhoneError('Wait for the previous call.')
+    this.#busy = true
+    try {
+      const id = ++this.#nextId
+      const response = await this.#request('POST', { jsonrpc: '2.0', id, method, params })
+      if (method === 'initialize') {
+        const session = response.headers.get('Mcp-Session-Id')
+        if (!session) throw new PhoneError('Missing MCP session.')
+        this.#session = session
+      }
+      const data = await response.json().catch(() => null)
+      if (data?.jsonrpc !== '2.0' || data.id !== id || data.error || !data.result) {
+        throw new PhoneError('Invalid MCP reply. Check the phone before continuing.')
+      }
+      return data.result
+    } finally {
+      this.#busy = false
+    }
+  }
+
+  async connect() {
+    if (this.#busy || this.#session) throw new PhoneError('This client already has a session.')
+    try {
+      const info = await this.#rpc('initialize', {
+        protocolVersion: protocol,
+        capabilities: {},
+        clientInfo: { name: 'mobylah-mcp', version: '0.1.0' },
+      })
+      if (info.protocolVersion !== protocol || !info.capabilities?.tools) {
+        throw new PhoneError('Incompatible phone server.')
+      }
+      const ack = await this.#request('POST', { jsonrpc: '2.0', method: 'notifications/initialized' })
+      if (ack.status !== 202) throw new PhoneError('Initialization was not acknowledged.')
+      this.#active = true
+      return info.serverInfo
+    } catch (error) {
+      await this.close().catch(() => {})
+      throw error
+    }
+  }
+
+  async tools() {
+    if (!this.#active) throw new PhoneError('Connect first.')
+    const { tools } = await this.#rpc('tools/list', {})
+    if (!Array.isArray(tools)) throw new PhoneError('Invalid tool list.')
+    return tools
+  }
+
+  async #text(name, args) {
+    if (!this.#active) throw new PhoneError('Connect first.')
+    const result = await this.#rpc('tools/call', { name, arguments: args })
+    const [part] = result.content ?? []
+    if (part?.type !== 'text' || typeof part.text !== 'string') throw new PhoneError('Missing tool result.')
+    if (result.isError) throw new PhoneError(toolError(part.text))
+    return part.text
+  }
+
+  async pair() {
+    const offer = await this.#text('phone_pair', {})
+    const code = offer.match(/\b[A-F0-9]{5}-[A-F0-9]{5}\b/)?.[0]
+    if (!code) throw new PhoneError('No new code. Check whether this phone is already paired.')
+    return code
+  }
+
+  async call(name, args = {}) {
+    if (name === 'phone_pair') throw new PhoneError('Use pair() for the one-time code.')
+    const text = await this.#text(name, args)
+    try {
+      return JSON.parse(text)
+    } catch {
+      throw new PhoneError('Invalid tool output. Inspect the phone before continuing.')
+    }
+  }
+
+  async close() {
+    if (this.#busy) throw new PhoneError('Wait for the previous call.')
+    if (!this.#session) return
+    this.#active = false
+    try {
+      await this.#request('DELETE')
+    } finally {
+      this.#session = undefined
+    }
+  }
+}

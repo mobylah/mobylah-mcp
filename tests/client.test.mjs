@@ -1,0 +1,97 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { Mobylah, endpoint, PhoneError } from '../src/client.mjs'
+import tools from '../docs/tools.json' with { type: 'json' }
+
+const sampleCode = ['ABCDE', '12345'].join('-')
+
+function session(reply, version = '2025-11-25') {
+  const requests = []
+  const client = new Mobylah({ fetchImpl: async (url, init) => {
+    const body = init.body && JSON.parse(init.body)
+    requests.push({ url, init, body })
+    const ok = (result, headers) => Response.json({ jsonrpc: '2.0', id: body.id, result }, { headers })
+    if (body?.method === 'initialize') {
+      return ok({ protocolVersion: version, capabilities: { tools: {} }, serverInfo: { name: 'fixture' } },
+        { 'Mcp-Session-Id': 'test-session' })
+    }
+    if (init.method === 'DELETE') return new Response(null, { status: 204 })
+    if (body.method === 'notifications/initialized') return new Response(null, { status: 202 })
+    if (body.method === 'tools/list') return ok({ tools })
+    if (body.params.name === 'phone_pair') return ok({ content: [{ type: 'text', text: 'Code ' + sampleCode + '.' }] })
+    return reply(body, ok)
+  } })
+  return { client, requests }
+}
+
+test('connect, enumerate, pair, read, close and forget session headers', async () => {
+  const { client, requests } = session((_, ok) => ok({ content: [{ type: 'text', text: '{"app":"Lights"}' }] }))
+  await assert.rejects(client.tools(), /Connect first/)
+  assert.equal((await client.connect()).name, 'fixture')
+  await assert.rejects(client.connect(), /already/)
+  const list = await client.tools()
+  assert.equal(list.length, 12)
+  assert.equal(new Set(list.map(t => t.name)).size, list.length)
+  assert.equal(await client.pair(), sampleCode)
+  assert.equal((await client.call('phone_screen')).app, 'Lights')
+  assert.equal(JSON.stringify(client), '{}')
+  await client.close()
+  await client.close()
+  await assert.rejects(client.call('phone_screen'), /Connect first/)
+  assert.deepEqual(requests.map(r => r.body?.method ?? r.init.method),
+    ['initialize', 'notifications/initialized', 'tools/list', 'tools/call', 'tools/call', 'DELETE'])
+  assert.equal(requests[1].body.id, undefined)
+  assert.equal(requests[0].init.headers['Mcp-Session-Id'], undefined)
+  for (const { url, init } of requests.slice(1)) {
+    assert.equal(url, endpoint)
+    assert.equal(init.redirect, 'error')
+    assert.equal(init.credentials, 'omit')
+    assert.equal(init.headers['Mcp-Session-Id'], 'test-session')
+    assert.equal(init.headers['MCP-Protocol-Version'], '2025-11-25')
+  }
+})
+
+test('incompatible protocol ends the session', async () => {
+  const { client, requests } = session(null, 'unsupported')
+  await assert.rejects(client.connect(), /Incompatible/)
+  assert.equal(requests.at(-1).init.method, 'DELETE')
+})
+
+test('one call at a time', async () => {
+  const slow = Promise.withResolvers()
+  const { client } = session(async (_, ok) => {
+    await slow.promise
+    return ok({ content: [{ type: 'text', text: '{}' }] })
+  })
+  await client.connect()
+  const pending = client.call('phone_screen')
+  await assert.rejects(client.call('phone_screen'), /previous/)
+  slow.resolve()
+  await pending
+  await client.close()
+})
+
+for (const [name, reply, reason] of [
+  ['owner control', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'The owner has control.' }] }), /took control/],
+  ['approval required', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'Waiting for approval.' }] }), /Approve/],
+  ['stale screen', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'Screen changed.' }] }), /changed/],
+  ['untrusted error text', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'private-data' }] }), /action failed/],
+  ['timeout', () => { throw new Error('private-data') }, /interrupted/],
+  ['wrong response id', () => Response.json({ jsonrpc: '2.0', result: {}, id: -1 }), /Invalid MCP/],
+  ['expired session', () => new Response(null, { status: 404 }), /Pair again/],
+  ['rate limit', () => new Response(null, { status: 429 }), /Rate limited/],
+  ['malformed text', (_, ok) => ok({ content: [{ type: 'text', text: 'private-data' }] }), /Invalid tool/],
+]) {
+  test(name + ' stops the call without a second tap', async () => {
+    const { client, requests } = session(reply)
+    await client.connect()
+    await assert.rejects(client.call('phone_tap', { control: 'v3' }), error => {
+      assert.ok(error instanceof PhoneError)
+      assert.match(error.message, reason)
+      assert.doesNotMatch(error.message, /private-data/)
+      return true
+    })
+    assert.equal(requests.filter(r => r.body?.method === 'tools/call').length, 1)
+    await client.close()
+  })
+}
