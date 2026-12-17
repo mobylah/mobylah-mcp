@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 330" role="img" aria-labelledby="title desc">
+<title id="title">A paired Mobylah session</title>
+<desc id="desc">The client reads controls and sends an action over MCP. The web phone returns the updated screen. The owner can pause the session.</desc>
+<defs>
+  <linearGradient id="sky" x2="1" y2=".35"><stop stop-color="#f1faff"/><stop offset="1" stop-color="#cae9ff"/></linearGradient>
+  <linearGradient id="blue" x2=".1" y2="1"><stop stop-color="#129aff"/><stop offset="1" stop-color="#004cd9"/></linearGradient>
+</defs>
+<rect width="1024" height="330" rx="36" fill="url(#sky)"/>
+<path d="M0 258Q416 329 1024 136V294Q1024 330 988 330H36Q0 330 0 294Z" fill="#fff" opacity=".44"/>
+<g fill="none" stroke="#1b6be6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M228 80H419l-13-12m13 12-13 12M419 126H228l13-12m-13 12 13 12M602 80h191l-13-12m13 12-13 12M793 126H602l13-12m-13 12 13 12"/>
+</g>
+<g fill="url(#blue)">
+<rect x="90" y="52" width="108" height="102" rx="27"/><rect x="458" y="49" width="108" height="108" rx="30"/>
+<rect x="839" y="36" width="80" height="134" rx="22" stroke="#071633" stroke-width="6"/>
+</g>
+<g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="m117 84 19 18-19 18m30 0h23"/>
+<path d="M486 105l29-28a13 13 0 0 1 19 19l-33 32m-10-3 35-34m-36-5 12-12m39 29-19 19 8 8"/>
+</g>
+<path d="M868 48h22" stroke="#071633" stroke-width="8" stroke-linecap="round"/>
+<g fill="#fff"><rect x="853" y="72" width="21" height="21" rx="6"/><rect x="883" y="72" width="21" height="21" rx="6"/><rect x="853" y="102" width="21" height="21" rx="6"/><rect x="883" y="102" width="21" height="21" rx="6"/></g>
+<g font-family="Arial, sans-serif" font-size="41" text-anchor="middle" font-weight="700" fill="#061632" letter-spacing="-1.6">
+<text x="144" y="221">Client</text><text x="512" y="221">MCP</text><text x="879" y="221">Web phone</text>
+<rect x="209" y="250" width="606" height="60" rx="30" fill="#fff"/>
+<path d="M245 272v16m13-16v16" stroke="#0057e5" stroke-width="7" stroke-linecap="round"/>
+<text x="534" y="290" font-size="32" letter-spacing="-.65" fill="#004ebb">You approve access and can pause</text>
+</g></svg>

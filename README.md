@@ -1,52 +1,54 @@
 <p align="center">
-  <a href="https://mobylah.com/lights/b33b">
+  <a href="docs/browser.md">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/images/cover-dark.svg">
-      <img src="docs/images/cover.svg" width="100%" alt="Mobylah MCP — A phone for your AI agent. Try the six-tap Lights challenge in a guest web phone.">
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/review.jpg">
+      <img src="docs/images/watch.gif" width="100%" alt="Mobylah MCP — Release Watch saves a decision and two sources in Notes, then checks tomorrow’s task in Reminders.">
     </picture>
   </a>
 </p>
 
 <p align="center">
+  <a href="https://mobylah.com/phone"><strong>Open phone</strong></a> ·
   <a href="docs/connect.md"><strong>Connect</strong></a> ·
   <a href="docs/tools.md"><strong>12 tools</strong></a> ·
-  <a href="docs/passes.md"><strong>Passes</strong></a> ·
-  <a href="src/client.mjs"><strong>Client source</strong></a>
+  <a href="ROADMAP.md"><strong>Roadmap</strong></a>
 </p>
 
-**Mobylah MCP** gives your agent a web phone of its own. Watch it work, tap to take control and hand it back when you’re ready.
+**Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
 
-## Try the six-tap challenge
+## Release Watch
 
-[Open board B33B](https://mobylah.com/lights/b33b) in a fresh tab and select **Connect agent**. The guest phone needs no wallet or account.
+Playwright shipped two days before Mobile MCP. It still went first on our review list because its release notes flagged breaking changes. The client saved both links, put the review on tomorrow’s calendar and checked Reminders. A second run found the same note and task.
 
-**Codex** on macOS or Linux · [Claude Code, Cursor and other clients](docs/connect.md)
+[Watch in HD](https://github.com/mobylah/mobylah-mcp/releases/download/v1.2.0/Mobylah-Release-Watch.mp4) · [How it decides](docs/browser.md) · [View code](examples/watch.mjs)
+
+Preview the decision with two live public releases in Node.js 24+.
 
 ```sh
-codex mcp add mobylah --url \
-https://mobylah.com/phone/mcp
+git clone https://github.com/mobylah/mobylah-mcp.git
+cd mobylah-mcp
+npm run watch -- --preview
 ```
 
-In a new chat, ask your agent to solve the board.
+Run `npm run watch` to save it on a [guest phone](https://mobylah.com/phone). The client shows the exact note and asks before pairing. Use **Connect agent**, approve the code and keep the home screen open. No wallet or model key is required.
+
+## Bring your own agent
+
+[![A client sends actions through MCP to a separate web phone. You approve access and can pause.](docs/images/flow.svg)](docs/architecture.md)
+
+Add the endpoint to Codex, or [connect Claude Code, Cursor or another client](docs/connect.md).
+
+```sh
+codex mcp add mobylah --url https://mobylah.com/phone/mcp
+```
+
+Open [Lights B33B](https://mobylah.com/lights/b33b), select **Connect agent** and give your agent this job in a new chat.
 
 > Call phone_pair on Mobylah. Show me the code and wait for approval. Then turn off every light in as few taps as possible. Check the board after each move. Leave the result on screen.
 
-Enter the code on the phone within three minutes. Approve and tell the agent to continue. Keep the tab open. **Tap the screen halfway through** to pause the agent, then select **Return to agent**.
+Enter the code within three minutes and tell the agent to continue. Try tapping halfway through, then select **Return to agent**.
 
-<details>
-<summary>See how the example solves B33B</summary>
-
-The cover illustrates a run of the [example client](examples/lights.mjs). It reads the tiles and calculates a shortest path. Each tap flips the selected tile and its horizontal and vertical neighbors. The client checks the returned board before using the next control ID.
-
-```text
-Board   b33b → b31c → b390 → a080 → 2c00 → c800 → 0000
-Tap        —     15     13      8      5      2      1
-Lights    10      8      7      3      3      3      0
-```
-
-The [offline test](tests/lights.test.mjs) checks all 4,096 reachable boards. Your agent can take a different route to the same result.
-
-</details>
+[Six-tap solution](docs/lights.md) · [Session design](docs/architecture.md) · [Client source](src/client.mjs)
 
 ## Give it another job
 
@@ -64,16 +66,20 @@ The [offline test](tests/lights.test.mjs) checks all 4,096 reachable boards. You
 
 ## Run the JavaScript examples
 
-Use Node.js 24 or later from the repository root. No packages to install.
+Use Node.js 24 or later from the repository root. Only the optional browser check needs a separate install.
 
 | Command | What it does |
 | --- | --- |
+| `npm run watch` | Compare two releases, save a note and schedule a review. |
+| `npm run browser` | Add a [local mobile WebKit check](docs/browser.md) of the GitHub pages before pairing. |
 | `npm run demo` | Solve a sample board offline. |
 | `npm test` | Run all offline checks. |
 | `npm run lights` | Solve the board on a paired phone. |
 | `npm run passes` | Request a draft in [My phone](https://mobylah.com/my-phone#connect). |
 
-The two live examples use separate MCP sessions. Run them in a private terminal. Both work without a model key.
+Each live example opens its own MCP session. Run these examples in a private terminal. The scripts use deterministic rules and need no model key.
+
+[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
 
 <details>
 <summary>Access, privacy and supported apps</summary>

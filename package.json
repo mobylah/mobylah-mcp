@@ -5,12 +5,16 @@
   "description": "A small MCP client and runnable examples for the Mobylah web phone.",
   "license": "UNLICENSED",
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "exports": "./src/client.mjs",
   "scripts": {
     "demo": "node examples/offline.mjs",
     "lights": "node examples/live.mjs lights",
     "passes": "node examples/live.mjs passes",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "watch": "node examples/review.mjs",
+    "browser": "node examples/review.mjs --browser"
   }
 }

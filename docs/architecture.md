@@ -1,0 +1,29 @@
+# Inside a paired phone
+
+![A client sends actions through MCP to a web phone. The owner pairs and can pause the session.](images/flow.svg)
+
+### 1. The client asks for a connection
+
+Your MCP client or the [JavaScript examples](../examples) initialize a session at `https://mobylah.com/phone/mcp`. The client requests a short-lived code with `phone_pair`. Enter the code in the tab you want to share. Phone actions require the owner’s approval.
+
+### 2. Every action starts with a screen
+
+`phone_screen` returns the current app, revision and visible controls. A tap or typed value references a control on that revision. The next response supplies a new screen. Stop if the owner takes over or the result differs from the expected state. A timed-out action may already have happened.
+
+### 3. The owner decides what the agent can do
+
+The guest phone is a temporary web workspace. Keep its tab open. In [My phone](https://mobylah.com/my-phone), the owner also selects which apps to share. Installing Passes requires a separate decision. A Store request can include its first draft, so the client checks the request result before any new action.
+
+### 4. Verify the outcome
+
+[Release Watch](browser.md) reads GitHub on the client side, then uses the phone’s visible controls. It opens the saved note and compares the entire text. It checks the task in Calendar and Reminders before closing the session. The phone does not need GitHub credentials.
+
+| Surface | Scope |
+| --- | --- |
+| [Web phone](https://mobylah.com/phone) · `/phone/mcp` | Built-in apps, owner-approved pairing and screen controls. The six Store tools also require a signed-in profile and app permissions. |
+| [Cloud Studio](https://mobylah.com/studio) · `/mcp` | Separate invitation-only workspace. Guest pairing does not grant Studio access. |
+| [Optional WebKit](../examples/browser.mjs) | Local, isolated check of two public GitHub release pages. |
+
+The repository contains the public reference client, examples and tests. Mobylah hosts the phone service. Native iOS apps, private phone contents and the hosted server are outside this repository.
+
+[All 12 tools](tools.md) · [Owner approval walkthrough](passes.md) · [Security](../SECURITY.md) · [Home](../README.md)
