@@ -12,6 +12,7 @@
   "scripts": {
     "demo": "node examples/offline.mjs",
     "lights": "node examples/live.mjs lights",
+    "check-back": "node examples/live.mjs check-back",
     "passes": "node examples/live.mjs passes",
     "test": "node --test tests/*.test.mjs",
     "watch": "node examples/review.mjs",

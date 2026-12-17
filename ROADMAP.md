@@ -15,9 +15,12 @@ The hosted product and the [JavaScript client](https://github.com/mobylah/mobyla
 
 Try the guest Store with a sample balance. Invitations are limited to a single organizer and one scoped mobile check per eligible wallet. The next milestone is to confirm the full hosted claim flow with physical wallets and test token holders.
 
+## Public preview · [Agent Browser 1.4](docs/releases/1.4-preview.md)
+
+Try a [public example](https://mobylah.com/my-phone#browser) or approve a site check in My phone. A second, optional read compares the same task after the client closes. Sign-in pages, external redirects and form submissions are outside this preview.
+
 ## Exploring
 
-- **Agent Browser** — Let an agent follow a mobile link through redirects, show what it sees and hand control back at sign-in. The first public experiment is the two-page Release Watch check.
 - **Mobile Check** — Compare two viewport widths, capture a blocked control and attach the evidence to a task.
 - **Scheduled checks** — Run a scoped recurring task with a visible history, a usage limit and a stop switch.
 - **More Store apps** — Give developers a way to declare actions, limits and permissions that the owner can inspect before installing.

@@ -6,13 +6,15 @@
 
 Your MCP client or the [JavaScript examples](../examples) initialize a session at `https://mobylah.com/phone/mcp`. The client requests a short-lived code with `phone_pair`. Enter the code in the tab you want to share. Phone actions require the owner’s approval.
 
-### 2. Every action starts with a screen
+### 2. Screen actions reference the current revision
 
 `phone_screen` returns the current app, revision and visible controls. A tap or typed value references a control on that revision. The next response supplies a new screen. Stop if the owner takes over or the result differs from the expected state. A timed-out action may already have happened.
 
 ### 3. The owner decides what the agent can do
 
 The guest phone is a temporary web workspace. Keep its tab open. In [My phone](https://mobylah.com/my-phone), the owner also selects which apps to share. Installing Passes requires a separate decision. A Store request can include its first draft, so the client checks the request result before any new action.
+
+[Agent Browser](releases/1.4-preview.md) uses a separate permission per job. The owner sees the start page, goal, optional phrase and return interval. Approval queues the job on the server. Screenshots stay in My phone. A paired agent can read its own text result until disconnection. Use **Stop task** to cancel pending visits.
 
 ### 4. Verify the outcome
 

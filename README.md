@@ -16,6 +16,12 @@
 
 **Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
 
+## Let your agent check back
+
+Give the agent the [Python docs homepage](https://docs.python.org/3/) and ask for the command to install a package. It finds the guide in mobile WebKit. Close the client after approving. Three minutes later, the hosted browser checks the passage again. Open My phone on another device to compare the two visits.
+
+[Try one visit without a wallet](https://mobylah.com/my-phone#browser) · [Run the MCP example](docs/releases/1.4-preview.md) · [Read the code](examples/check-back.mjs)
+
 ## Release Watch
 
 Playwright shipped two days before Mobile MCP. It still went first on our review list because its release notes flagged breaking changes. The client saved both links, put the review on tomorrow’s calendar and checked Reminders. A second run found the same note and task.
@@ -75,18 +81,19 @@ Use Node.js 24 or later from the repository root. Only the optional browser chec
 | `npm run demo` | Solve a sample board offline. |
 | `npm test` | Run all offline checks. |
 | `npm run lights` | Solve the board on a paired phone. |
+| `npm run check-back` | Request two hosted visits and disconnect. [Open the report](https://mobylah.com/my-phone#browser). |
 | `npm run passes` | Request a draft in [My phone](https://mobylah.com/my-phone#connect). |
 
-Each live example opens its own MCP session. Run these examples in a private terminal. The scripts use deterministic rules and need no model key.
+Each live example opens its own MCP session. Run these examples in a private terminal. The scripts need no model key. Agent Browser chooses links on the server.
 
-[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 beta](docs/releases/1.3-beta.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
+[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 beta](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
 
 <details>
 <summary>Access, privacy and supported apps</summary>
 
 Pair only with an agent you trust. Use sample data. A paired tab stays available for up to 20 minutes. Disconnect on the phone to end access early.
 
-This client targets Mobylah’s built-in web apps. Native iOS control, unrestricted browsing and unattended scheduling are outside its scope. See the [tool schemas](docs/tools.json) and [session rules](docs/tools.md).
+This client targets Mobylah’s built-in web apps. You can authorize a single public website check with one optional return visit. Disconnecting the client ends agent access. To cancel an approved check, open Agent Browser and select **Stop task**. Native iOS control and unrestricted browsing are outside this client’s scope. See the [tool schemas](docs/tools.json) and [session rules](docs/tools.md).
 
 </details>
 

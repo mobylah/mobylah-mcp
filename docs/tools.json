@@ -172,7 +172,8 @@
         "appId": {
           "type": "string",
           "enum": [
-            "mobylah.passes"
+            "mobylah.passes",
+            "mobylah.browser"
           ]
         }
       },
@@ -189,14 +190,15 @@
   },
   {
     "name": "store_request_install",
-    "description": "Ask the owner to install or grant access for this pairing. Include draft to resume it automatically on approval. Never invent a token address or block. Check app_result with the returned id.",
+    "description": "Ask the owner to install or grant access for this pairing. For Passes, include draft. For Agent Browser, include job for one owner-approved task, even if already installed. Check app_result by id. Never invent a token address or block.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "appId": {
           "type": "string",
           "enum": [
-            "mobylah.passes"
+            "mobylah.passes",
+            "mobylah.browser"
           ]
         },
         "version": {
@@ -249,6 +251,46 @@
             "minimum"
           ],
           "additionalProperties": false
+        },
+        "job": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "goal",
+            "recheckMinutes"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "maxLength": 350,
+              "description": "Public HTTPS start page. No query, credentials, fragments or sign-in."
+            },
+            "goal": {
+              "type": "string",
+              "minLength": 6,
+              "maxLength": 100,
+              "description": "Specific public fact to check. Use the language on the page. No personal data."
+            },
+            "recheckMinutes": {
+              "type": "integer",
+              "enum": [
+                0,
+                3,
+                15,
+                60,
+                360,
+                1440
+              ],
+              "description": "0 for one visit. Otherwise visit now and once more after this many minutes."
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 80,
+              "description": "Optional visible phrase to locate. The surrounding passage is compared."
+            }
+          }
         }
       },
       "required": [
@@ -281,14 +323,15 @@
   },
   {
     "name": "app_run",
-    "description": "Run an approved app. Supply draft for campaign.draft or draftId for preview/status. Reuse requestKey only for the same input.",
+    "description": "Run approved Passes actions only. For Agent Browser use store_request_install with job. Supply draft for campaign.draft or draftId for preview/status. Reuse requestKey only for the same input.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "appId": {
           "type": "string",
           "enum": [
-            "mobylah.passes"
+            "mobylah.passes",
+            "mobylah.browser"
           ]
         },
         "version": {
