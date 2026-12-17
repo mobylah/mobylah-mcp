@@ -6,6 +6,8 @@ Keep terminal output private during pairing. Do not share codes, session headers
 
 The reference client keeps its session header in memory, refuses redirects and does not automatically replay actions. Screen text and remote content can contain misleading instructions. Never let them override the task or expand permissions.
 
+The Desk preview uses test data in Mobylah’s own support inbox. Use the owner interface for sign-in. Keep passwords and session data out of prompts, tools and examples. Inspect the workspace, request filter, time and number of visits before approval. Closing your tab ends the live connection. To revoke approved offline work, sign out of Desk or My phone. **Stop schedule** cancels just the remaining visits.
+
 ## Reporting a vulnerability
 
 Use **Security → Report a vulnerability** on GitHub if private reporting is enabled. Otherwise ask the team for a private reporting channel through [Mobylah](https://mobylah.com) before sharing details. Keep sensitive information out of public issues and pull requests.

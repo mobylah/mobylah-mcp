@@ -19,6 +19,10 @@ Try the guest Store with a sample balance. Invitations are limited to a single o
 
 Try a [public example](https://mobylah.com/my-phone#browser) or approve a site check in My phone. A second, optional read compares the same task after the client closes. Sign-in pages, external redirects and form submissions are outside this preview.
 
+## Public preview · [Desk 1.5](docs/releases/1.5-preview.md)
+
+Sign in to a private [Desk workspace](https://mobylah.com/my-phone#desk) and approve up to four cloud visits. A fresh mobile browser uses the saved session to prepare a private reply from the current inbox. Each visit can save one draft. The preview supports Mobylah’s test inbox only.
+
 ## Exploring
 
 - **Mobile Check** — Compare two viewport widths, capture a blocked control and attach the evidence to a task.

@@ -13,6 +13,7 @@ function toolError(text) {
   if (/Waiting for (owner )?approval/.test(text)) return 'Approve the code in the phone first.'
   if (/owner has control|Control changed/.test(text)) return 'The owner took control. Stop and check the phone.'
   if (/Screen changed|current phone screen/.test(text)) return 'The screen changed. Read it again before acting.'
+  if (/Sign in to this workspace/.test(text)) return 'Sign in to the requested workspace in My phone → Desk first.'
   if (/enable Store/.test(text)) return 'Enable Store in My phone and pair again.'
   if (/Reopen the phone tab/.test(text)) return 'Keep the paired tab open.'
   return 'Phone action failed. Inspect the phone before trying again.'

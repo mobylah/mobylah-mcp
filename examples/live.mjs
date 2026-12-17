@@ -2,11 +2,12 @@ import { createInterface } from 'node:readline/promises'
 import { stdin, stdout } from 'node:process'
 import { Mobylah, PhoneError } from '../src/client.mjs'
 import { solveLights, printMove } from './lights.mjs'
+import { scheduleDesk } from './desk.mjs'
 import { checkBack, task } from './check-back.mjs'
 import { draft, previewPass } from './passes.mjs'
 
 async function run(mode) {
-  if (!['lights', 'passes', 'check-back'].includes(mode)) throw new PhoneError('Choose lights, passes or check-back.')
+  if (!['lights', 'passes', 'desk', 'check-back'].includes(mode)) throw new PhoneError('Choose lights, passes, desk or check-back.')
   if (!stdin.isTTY || !stdout.isTTY) throw new PhoneError('Run in a private interactive terminal.')
   const cli = createInterface({ input: stdin, output: stdout })
   const client = new Mobylah()
@@ -20,10 +21,15 @@ async function run(mode) {
   try {
     const passes = mode === 'passes'
     const browser = mode === 'check-back'
-    console.log(passes || browser
+    const desk = mode === 'desk'
+    console.log(desk
+      ? 'Open https://mobylah.com/my-phone#desk. Sign in to Studio, load the sample requests, then choose Use MCP → Connect agent. Share Store only.'
+      : passes || browser
       ? 'Open https://mobylah.com/my-phone#connect and enable only Store under Change apps.'
       : 'Open https://mobylah.com/lights/b33b in a fresh tab and choose Connect agent.')
-    if (browser) {
+    if (desk) {
+      console.log('One visit in one minute. Draft a reply to the oldest urgent request in Studio. Nothing is sent.')
+    } else if (browser) {
       console.log(task.goal, task.url)
       console.log('Find “' + task.evidence + '” now and again in 3 minutes. This reserves two visits on My phone.')
     } else console.log(passes
@@ -38,7 +44,11 @@ async function run(mode) {
       stop.signal.throwIfAborted()
       return client.call(...args)
     } }
-    if (browser) {
+    if (desk) {
+      const receipt = await scheduleDesk(guarded, () => wait('Review the Desk request on your phone. Decide there, then press Enter. ', 120_000))
+      console.log('Desk status ' + receipt.status + (receipt.next ? ' · Due ' + new Date(receipt.next).toISOString() : ''))
+      console.log('You can close the phone tab. To see the draft or stop the schedule, open https://mobylah.com/my-phone#desk')
+    } else if (browser) {
       await checkBack(guarded, () => wait('Review the two visits on your phone. Decide there, then press Enter. ', 120_000))
       console.log('Approved. Check the report or stop the task at https://mobylah.com/my-phone#browser')
     } else if (passes) {

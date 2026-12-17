@@ -16,6 +16,8 @@ The guest phone is a temporary web workspace. Keep its tab open. In [My phone](h
 
 [Agent Browser](releases/1.4-preview.md) uses a separate permission per job. The owner sees the start page, goal, optional phrase and return interval. Approval queues the job on the server. Screenshots stay in My phone. A paired agent can read its own text result until disconnection. Use **Stop task** to cancel pending visits.
 
+[Desk](releases/1.5-preview.md) accepts a workspace name, a filter and timing. After approval, the hosted worker runs the schedule independently. Each visit opens an isolated mobile WebKit session. Before saving a draft, Desk verifies the current login, authorization, inbox revision and request. An expired login or a revoked grant stops the write. The paired client can see progress and counts for its own request.
+
 ### 4. Verify the outcome
 
 [Release Watch](browser.md) reads GitHub on the client side, then uses the phone’s visible controls. It opens the saved note and compares the entire text. It checks the task in Calendar and Reminders before closing the session. The phone does not need GitHub credentials.
