@@ -27,6 +27,10 @@ Sign in to a private [Desk workspace](https://mobylah.com/my-phone#desk) and app
 
 [Compare a public link](https://mobylah.com/check) in mobile WebKit at 390 × 844 and 320 × 693. Inspect the screenshots, check an optional token address and save the result to guest Notes. Run the [MCP sample](examples/mobile-check.mjs) without a wallet.
 
+## Public preview · [Lens 1.7](docs/releases/1.7-preview.md)
+
+Send one chosen picture to an image-capable agent or read printed English locally. Review a plan on the phone, use Maps and Calendar, and reopen saved checklists offline in the same browser. Next test the full flow with real cameras and calendar apps on physical devices.
+
 ## Exploring
 
 - **Scheduled checks** — Run a scoped recurring task with a visible history, a usage limit and a stop switch.

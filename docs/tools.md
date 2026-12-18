@@ -2,6 +2,16 @@
 
 The [reference client](../src/client.mjs) targets the hosted phone at `https://mobylah.com/phone/mcp`. It uses JSON responses over Streamable HTTP. It runs in Node.js 24+ and implements the subset needed by these examples.
 
+## Send a card or request a photo
+
+| Tool | Input | Result |
+| --- | --- | --- |
+| `lens_open` | Empty object, or a card for direct delivery | Private link and QR image, valid for up to ten minutes |
+| `lens_read` | Empty object | Wait up to 15 seconds. A sent JPEG and photo ID can be retrieved once |
+| `lens_reply` | Photo ID and editable card | Return the card to the originating phone |
+
+No phone pairing code is needed for Lens. Use a single MCP session for the whole photo exchange. With the Node client, `client.call()` includes an optional `image` property containing the MCP image block. Keep the link and image out of logs. See [Lens instructions and trust boundaries](releases/1.7-preview.md).
+
 ## Read one screen
 
 Save the snippet as a local `.mjs` file in the repository root and run it in a private terminal. Open [Connect agent](https://mobylah.com/phone#connect) first.

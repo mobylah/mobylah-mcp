@@ -30,4 +30,8 @@ The guest phone is a temporary web workspace. Keep its tab open. In [My phone](h
 
 The repository contains the public reference client, examples and tests. Mobylah hosts the phone service. Native iOS apps, private phone contents and the hosted server are outside this repository.
 
-[All 12 tools](tools.md) · [Owner approval walkthrough](passes.md) · [Security](../SECURITY.md) · [Home](../README.md)
+### A separate camera request
+
+[Lens](releases/1.7-preview.md) uses an independent, short-lived link. The first tab to accept it owns the exchange. Only an explicit send uploads a resized JPEG. The originating MCP session can read it once. The phone owner checks the reply before opening a destination or saving a card. Local scans and location pins stay out of the MCP session.
+
+[All 15 tools](tools.md) · [Owner approval walkthrough](passes.md) · [Security](../SECURITY.md) · [Home](../README.md)

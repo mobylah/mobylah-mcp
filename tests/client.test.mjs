@@ -30,7 +30,7 @@ test('connect, enumerate, pair, read, close and forget session headers', async (
   assert.equal((await client.connect()).name, 'fixture')
   await assert.rejects(client.connect(), /already/)
   const list = await client.tools()
-  assert.equal(list.length, 12)
+  assert.equal(list.length, 15)
   assert.equal(new Set(list.map(t => t.name)).size, list.length)
   assert.equal(await client.pair(), sampleCode)
   assert.equal((await client.call('phone_screen')).app, 'Lights')
@@ -95,3 +95,24 @@ for (const [name, reply, reason] of [
     await client.close()
   })
 }
+
+test('Lens returns image blocks without pairing and preserves the bound client', async () => {
+  const { client } = session((body, ok) => {
+    const opening = body.params.name === 'lens_open'
+    return ok({ content: [
+      { type: 'text', text: JSON.stringify({ status: opening ? 'waiting' : 'received' }) },
+      { type: 'image', mimeType: opening ? 'image/png' : 'image/jpeg', data: 'YWJj' }
+    ] })
+  })
+  await client.connect()
+  assert.equal((await client.call('lens_open')).image.mimeType, 'image/png')
+  assert.equal((await client.call('lens_read')).image.mimeType, 'image/jpeg')
+  await client.close()
+})
+
+test('Lens rejects a claimed photo with no image', async () => {
+  const { client } = session((_, ok) => ok({ content: [{ type: 'text', text: '{"status":"received"}' }] }))
+  await client.connect()
+  await assert.rejects(client.call('lens_read'), /Invalid tool output/)
+  await client.close()
+})

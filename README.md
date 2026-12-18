@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://mobylah.com/phone"><strong>Open phone</strong></a> ·
   <a href="docs/connect.md"><strong>Connect</strong></a> ·
-  <a href="docs/tools.md"><strong>12 tools</strong></a> ·
+  <a href="docs/tools.md"><strong>15 tools</strong></a> ·
   <a href="ROADMAP.md"><strong>Roadmap</strong></a>
 </p>
 
@@ -21,7 +21,13 @@
 
 **Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
 
-## Can you reach the button?
+## Take your agent with you
+
+Photograph a conference schedule. Ask your agent to pick a talk that fits between meetings and send the room, start time and what to bring back to your phone. Check the result against the photo, then open directions or add it to your calendar.
+
+[Try Lens on a sample poster](https://mobylah.com/lens) · [Use your own MCP agent](docs/releases/1.7-preview.md) · [Send a card from Node](examples/lens.mjs)
+
+## Mobile Check
 
 The same button is clear on one phone and hidden behind a footer on another. Try the sample in Mobile Check, then give your agent a public page to inspect. Save the two results in guest Notes.
 

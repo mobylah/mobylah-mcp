@@ -81,7 +81,7 @@ export class Mobylah {
       }
       if (this.#modern) {
         if (data.result.resultType !== 'complete') throw new PhoneError('Expected a completed response.')
-        if (params.name === 'phone_pair' && !params.arguments.disconnect && !data.result.isError && !this.#session) {
+        if (['phone_pair', 'lens_open'].includes(params.name) && !params.arguments.disconnect && !data.result.isError && !this.#session) {
           const handle = data.result._meta?.[binding]
           if (typeof handle !== 'string' || !/^mp_bound_[A-Za-z0-9_-]{43}$/.test(handle)) {
             throw new PhoneError('Missing pairing metadata.')
@@ -131,17 +131,17 @@ export class Mobylah {
     return tools
   }
 
-  async #text(name, args) {
+  async #content(name, args) {
     if (!this.#active) throw new PhoneError('Connect first.')
     const result = await this.#rpc('tools/call', { name, arguments: args })
     const [part] = result.content ?? []
     if (part?.type !== 'text' || typeof part.text !== 'string') throw new PhoneError('Missing tool result.')
     if (result.isError) throw new PhoneError(toolError(part.text))
-    return part.text
+    return result.content
   }
 
   async pair() {
-    const offer = await this.#text('phone_pair', {})
+    const [{ text: offer }] = await this.#content('phone_pair', {})
     const code = offer.match(/\b[A-F0-9]{5}-[A-F0-9]{5}\b/)?.[0]
     if (!code) throw new PhoneError('No new code. Check whether this phone is already paired.')
     return code
@@ -149,9 +149,16 @@ export class Mobylah {
 
   async call(name, args = {}) {
     if (name === 'phone_pair') throw new PhoneError('Use pair() for the one-time code.')
-    const text = await this.#text(name, args)
+    const [{ text }, image] = await this.#content(name, args)
     try {
-      return JSON.parse(text)
+      const data = JSON.parse(text)
+      if (name === 'lens_open' || (name === 'lens_read' && data.status === 'received')) {
+        const expected = name === 'lens_open' ? 'image/png' : 'image/jpeg'
+        if (image?.type !== 'image' || image.mimeType !== expected || typeof image.data !== 'string' ||
+            !image.data || image.data.length > 800000) throw new Error('Missing image')
+        return { ...data, image }
+      }
+      return data
     } catch {
       throw new PhoneError('Invalid tool output. Inspect the phone before continuing.')
     }

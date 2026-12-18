@@ -2,6 +2,8 @@
 
 Open a [guest phone](https://mobylah.com/phone#connect) in a fresh tab with sample data. The phone and your MCP client can run on different devices. Pair only with a client you trust.
 
+For [Lens](releases/1.7-preview.md), add the same server and ask for `lens_open`. Lens uses a separate link. Skip the phone pairing code for this workflow.
+
 ## Pick a client
 
 ### Codex
