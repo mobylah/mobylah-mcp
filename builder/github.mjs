@@ -217,9 +217,32 @@ export function github(repo, request = api, base = 'ios-builder-preview') {
         hint: 'If this persists, check Actions in your fork.',
       }
     const result = { ...common, state: run.status, url: link + '/actions/runs/' + run.id }
+    if (run.status === 'queued')
+      return {
+        ...result,
+        hint: 'Waiting for a standard GitHub macOS runner. You can disconnect and resume with this job ID.',
+      }
+    if (run.status === 'in_progress') {
+      const { jobs } = await get('/actions/runs/' + run.id + '/jobs')
+      const current = jobs.find((item) => item.name === 'simulator')
+      const steps = current?.steps || []
+      return {
+        ...result,
+        startedAt: current?.started_at,
+        step: steps.find((item) => item.status === 'in_progress')?.name || 'Preparing the runner',
+        failedStep: steps.find((item) => item.conclusion === 'failure')?.name,
+      }
+    }
     if (run.status !== 'completed') return result
     const artifacts = await get('/actions/runs/' + run.id + '/artifacts')
-    const artifact = artifacts.artifacts.find((a) => a.name === 'ios-report' && !a.expired)
+    const artifact = artifacts.artifacts
+      .filter(
+        (a) =>
+          a.name === 'ios-report' &&
+          !a.expired &&
+          (!run.run_started_at || Date.parse(a.created_at) >= Date.parse(run.run_started_at)),
+      )
+      .sort((a, b) => b.id - a.id)[0]
     if (!artifact)
       return {
         ...result,

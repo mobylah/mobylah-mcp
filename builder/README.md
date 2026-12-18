@@ -51,7 +51,7 @@ Replace that brief with your own. The connected agent writes the app and the tes
 | `ios_read` | Reads a file or lists filenames. |
 | `ios_package` | Creates a ZIP with a scheme, the app and native UI tests. Returns the SHA-256, test plan and local path. |
 | `ios_build_test` | Publishes the reviewed revision to a new `ios/` branch and triggers CI. Use the exact repo in `publishTo`. The tool publishes only this app and test plan, never your local checkout. |
-| `ios_report` | Gets the run URL, state, compiler or test diagnostics, and screenshot IDs. Poll at 15–30 second intervals. |
+| `ios_report` | Gets the run URL, current step, compiler or test diagnostics, and screenshot IDs. Poll at 15–30 second intervals. |
 | `ios_screen` | Returns the selected screenshot as an MCP image. Step 0 is launch. |
 
 A test launches the same app again. Process memory resets on launch. Files and UserDefaults can persist between tests in one job. Give buttons unique labels or accessibility identifiers. The final action must check an exact visible label.
@@ -74,6 +74,16 @@ A test launches the same app again. Process memory resets on launch. Files and U
 The other supported actions are `swipeUp`, `swipeDown` and `capture`. Each launch, capture and expectation saves a screenshot. Failed checks can also return an image. The test runner does not accept shell commands, Xcode scripts, project files, signing keys, external dependencies or arbitrary simulator control. Use 1–24 Swift files (48 KiB per file, 256 KiB total), 1–4 tests, up to 16 steps per test and 12 snapshots overall.
 
 ## Time, limits and recovery
+
+| If you see | What to do |
+| --- | --- |
+| `waiting` | Check the Actions tab of your own fork. Enable Actions before the first build. |
+| `queued` or `in_progress` | Save the job ID. You can disconnect now. Use `ios_report` later to get the result. |
+| `failed` | Read the stage and diagnostics. Ask for a failing screen with `ios_screen` if available. Fix the Swift source, keep the original expectations and prepare a new ZIP. For a runner timeout, rerun the job in GitHub Actions. |
+| `no_report` | Check the run log. A cancelled run or expired artifact may have no images. |
+| `passed` | Read the screenshots and compare them to your brief. The report covers just the tests you supplied. |
+
+### Limits
 
 - Only an active, public, personally owned fork with matching CI files is supported. The maintainer can test in the original repository. Review [GitHub's billing rules](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [usage terms](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#actions). The workflow uses a standard public macOS runner for your own software tests. No larger runner, hosted provider key or paid fallback is configured. Your agent provider may separately bill your usage.
 - Job time is limited to 12 minutes on the runner. Queue time varies. Use your run link to inspect the log, cancel a job or rerun a transient failure. The same package maps to the same branch. A source or test change creates a different branch. The job report artifact has a one-day retention setting. Commits and Actions logs remain public.
