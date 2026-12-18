@@ -28,7 +28,7 @@ Describe your app to your coding agent. It can write Swift, package a complete X
 
 **[Set up iOS Builder](builder/README.md)** · [Eight MCP tools](builder/README.md#tools) · [Example brief](builder/README.md#try-your-own-brief)
 
-Use a personal public fork with GitHub Actions enabled. Source, test data, logs and screenshots are public. You can keep the project local until you approve publishing it. Each test run uses a temporary simulator. The separate `mobylah-ios` stdio server runs beside your coding agent.
+**Developer preview.** Use a personal public fork with GitHub Actions enabled. Source, test data, logs and screenshots are public. You can keep the project local until you approve publishing it. Each test run uses a temporary simulator. The separate `mobylah-ios` stdio server runs beside your coding agent. Simulator startup can take several minutes or time out.
 
 ## What happens after the MCP client disconnects?
 

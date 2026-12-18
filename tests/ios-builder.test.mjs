@@ -324,13 +324,24 @@ test('report lookup filters by exact workflow and handles missing artifacts with
       }
     }
     if (path.endsWith('/12/jobs'))
-      return { jobs: [{ name: 'simulator', steps: [{ name: 'Building', status: 'in_progress' }] }] }
+      return {
+        jobs: [
+          {
+            name: 'simulator',
+            steps: [
+              { name: 'Compile the app and test bundle', status: 'completed', conclusion: 'success' },
+              { name: 'Testing', status: 'in_progress' },
+            ],
+          },
+        ],
+      }
     if (path.endsWith('/12/artifacts')) return { artifacts: [{ name: 'ios-report', expired: true }] }
     assert.fail('unexpected endpoint')
   })
   const running = await client.report(branch)
   assert.match(running.url, /runs\/12$/)
-  assert.equal(running.step, 'Building')
+  assert.equal(running.step, 'Testing')
+  assert.equal(running.compiled, true)
   status = 'completed'
   assert.equal((await client.report(branch)).state, 'no_report')
 })

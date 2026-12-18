@@ -4,6 +4,8 @@ Start with an empty project. Your coding agent writes Swift, prepares an Xcode p
 
 This is a developer tool for your own public software projects. You get an Xcode ZIP, a branch in your fork, test results and screenshots. Each job gets a temporary simulator. The website's guest phone runs separately.
 
+**Developer preview.** Target Swift 6 with Xcode 16.4 and the iOS 18.5 SDK. Devices and wait times vary. The report separates compilation from UI tests. Only `passed` confirms that the planned checks and screenshots finished. A cold simulator can take several minutes and occasionally time out.
+
 > **Public source only.** Your app, tests, build output and screenshots can be read by others. Use synthetic inputs. Keep credentials, private data, proprietary code and personal device paths out of the project. Review the ZIP before allowing publication.
 
 ## Connect once

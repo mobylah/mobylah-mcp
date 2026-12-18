@@ -111,7 +111,7 @@ export function readArtifact(data) {
   return JSON.parse(decoded.toString('utf8'))
 }
 
-export function github(repo, request = api, base = 'ios-builder-preview') {
+export function github(repo, request = api) {
   check(typeof repo === 'string' && repoPattern.test(repo), 'Use --public OWNER/REPOSITORY.')
   const prefix = 'repos/' + repo,
     link = 'https://github.com/' + repo
@@ -135,7 +135,7 @@ export function github(repo, request = api, base = 'ios-builder-preview') {
     const actor = await owner()
     const [permission, baseRef] = await Promise.all([
       get('/actions/permissions'),
-      get('/git/ref/heads/' + base),
+      get('/git/ref/heads/main'),
     ])
     check(permission.enabled, 'Enable Actions in your fork before submitting a build.')
     const parent = baseRef.object.sha
@@ -229,6 +229,9 @@ export function github(repo, request = api, base = 'ios-builder-preview') {
       return {
         ...result,
         startedAt: current?.started_at,
+        compiled: steps.some(
+          (item) => item.name === 'Compile the app and test bundle' && item.conclusion === 'success',
+        ),
         step: steps.find((item) => item.status === 'in_progress')?.name || 'Preparing the runner',
         failedStep: steps.find((item) => item.conclusion === 'failure')?.name,
       }
