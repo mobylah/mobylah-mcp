@@ -14,6 +14,11 @@
   <a href="ROADMAP.md"><strong>Roadmap</strong></a>
 </p>
 
+<p align="center">
+  <a href="https://mobylah.com/#token"><strong>$MOBYLAH</strong></a> · Robinhood Chain · <a href="https://robin.etherscan.io/token/0xeb21d3e922f1b72f33b3a9a591d3df6696dca6e8">Etherscan</a><br>
+  <code>0xeb21d3e922f1b72f33b3a9a591d3df6696dca6e8</code>
+</p>
+
 **Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
 
 ## Come back to a draft
