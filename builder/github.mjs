@@ -198,7 +198,16 @@ export function github(repo, request = api) {
     return commitLink(commit.sha)
   }
   let checkpoint
-  async function report(job) {
+  const pending = new Map()
+  function report(job) {
+    if (!pending.has(job))
+      pending.set(
+        job,
+        loadReport(job).finally(() => pending.delete(job)),
+      )
+    return pending.get(job)
+  }
+  async function loadReport(job) {
     check(typeof job === 'string' && jobPattern.test(job), 'Use the job returned by ios_build_test.')
     const [, commit] = await Promise.all([owner(), head(job)])
     const runs = await get('/actions/runs?head_sha=' + commit + '&event=push&per_page=30')

@@ -74,3 +74,36 @@ test('Invalid codes, mismatched jobs and third-party endpoints fail before any u
   await assert.rejects(other.monitor.connect({ name, code }))
   assert.equal(other.updates.length, 0)
 })
+
+test('a manual report overlapping an automatic final upload sends only one terminal update', async () => {
+  const requests = []
+  let ready, release
+  const pending = new Promise((resolve) => {
+    ready = resolve
+  })
+  const gate = new Promise((resolve) => {
+    release = resolve
+  })
+  const monitor = viewer({
+    repo,
+    remote: { owner: async () => true },
+    origin: 'https://mobylah.com',
+    request: async (_, init) => {
+      const data = JSON.parse(init.body)
+      if (data.code)
+        return Response.json({ writer: 'post_' + 'a'.repeat(43), expires: Date.now() + 5400000 })
+      requests.push(data.state || 'unexpected heartbeat')
+      ready()
+      await gate
+      return new Response('{}', { status: requests.length === 1 ? 200 : 410 })
+    },
+  })
+  await monitor.connect({ name, code, job })
+  const report = { job, state: 'passed', url: 'https://github.com/' + repo + '/actions/runs/10' }
+  const first = monitor.observe('ios_report', { job }, report)
+  await pending
+  const second = monitor.observe('ios_report', { job }, report)
+  release()
+  await Promise.all([first, second])
+  assert.deepEqual(requests, ['passed'])
+})

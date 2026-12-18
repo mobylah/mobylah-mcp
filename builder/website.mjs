@@ -22,7 +22,7 @@ export function viewer({
       method: 'POST',
       redirect: 'error',
       credentials: 'omit',
-      signal: AbortSignal.timeout(9000),
+      signal: AbortSignal.timeout(data.screens?.length ? 30000 : 9000),
       headers: { 'Content-Type': 'application/json', ...(s ? { 'X-Mobylah-View': s.writer } : {}) },
       body: JSON.stringify(data),
     })
@@ -58,10 +58,16 @@ export function viewer({
     const payload = { ...s.local, ...data }
     // Keep in-flight requests ordered, including manual refreshes during a background poll.
     const next = s.upload.then(async () => {
-      if (s !== session || serial !== s.serial) return
+      if (s !== session || s.done || serial !== s.serial) return
       const signature = digest(JSON.stringify(payload))
       await send(s.sent === signature ? { heartbeat: true } : payload, s)
       s.sent = signature
+      // The site revokes the writer when it accepts the final report. Mark it
+      // complete before the next queued update runs, even for a manual refresh.
+      if (['passed', 'failed', 'expired'].includes(data.state)) {
+        s.done = true
+        clearTimeout(s.timer)
+      }
     })
     s.upload = next.catch(() => {})
     await next
@@ -99,10 +105,6 @@ export function viewer({
       device: d.device || '',
       runtime: d.runtime || '',
     })
-    if (['passed', 'failed', 'expired'].includes(state)) {
-      s.done = true
-      clearTimeout(s.timer)
-    }
   }
   return {
     async connect({ code, name, job }) {
