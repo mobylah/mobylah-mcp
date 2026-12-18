@@ -55,7 +55,8 @@ function check() {
   report.stage = 'simulator'
   report.xcode = run('xcodebuild',['-version']).text.trim().split('\n')[0]
   const list = JSON.parse(xcrun('simctl','list','devices','available','-j')).devices
-  const iPhones = Object.entries(list).filter(([k]) => k.includes('SimRuntime.iOS-'))
+  const sdk = xcrun('--sdk','iphonesimulator','--show-sdk-version').trim().split('.')[0]
+  const iPhones = Object.entries(list).filter(([k]) => k.includes('SimRuntime.iOS-'+sdk+'-'))
     .sort(([a],[b]) => b.localeCompare(a,'en',{numeric:true})).flatMap(([runtime,devices]) =>
       devices.filter(d => d.name.startsWith('iPhone ') && d.isAvailable).map(d => ({...d,runtime})))
   const device = iPhones.find(d => /^iPhone \d+( Pro)?$/.test(d.name)) || iPhones[0]
