@@ -35,6 +35,10 @@ Send one chosen picture to an image-capable agent or read printed English locall
 
 Run two SwiftUI apps on the same simulator. Follow a public Robinhood Chain transfer from Relay into Tide and test broken links. The sample project and 30 offline parser checks are public. The controller used in the experiment is internal.
 
+## Developer preview · [Cloud build 1.9](docs/releases/1.9-preview.md)
+
+Check how a cloud agent built Fairshare from an empty project and tested two screens on an iPhone simulator. The recorded run, Xcode project and offline verifier are public. Cloud provisioning is limited to internal tests. Editable controls and repeatability across different app briefs are still open questions.
+
 ## Exploring
 
 - **Scheduled checks** — Run a scoped recurring task with a visible history, a usage limit and a stop switch.

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "five",
+    "project": "fairshare",
+    "provider": "limrun-trial-qa",
+    "sha256": "a10b2e02e040ea6e4beb2a2bd54d3881304d4850668d01d7b2fb0d858495f9db",
+    "state": "passed",
+    "cancelRequested": false,
+    "created": 1797629781927,
+    "updated": 1797629813953,
+    "active": false,
+    "built": true,
+    "bundle": "com.mobylah.lab.fairshare",
+    "trace": [
+      {
+        "screen": "5d353eac07828b56",
+        "matched": [
+          "5"
+        ],
+        "labels": [
+          "Fairshare Guide",
+          "Article for 3 Members",
+          "Article for 5 Members",
+          "3",
+          "5"
+        ],
+        "decision": "tap",
+        "target": "Article for 5 Members"
+      },
+      {
+        "screen": "46bc3549429c2164",
+        "matched": [
+          "5",
+          "3146422",
+          "1"
+        ],
+        "labels": [
+          "Back",
+          "Article for 5 Members",
+          "Member Count: 5",
+          "Whole Tokens per Member: 3.146.422",
+          "Leftover Tokens: 1",
+          "5",
+          "3146422",
+          "1"
+        ],
+        "decision": "verified"
+      }
+    ],
+    "outcome": "passed",
+    "matched": [
+      "5",
+      "3146422",
+      "1"
+    ],
+    "missing": [],
+    "released": true
+  },
+  {
+    "id": "three",
+    "project": "fairshare",
+    "provider": "limrun-trial-qa",
+    "sha256": "a10b2e02e040ea6e4beb2a2bd54d3881304d4850668d01d7b2fb0d858495f9db",
+    "state": "passed",
+    "cancelRequested": false,
+    "created": 1797629814040,
+    "updated": 1797629836437,
+    "active": false,
+    "built": true,
+    "bundle": "com.mobylah.lab.fairshare",
+    "trace": [
+      {
+        "screen": "5d353eac07828b56",
+        "matched": [
+          "3"
+        ],
+        "labels": [
+          "Fairshare Guide",
+          "Article for 3 Members",
+          "Article for 5 Members",
+          "3",
+          "5"
+        ],
+        "decision": "tap",
+        "target": "Article for 3 Members"
+      },
+      {
+        "screen": "5f3dad8cf3435c77",
+        "matched": [
+          "3",
+          "5244037",
+          "0"
+        ],
+        "labels": [
+          "Back",
+          "Article for 3 Members",
+          "Member Count: 3",
+          "Whole Tokens per Member: 5.244.037",
+          "Leftover Tokens: 0",
+          "3",
+          "5244037",
+          "0"
+        ],
+        "decision": "verified"
+      }
+    ],
+    "outcome": "passed",
+    "matched": [
+      "3",
+      "5244037",
+      "0"
+    ],
+    "missing": [],
+    "released": true
+  }
+]

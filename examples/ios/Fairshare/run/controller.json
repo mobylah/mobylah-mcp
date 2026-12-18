@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "submitted": 1797629728146,
+  "closed": true,
+  "events": [
+    {
+      "at": 1797629734150,
+      "name": "Railway dispatch"
+    },
+    {
+      "at": 1797629736091,
+      "name": "trial scope verified"
+    },
+    {
+      "at": 1797629736826,
+      "name": "ios created"
+    },
+    {
+      "at": 1797629737558,
+      "name": "xcode created"
+    },
+    {
+      "at": 1797629737559,
+      "name": "remote worker started"
+    },
+    {
+      "at": 1797629837400,
+      "name": "evidence collected"
+    },
+    {
+      "at": 1797629838007,
+      "name": "xcode release requested",
+      "count": 1
+    },
+    {
+      "at": 1797629838564,
+      "name": "ios release requested",
+      "count": 1
+    },
+    {
+      "at": 1797629838565,
+      "name": "Railway finished"
+    }
+  ],
+  "swift": "c74a3f515ac7b77dd39c40977aa82b7e8a1986cf90d770c2ac279077a6dc3e8f",
+  "archive": "a10b2e02e040ea6e4beb2a2bd54d3881304d4850668d01d7b2fb0d858495f9db"
+}

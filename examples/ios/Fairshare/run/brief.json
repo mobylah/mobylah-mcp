@@ -1,0 +1,22 @@
+{
+  "name": "Fairshare",
+  "task": "Build a read-only iOS guide called Fairshare. A club has 15732111 whole MOBYLAH. It needs two articles: 3 members and 5 members. Give each article its own NavigationLink from the home page. Each article should display its member count, whole tokens per member and leftover tokens, calculated with division and modulo from one constant total. Use only constants. No user input, picker or state. Keep it short.",
+  "cases": [
+    {
+      "goal": "View the article for 5 members",
+      "expected": [
+        "5",
+        "3146422",
+        "1"
+      ]
+    },
+    {
+      "goal": "View the article for 3 members",
+      "expected": [
+        "3",
+        "5244037",
+        "0"
+      ]
+    }
+  ]
+}

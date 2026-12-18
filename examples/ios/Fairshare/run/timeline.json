@@ -1,0 +1,338 @@
+[
+  {
+    "at": "2026-12-18T21:35:39.978Z",
+    "event": "machine",
+    "host": "darwin",
+    "arch": "arm64",
+    "node": "v22.24.0",
+    "xcode": "Xcode 27.2\nBuild version 27B52"
+  },
+  {
+    "at": "2026-12-18T21:35:40.055Z",
+    "event": "mcp_connected",
+    "server": {
+      "name": "mobylah-ios-cloud",
+      "version": "1.9.0"
+    },
+    "tools": [
+      "ios_project",
+      "ios_write",
+      "ios_read",
+      "ios_package",
+      "ios_build_test",
+      "ios_report",
+      "ios_cancel",
+      "ios_delete"
+    ]
+  },
+  {
+    "at": "2026-12-18T21:35:40.057Z",
+    "event": "ios_project",
+    "id": "fairshare",
+    "revision": 0,
+    "files": []
+  },
+  {
+    "at": "2026-12-18T21:35:40.058Z",
+    "event": "brief",
+    "name": "Fairshare",
+    "swiftFiles": 0,
+    "checks": 2
+  },
+  {
+    "at": "2026-12-18T21:35:42.738Z",
+    "event": "verified",
+    "file": "engine.tar.gz",
+    "sha256": "37b5ee4943c0beba867aa256c050c895eaf85ba7c238afbe09a3bf4e75568dc9"
+  },
+  {
+    "at": "2026-12-18T21:36:00.219Z",
+    "event": "verified",
+    "file": "model.gguf",
+    "sha256": "724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7"
+  },
+  {
+    "at": "2026-12-18T21:36:11.787Z",
+    "event": "needs_revision",
+    "pass": 0,
+    "repair": "Use only the single SwiftUI import. Remove every other import, publisher and observer.",
+    "stage": "policy"
+  },
+  {
+    "at": "2026-12-18T21:36:21.846Z",
+    "event": "generated",
+    "bytes": 1641,
+    "sha256": "c74a3f515ac7b77dd39c40977aa82b7e8a1986cf90d770c2ac279077a6dc3e8f"
+  },
+  {
+    "at": "2026-12-18T21:36:21.848Z",
+    "event": "ios_write",
+    "id": "fairshare",
+    "revision": 1,
+    "file": "Generated.swift",
+    "sha256": "c74a3f515ac7b77dd39c40977aa82b7e8a1986cf90d770c2ac279077a6dc3e8f"
+  },
+  {
+    "at": "2026-12-18T21:36:21.849Z",
+    "event": "ios_package",
+    "revision": 1,
+    "files": [
+      "Sources/Generated.swift",
+      "Fairshare.xcodeproj/project.pbxproj",
+      "Fairshare.xcodeproj/xcshareddata/xcschemes/Fairshare.xcscheme"
+    ],
+    "sha256": "a10b2e02e040ea6e4beb2a2bd54d3881304d4850668d01d7b2fb0d858495f9db"
+  },
+  {
+    "at": "2026-12-18T21:36:21.926Z",
+    "event": "mcp_connected",
+    "server": {
+      "name": "mobylah-ios-cloud",
+      "version": "1.9.0"
+    },
+    "tools": [
+      "ios_project",
+      "ios_write",
+      "ios_read",
+      "ios_package",
+      "ios_build_test",
+      "ios_report",
+      "ios_cancel",
+      "ios_delete"
+    ]
+  },
+  {
+    "at": "2026-12-18T21:36:21.928Z",
+    "event": "ios_build_test",
+    "id": "five",
+    "sha256": "a10b2e02e040ea6e4beb2a2bd54d3881304d4850668d01d7b2fb0d858495f9db",
+    "state": "queued"
+  },
+  {
+    "at": "2026-12-18T21:36:21.931Z",
+    "event": "client_closed",
+    "job": "five"
+  },
+  {
+    "at": "2026-12-18T21:36:21.938Z",
+    "event": "xcodebuild",
+    "scheme": "Fairshare",
+    "sha256": "a10b2e02e040ea6e4beb2a2bd54d3881304d4850668d01d7b2fb0d858495f9db"
+  },
+  {
+    "at": "2026-12-18T21:36:29.183Z",
+    "event": "compiled",
+    "bytes": 40216,
+    "binary": "9cfa38997f1cc7235f3f86dbafdca4e1ef3bb8d41e747351c634317e8def54ad",
+    "swiftLibrary": "9ab373a030fed92e806f9471ee40d81c8e04aa0e3732c2c74d9985e8988527ca"
+  },
+  {
+    "at": "2026-12-18T21:36:37.353Z",
+    "event": "installed",
+    "bundle": "com.mobylah.lab.fairshare"
+  },
+  {
+    "at": "2026-12-18T21:36:42.278Z",
+    "event": "observation",
+    "labels": [
+      "Fairshare Guide",
+      "Article for 3 Members",
+      "Article for 5 Members"
+    ],
+    "controls": [
+      "Article for 3 Members",
+      "Article for 5 Members"
+    ]
+  },
+  {
+    "at": "2026-12-18T21:36:44.062Z",
+    "event": "screenshot",
+    "file": "five-start.png",
+    "sha256": "adaa54b45102e5557701c8cc0b21a34dff0dab3e0abb37ff4dbb72e8fe2cd993"
+  },
+  {
+    "at": "2026-12-18T21:36:46.831Z",
+    "event": "tap",
+    "label": "Article for 5 Members"
+  },
+  {
+    "at": "2026-12-18T21:36:49.189Z",
+    "event": "observation",
+    "labels": [
+      "Back",
+      "Article for 5 Members",
+      "Member Count: 5",
+      "Whole Tokens per Member: 3.146.422",
+      "Leftover Tokens: 1"
+    ],
+    "controls": [
+      "Back"
+    ]
+  },
+  {
+    "at": "2026-12-18T21:36:51.307Z",
+    "event": "observation",
+    "labels": [
+      "Back",
+      "Article for 5 Members",
+      "Member Count: 5",
+      "Whole Tokens per Member: 3.146.422",
+      "Leftover Tokens: 1"
+    ],
+    "controls": [
+      "Back"
+    ]
+  },
+  {
+    "at": "2026-12-18T21:36:52.751Z",
+    "event": "screenshot",
+    "file": "five-result.png",
+    "sha256": "6c1d02216b17ddb671b868ed783128a071d6d14038399dcccdbf5bf5f1bbe77b"
+  },
+  {
+    "at": "2026-12-18T21:36:54.037Z",
+    "event": "mcp_connected",
+    "server": {
+      "name": "mobylah-ios-cloud",
+      "version": "1.9.0"
+    },
+    "tools": [
+      "ios_project",
+      "ios_write",
+      "ios_read",
+      "ios_package",
+      "ios_build_test",
+      "ios_report",
+      "ios_cancel",
+      "ios_delete"
+    ]
+  },
+  {
+    "at": "2026-12-18T21:36:54.039Z",
+    "event": "ios_report",
+    "id": "five",
+    "sha256": "a10b2e02e040ea6e4beb2a2bd54d3881304d4850668d01d7b2fb0d858495f9db",
+    "state": "passed"
+  },
+  {
+    "at": "2026-12-18T21:36:54.041Z",
+    "event": "ios_build_test",
+    "id": "three",
+    "sha256": "a10b2e02e040ea6e4beb2a2bd54d3881304d4850668d01d7b2fb0d858495f9db",
+    "state": "queued"
+  },
+  {
+    "at": "2026-12-18T21:36:54.044Z",
+    "event": "client_closed",
+    "job": "three"
+  },
+  {
+    "at": "2026-12-18T21:36:54.052Z",
+    "event": "xcodebuild",
+    "scheme": "Fairshare",
+    "sha256": "a10b2e02e040ea6e4beb2a2bd54d3881304d4850668d01d7b2fb0d858495f9db"
+  },
+  {
+    "at": "2026-12-18T21:36:59.460Z",
+    "event": "compiled",
+    "bytes": 40216,
+    "binary": "9cfa38997f1cc7235f3f86dbafdca4e1ef3bb8d41e747351c634317e8def54ad",
+    "swiftLibrary": "a25778c319cda0351a6d6bb021844c59b607f51fe1d8c499698b5f177bd46dcf"
+  },
+  {
+    "at": "2026-12-18T21:37:02.380Z",
+    "event": "installed",
+    "bundle": "com.mobylah.lab.fairshare"
+  },
+  {
+    "at": "2026-12-18T21:37:05.610Z",
+    "event": "observation",
+    "labels": [
+      "Fairshare Guide",
+      "Article for 3 Members",
+      "Article for 5 Members"
+    ],
+    "controls": [
+      "Article for 3 Members",
+      "Article for 5 Members"
+    ]
+  },
+  {
+    "at": "2026-12-18T21:37:07.111Z",
+    "event": "screenshot",
+    "file": "three-start.png",
+    "sha256": "2a67afb772e1060c1259c6d335049507ee66238f51efc82eb1f1176b799dad12"
+  },
+  {
+    "at": "2026-12-18T21:37:09.847Z",
+    "event": "tap",
+    "label": "Article for 3 Members"
+  },
+  {
+    "at": "2026-12-18T21:37:11.826Z",
+    "event": "observation",
+    "labels": [
+      "Back",
+      "Article for 3 Members",
+      "Member Count: 3",
+      "Whole Tokens per Member: 5.244.037",
+      "Leftover Tokens: 0"
+    ],
+    "controls": [
+      "Back"
+    ]
+  },
+  {
+    "at": "2026-12-18T21:37:13.819Z",
+    "event": "observation",
+    "labels": [
+      "Back",
+      "Article for 3 Members",
+      "Member Count: 3",
+      "Whole Tokens per Member: 5.244.037",
+      "Leftover Tokens: 0"
+    ],
+    "controls": [
+      "Back"
+    ]
+  },
+  {
+    "at": "2026-12-18T21:37:15.224Z",
+    "event": "screenshot",
+    "file": "three-result.png",
+    "sha256": "29576d34ef42b3a7d58a6ee14181597a1fc9cade1d933be694aab7403c20f69c"
+  },
+  {
+    "at": "2026-12-18T21:37:16.511Z",
+    "event": "mcp_connected",
+    "server": {
+      "name": "mobylah-ios-cloud",
+      "version": "1.9.0"
+    },
+    "tools": [
+      "ios_project",
+      "ios_write",
+      "ios_read",
+      "ios_package",
+      "ios_build_test",
+      "ios_report",
+      "ios_cancel",
+      "ios_delete"
+    ]
+  },
+  {
+    "at": "2026-12-18T21:37:16.512Z",
+    "event": "ios_report",
+    "id": "three",
+    "sha256": "a10b2e02e040ea6e4beb2a2bd54d3881304d4850668d01d7b2fb0d858495f9db",
+    "state": "passed"
+  },
+  {
+    "at": "2026-12-18T21:37:16.512Z",
+    "event": "done",
+    "states": [
+      "passed",
+      "passed"
+    ]
+  }
+]

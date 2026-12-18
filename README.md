@@ -11,6 +11,7 @@
   <a href="https://mobylah.com/phone"><strong>Open phone</strong></a> ·
   <a href="docs/connect.md"><strong>Connect</strong></a> ·
   <a href="docs/tools.md"><strong>15 tools</strong></a> ·
+  <a href="docs/releases/1.9-preview.md"><strong>iOS builds</strong></a> ·
   <a href="ROADMAP.md"><strong>Roadmap</strong></a>
 </p>
 
@@ -20,6 +21,25 @@
 </p>
 
 **Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
+
+## What happens after the MCP client disconnects?
+
+We sent a brief to an empty iOS project and closed the client. In **110.4 seconds**, a cloud worker wrote Swift, corrected an unsupported import and tested two ways of splitting the same token pool on an iPhone simulator.
+
+| Developer preview | What you can do |
+| --- | --- |
+| [1.9 · Cloud build](docs/releases/1.9-preview.md) | Verify the recorded MCP run, Swift source, four screenshots and both calculations on any computer with Node.js 24+. |
+| [1.8 · Local Xcode](docs/releases/1.8-preview.md) | Run two SwiftUI apps on one iPhone simulator and test the handoff between them. |
+
+Try the offline check from a checkout of this repository.
+
+```sh
+npm run verify:cloud
+```
+
+[See the screens](docs/releases/1.9-preview.md) · [Inspect the Swift](examples/ios/Fairshare/Sources/Generated.swift) · [Download the evidence](https://github.com/mobylah/mobylah-mcp/releases/download/v1.9.0-preview.1/Mobylah-Fairshare-proof.zip)
+
+The cloud builder is private. The verification command reads local files and uses no cloud credits.
 
 ## Would your agent notice the wrong receipt?
 
@@ -105,6 +125,7 @@ Use Node.js 24 or later from the repository root. The optional browser check nee
 
 | Command | What it does |
 | --- | --- |
+| `npm run verify:cloud` | Verify the recorded Fairshare build and UI checks offline. |
 | `npm run test:tide` | Compile and run 30 Swift fixture checks offline. |
 | `npm run watch` | Compare two releases, save a note and schedule a review. |
 | `npm run browser` | Add a [local mobile WebKit check](docs/browser.md) of the GitHub pages before pairing. |
@@ -118,7 +139,7 @@ Use Node.js 24 or later from the repository root. The optional browser check nee
 
 Each live example opens its own MCP session. Run these examples in a private terminal. The scripts need no model key. Agent Browser chooses links on the server.
 
-[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 beta](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
+[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 beta](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [1.9 Fairshare](docs/releases/1.9-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
 
 <details>
 <summary>Access, privacy and supported apps</summary>
