@@ -28,6 +28,14 @@ Describe your app to your coding agent. It can write Swift, package a complete X
 
 **[Set up iOS Builder](builder/README.md)** · [Eight MCP tools](builder/README.md#tools) · [Example brief](builder/README.md#try-your-own-brief)
 
+**Lineup** started as an empty project. Our agent wrote a SwiftUI ticket desk, checked duplicate tickets and tested whether undoing an admission freed a seat. [All three UI tests passed](https://github.com/mobylah/mobylah-mcp/actions/runs/50408613906) on an iPhone 16 simulator. [See the code and all 12 screenshots](docs/lineup/README.md).
+
+<p align="center">
+  <img width="28%" src="docs/lineup/mob-3-07.jpg" alt="The room is full after two admissions.">
+  <img width="28%" src="docs/lineup/mob-3-09.jpg" alt="Removing ticket B24 frees one seat.">
+  <img width="28%" src="docs/lineup/mob-3-13.jpg" alt="Ticket C36 fills the available seat.">
+</p>
+
 **Developer preview.** Use a personal public fork with GitHub Actions enabled. Source, test data, logs and screenshots are public. You can keep the project local until you approve publishing it. Each test run uses a temporary simulator. The separate `mobylah-ios` stdio server runs beside your coding agent. Simulator startup can take several minutes or time out.
 
 ## What happens after the MCP client disconnects?

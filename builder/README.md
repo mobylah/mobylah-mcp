@@ -28,6 +28,8 @@ Setup reads your GitHub settings. It does not create a fork or run any jobs. If 
 
 ## Try your own brief
 
+[Open the recorded Lineup run](../docs/lineup/README.md) to compare the agent's Swift code, test plan and screenshots.
+
 ```text
 Use the mobylah-ios tools. Start an empty SwiftUI project called Lineup
 for a small venue. Accept ticket codes, prevent duplicate entry, enforce

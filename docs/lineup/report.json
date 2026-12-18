@@ -1,0 +1,90 @@
+{
+  "job": "ios/lineup-35488279adb9c602",
+  "commit": "286aa3ef0b4f2a8729653511c792e762078bb6c2",
+  "source": "https://github.com/mobylah/mobylah-mcp/tree/286aa3ef0b4f2a8729653511c792e762078bb6c2/App",
+  "state": "passed",
+  "url": "https://github.com/mobylah/mobylah-mcp/actions/runs/50408613906",
+  "conclusion": "success",
+  "details": {
+    "sha": "286aa3ef0b4f2a8729653511c792e762078bb6c2",
+    "status": "passed",
+    "stage": "done",
+    "project": "Lineup",
+    "digest": "35488279adb9c60290906d4470affc186bd831d2d2c9b7e5fd04ff35fa69ee50",
+    "tests": [
+      "Reject unknown code and preserve both seats",
+      "Reject duplicate entry",
+      "Respect capacity and recover one seat"
+    ],
+    "xcode": "Xcode 16.4",
+    "compiled": true,
+    "device": "iPhone 16",
+    "runtime": "iOS-18-5",
+    "launched": true,
+    "diagnostic": "",
+    "passed": 3,
+    "failed": 0
+  },
+  "screens": [
+    {
+      "id": "mob-1-00",
+      "test": 1,
+      "step": 0
+    },
+    {
+      "id": "mob-1-03",
+      "test": 1,
+      "step": 3
+    },
+    {
+      "id": "mob-1-04",
+      "test": 1,
+      "step": 4
+    },
+    {
+      "id": "mob-2-00",
+      "test": 2,
+      "step": 0
+    },
+    {
+      "id": "mob-2-03",
+      "test": 2,
+      "step": 3
+    },
+    {
+      "id": "mob-2-06",
+      "test": 2,
+      "step": 6
+    },
+    {
+      "id": "mob-2-07",
+      "test": 2,
+      "step": 7
+    },
+    {
+      "id": "mob-3-00",
+      "test": 3,
+      "step": 0
+    },
+    {
+      "id": "mob-3-07",
+      "test": 3,
+      "step": 7
+    },
+    {
+      "id": "mob-3-09",
+      "test": 3,
+      "step": 9
+    },
+    {
+      "id": "mob-3-12",
+      "test": 3,
+      "step": 12
+    },
+    {
+      "id": "mob-3-13",
+      "test": 3,
+      "step": 13
+    }
+  ]
+}
