@@ -13,7 +13,9 @@ concurrency:
 jobs:
   simulator:
     if: github.event.repository.private == false && github.actor_id == format('{0}', github.event.repository.owner.id)
-    runs-on: macos-26-intel
+    runs-on: macos-15-intel
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803

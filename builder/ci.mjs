@@ -6,22 +6,34 @@ import { packageProject } from './project.mjs'
 
 const { GITHUB_SHA: sha, GITHUB_REF_NAME: branch } = process.env
 const report = { sha, status: 'failed', stage: 'prepare', screens: [] }
-const env = Object.fromEntries(['HOME','PATH','TMPDIR','LANG','DEVELOPER_DIR','USER','LOGNAME'].filter(k => process.env[k]).map(k => [k, process.env[k]]))
+const env = Object.fromEntries(
+  ['HOME', 'PATH', 'TMPDIR', 'LANG', 'DEVELOPER_DIR', 'USER', 'LOGNAME']
+    .filter((k) => process.env[k])
+    .map((k) => [k, process.env[k]]),
+)
 const run = (command, args, timeout = 35000, allowFailure = false) => {
-  const task = spawnSync(command, args, { env, encoding: 'utf8', timeout, maxBuffer: 12 * 1024 * 1024 })
+  const task = spawnSync(command, args, {
+    env,
+    encoding: 'utf8',
+    timeout,
+    killSignal: 'SIGKILL',
+    maxBuffer: 12 * 1024 * 1024,
+  })
   const text = [task.stdout, task.stderr, task.error?.message].filter(Boolean).join('\n')
   if (!allowFailure && task.status !== 0) throw Error(command + ' ' + text.slice(-1600))
   return { ok: task.status === 0, text }
 }
 const json = (file) => JSON.parse(readFileSync(file, 'utf8'))
 const xcrun = (...args) => run('xcrun', args).text
-const read = name => readFileSync('App/' + name, 'utf8')
+const read = (name) => readFileSync('App/' + name, 'utf8')
 const results = resolve('Checks.xcresult')
 function capture() {
   const dir = resolve('screens')
-  xcrun('xcresulttool','export','attachments','--path',results,'--output-path',dir)
+  xcrun('xcresulttool', 'export', 'attachments', '--path', results, '--output-path', dir)
   const data = json(dir + '/manifest.json')
-  const attachments = Array.isArray(data) ? data.flatMap(entry => entry.attachments || []) : data.attachments
+  const attachments = Array.isArray(data)
+    ? data.flatMap((entry) => entry.attachments || [])
+    : data.attachments
   for (const item of attachments || []) {
     const title = item.suggestedHumanReadableName || item.name || ''
     const id = /mob-([1-4])-([0-9]{2})/.exec(title)
@@ -29,70 +41,117 @@ function capture() {
     const file = dir + '/' + basename(item.exportedFileName)
     if (!lstatSync(file).isFile()) throw Error('Bad attachment')
     const path = dir + '/' + id[0] + '.jpg'
-    run('sips',['-s','format','jpeg','-s','formatOptions','85','-Z','1450',file,'--out',path])
+    run('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '85', '-Z', '1450', file, '--out', path])
     const image = readFileSync(path)
     if (image.length > 550000) throw Error('Oversized test image')
-    report.screens.push({ id: id[0], test: Number(id[1]), step: Number(id[2]), jpeg: image.toString('base64') })
+    report.screens.push({
+      id: id[0],
+      test: Number(id[1]),
+      step: Number(id[2]),
+      jpeg: image.toString('base64'),
+    })
   }
-  report.screens.sort((a,b) => a.id.localeCompare(b.id))
+  report.screens.sort((a, b) => a.id.localeCompare(b.id))
 }
 function check() {
   const { name, tests } = json('App/plan.json')
-  const files = Object.fromEntries(readdirSync('App/Sources').map(f => [f, read('Sources/'+f)]))
-  const project = packageProject(name,files,tests)
-  if (branch !== 'ios/' + name.toLowerCase() + '-' + project.sha256.slice(0,16)) throw Error('Revision mismatch')
+  const files = Object.fromEntries(readdirSync('App/Sources').map((f) => [f, read('Sources/' + f)]))
+  const project = packageProject(name, files, tests)
+  if (branch !== 'ios/' + name.toLowerCase() + '-' + project.sha256.slice(0, 16))
+    throw Error('Revision mismatch')
   report.project = name
   report.digest = project.sha256
-  report.tests = tests.map(test => test.name)
+  report.tests = tests.map((test) => test.name)
   const work = resolve('BuildInput')
   mkdirSync(work)
   // Always regenerate the Xcode settings, scheme and harness from trusted code.
   for (const [path, text] of Object.entries(project.files)) {
     if (read(path) !== text) throw Error('Project content mismatch')
-    mkdirSync(resolve(work, path, '..'), {recursive:true})
-    writeFileSync(resolve(work,path),text)
+    mkdirSync(resolve(work, path, '..'), { recursive: true })
+    writeFileSync(resolve(work, path), text)
   }
   report.stage = 'simulator'
-  report.xcode = run('xcodebuild',['-version']).text.trim().split('\n')[0]
-  const list = JSON.parse(xcrun('simctl','list','devices','available','-j')).devices
-  const sdk = xcrun('--sdk','iphonesimulator','--show-sdk-version').trim().split('.')[0]
-  const iPhones = Object.entries(list).filter(([k]) => k.includes('SimRuntime.iOS-'+sdk+'-'))
-    .sort(([a],[b]) => b.localeCompare(a,'en',{numeric:true})).flatMap(([runtime,devices]) =>
-      devices.filter(d => d.name.startsWith('iPhone ') && d.isAvailable).map(d => ({...d,runtime})))
-  const device = iPhones.find(d => /^iPhone \d+( Pro)?$/.test(d.name)) || iPhones[0]
+  report.xcode = run('xcodebuild', ['-version']).text.trim().split('\n')[0]
+  const list = JSON.parse(xcrun('simctl', 'list', 'devices', 'available', '-j')).devices
+  const sdk = xcrun('--sdk', 'iphonesimulator', '--show-sdk-version').trim().split('.')[0]
+  const iPhones = Object.entries(list)
+    .filter(([k]) => k.includes('SimRuntime.iOS-' + sdk + '-'))
+    .sort(([a], [b]) => b.localeCompare(a, 'en', { numeric: true }))
+    .flatMap(([runtime, devices]) =>
+      devices.filter((d) => d.name.startsWith('iPhone ') && d.isAvailable).map((d) => ({ ...d, runtime })),
+    )
+  const device = iPhones.find((d) => /^iPhone \d+( Pro)?$/.test(d.name)) || iPhones[0]
   if (!device) throw Error('No iPhone simulator on this image.')
   report.device = device.name
   report.runtime = device.runtime.split('SimRuntime.')[1]
   console.log(report.xcode, report.device, report.runtime)
-  if (device.state !== 'Booted') run('xcrun',['simctl','boot',device.udid],65000)
+  run('xcrun', ['simctl', 'bootstatus', device.udid, '-b'], 165000)
+  console.log('Simulator ready')
   report.stage = 'xcodebuild'
-  const built = run('xcodebuild',['test','-quiet','-project',work+'/'+name+'.xcodeproj','-scheme',name,
-    '-destination','platform=iOS Simulator,id='+device.udid,'-parallel-testing-enabled','NO',
-    '-derivedDataPath',resolve('Derived'),'-resultBundlePath',results,'-testLanguage','en','-testRegion','US'],490000,true)
-  const errors = built.text.split('\n').filter(x => /error:|failed|expected visible|failure|timed out|not found|unsupported/i.test(x))
+  const built = run(
+    'xcodebuild',
+    [
+      'test',
+      '-project',
+      work + '/' + name + '.xcodeproj',
+      '-scheme',
+      name,
+      '-destination',
+      'platform=iOS Simulator,id=' + device.udid,
+      '-parallel-testing-enabled',
+      'NO',
+      '-derivedDataPath',
+      resolve('Derived'),
+      '-resultBundlePath',
+      results,
+      '-testLanguage',
+      'en',
+      '-testRegion',
+      'US',
+    ],
+    415000,
+    true,
+  )
+  const errors = built.text
+    .split('\n')
+    .filter((x) => /error:|failed|expected visible|failure|timed out|not found|unsupported/i.test(x))
   report.diagnostic = (errors.length ? errors.join('\n') : built.ok ? '' : built.text).slice(-2400)
+  if (built.text.includes('spawnSync xcodebuild ETIMEDOUT'))
+    throw Error('Xcode timed out. Last messages: ' + built.text.slice(-1250))
   if (!existsSync(results)) throw Error('No Xcode result bundle')
-  const summary = JSON.parse(xcrun('xcresulttool','get','test-results','summary','--path',results))
+  const summary = JSON.parse(xcrun('xcresulttool', 'get', 'test-results', 'summary', '--path', results))
   report.passed = summary.passedTests
   report.failed = summary.failedTests
   report.stage = 'ui-tests'
-  const expectedScreens = tests.flatMap(({steps},i) => ['mob-'+(i+1)+'-00',...steps.flatMap((step,j) =>
-    ['capture','expect'].includes(step.action) ? ['mob-'+(i+1)+'-'+String(j+1).padStart(2,'0')] : [])])
+  const expectedScreens = tests.flatMap(({ steps }, i) => [
+    'mob-' + (i + 1) + '-00',
+    ...steps.flatMap((step, j) =>
+      ['capture', 'expect'].includes(step.action)
+        ? ['mob-' + (i + 1) + '-' + String(j + 1).padStart(2, '0')]
+        : [],
+    ),
+  ])
   if (summary.totalTestCount) capture()
-  if (!built.ok || summary.result !== 'Passed' || summary.passedTests !== tests.length || summary.failedTests !== 0) {
+  if (
+    !built.ok ||
+    summary.result !== 'Passed' ||
+    summary.passedTests !== tests.length ||
+    summary.failedTests !== 0
+  ) {
     throw Error(summary.testFailures?.[0]?.failureText || 'Build or UI tests failed')
   }
-  if (!expectedScreens.every(id => report.screens.some(s => s.id === id))) throw Error('Missing screenshot evidence')
+  if (!expectedScreens.every((id) => report.screens.some((s) => s.id === id)))
+    throw Error('Missing screenshot evidence')
   report.status = 'passed'
   report.stage = 'done'
 }
 try {
   check()
 } catch (error) {
-  report.error = error.message.slice(0,1400)
+  report.error = error.message.slice(0, 1400)
   process.exitCode = 1
 } finally {
-  writeFileSync('report.json',JSON.stringify(report),{flag:'wx'})
+  writeFileSync('report.json', JSON.stringify(report), { flag: 'wx' })
   const { screens, ...details } = report
-  console.log(JSON.stringify({...details, screenshots:screens.length}))
+  console.log(JSON.stringify({ ...details, screenshots: screens.length }))
 }
