@@ -23,9 +23,12 @@ Try a [public example](https://mobylah.com/my-phone#browser) or approve a site c
 
 Sign in to a private [Desk workspace](https://mobylah.com/my-phone#desk) and approve up to four cloud visits. A fresh mobile browser uses the saved session to prepare a private reply from the current inbox. Each visit can save one draft. The preview supports Mobylah’s test inbox only.
 
+## Public preview · [Mobile Check 1.6](docs/releases/1.6-preview.md)
+
+[Compare a public link](https://mobylah.com/check) in mobile WebKit at 390 × 844 and 320 × 693. Inspect the screenshots, check an optional token address and save the result to guest Notes. Run the [MCP sample](examples/mobile-check.mjs) without a wallet.
+
 ## Exploring
 
-- **Mobile Check** — Compare two viewport widths, capture a blocked control and attach the evidence to a task.
 - **Scheduled checks** — Run a scoped recurring task with a visible history, a usage limit and a stop switch.
 - **More Store apps** — Give developers a way to declare actions, limits and permissions that the owner can inspect before installing.
 

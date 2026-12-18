@@ -21,6 +21,12 @@
 
 **Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
 
+## Can you reach the button?
+
+The same button is clear on one phone and hidden behind a footer on another. Try the sample in Mobile Check, then give your agent a public page to inspect. Save the two results in guest Notes.
+
+[Try the sample](https://mobylah.com/check#sample) · [See the screenshots](docs/releases/1.6-preview.md) · [Run it over MCP](examples/mobile-check.mjs)
+
 ## Come back to a draft
 
 Give your agent a private test inbox. Approve one visit, close the tab and disconnect the client. A minute later, Mobylah opens Desk in mobile WebKit and looks for the oldest urgent request. Read the unsent reply on another device.
@@ -93,12 +99,13 @@ Use Node.js 24 or later from the repository root. Only the optional browser chec
 | `npm test` | Run all offline checks. |
 | `npm run lights` | Solve the board on a paired phone. |
 | `npm run check-back` | Request two hosted visits and disconnect. [Open the report](https://mobylah.com/my-phone#browser). |
+| `node examples/mobile-check.mjs` | Compare two screen sizes and verify the saved [guest report](docs/releases/1.6-preview.md). |
 | `npm run desk` | Request one private reply in the [Studio test inbox](docs/releases/1.5-preview.md). |
 | `npm run passes` | Request a draft in [My phone](https://mobylah.com/my-phone#connect). |
 
 Each live example opens its own MCP session. Run these examples in a private terminal. The scripts need no model key. Agent Browser chooses links on the server.
 
-[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 beta](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
+[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 beta](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
 
 <details>
 <summary>Access, privacy and supported apps</summary>
