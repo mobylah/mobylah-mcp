@@ -229,6 +229,10 @@ export function github(repo, request = api) {
       return {
         ...result,
         startedAt: current?.started_at,
+        launched: steps.some(
+          (item) =>
+            item.name === 'Start iOS and capture the first app launch' && item.conclusion === 'success',
+        ),
         compiled: steps.some(
           (item) => item.name === 'Compile the app and test bundle' && item.conclusion === 'success',
         ),
