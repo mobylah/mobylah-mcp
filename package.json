@@ -10,6 +10,7 @@
   },
   "exports": "./src/client.mjs",
   "scripts": {
+    "test:tide": "node examples/ios/check-tide.mjs",
     "demo": "node examples/offline.mjs",
     "lights": "node examples/live.mjs lights",
     "desk": "node examples/live.mjs desk",

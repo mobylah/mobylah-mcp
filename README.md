@@ -21,6 +21,12 @@
 
 **Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
 
+## Would your agent notice the wrong receipt?
+
+We broke a link between two iOS apps. The right app opened, but the receipt was missing. Mobylah caught the error by checking the transfer itself. Try the same handoff with **Relay** and **Tide**, a watch-only app for Robinhood Chain.
+
+[1.8 · Local Xcode preview](docs/releases/1.8-preview.md) · [Open the two-app project](examples/ios/Tide) · [Test the Swift parser](examples/ios/Tide/Tests/NetworkChecks.swift)
+
 ## Take your agent with you
 
 Photograph a conference schedule. Ask your agent to pick a talk that fits between meetings and send the room, start time and what to bring back to your phone. Check the result against the photo, then open directions or add it to your calendar.
@@ -93,12 +99,13 @@ Enter the code within three minutes and tell the agent to continue. Try tapping 
 
 [Copy a task](docs/connect.md) · [See the approval screen](docs/passes.md)
 
-## Run the JavaScript examples
+## Run the examples
 
-Use Node.js 24 or later from the repository root. Only the optional browser check needs a separate install.
+Use Node.js 24 or later from the repository root. The optional browser check needs WebKit. The Tide parser check requires Xcode on macOS.
 
 | Command | What it does |
 | --- | --- |
+| `npm run test:tide` | Compile and run 30 Swift fixture checks offline. |
 | `npm run watch` | Compare two releases, save a note and schedule a review. |
 | `npm run browser` | Add a [local mobile WebKit check](docs/browser.md) of the GitHub pages before pairing. |
 | `npm run demo` | Solve a sample board offline. |
@@ -111,7 +118,7 @@ Use Node.js 24 or later from the repository root. Only the optional browser chec
 
 Each live example opens its own MCP session. Run these examples in a private terminal. The scripts need no model key. Agent Browser chooses links on the server.
 
-[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 beta](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
+[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 beta](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
 
 <details>
 <summary>Access, privacy and supported apps</summary>

@@ -31,6 +31,10 @@ Sign in to a private [Desk workspace](https://mobylah.com/my-phone#desk) and app
 
 Send one chosen picture to an image-capable agent or read printed English locally. Review a plan on the phone, use Maps and Calendar, and reopen saved checklists offline in the same browser. Next test the full flow with real cameras and calendar apps on physical devices.
 
+## Developer preview · [Local Xcode 1.8](docs/releases/1.8-preview.md)
+
+Run two SwiftUI apps on the same simulator. Follow a public Robinhood Chain transfer from Relay into Tide and test broken links. The sample project and 30 offline parser checks are public. The controller used in the experiment is internal.
+
 ## Exploring
 
 - **Scheduled checks** — Run a scoped recurring task with a visible history, a usage limit and a stop switch.
