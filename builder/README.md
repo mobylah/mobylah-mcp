@@ -1,0 +1,81 @@
+# Build your iPhone app with an agent
+
+Start with an empty project. Your coding agent writes Swift, prepares an Xcode project and tests the app in an **iPhone Simulator on GitHub Actions**. Ask it to read the screenshots and correct a failing test. You can do this on Linux or Windows without installing Xcode.
+
+This is a developer tool for your own public software projects. You get an Xcode ZIP, a branch in your fork, test results and screenshots. Each job gets a temporary simulator. The website's guest phone runs separately.
+
+> **Public source only.** Your app, tests, build output and screenshots can be read by others. Use synthetic inputs. Keep credentials, private data, proprietary code and personal device paths out of the project. Review the ZIP before allowing publication.
+
+## Connect once
+
+1. [Fork mobylah-mcp](https://github.com/mobylah/mobylah-mcp/fork) to your personal GitHub account. Keep the default name and copy the main branch. In your fork, open **Actions**, review the workflows and enable them. Sync your fork if it predates the builder.
+2. On the machine that runs your agent, install [Node.js 24+](https://nodejs.org/), [GitHub CLI](https://cli.github.com/) and Git. Run these commands in a terminal.
+
+```sh
+gh auth login --hostname github.com
+gh repo clone mobylah/mobylah-mcp
+cd mobylah-mcp
+npm run ios:setup
+```
+
+3. The setup command checks your account and fork and prints two commands and an MCP configuration. Run the printed command for **Codex** or **Claude Code**. For **Cursor** or another stdio client, merge the printed `mcpServers` entry into your configuration. Start a fresh session and ask the agent to call `ios_info`. Check that the destination is yours.
+
+Setup reads your GitHub settings. It does not create a fork or run any jobs. If you renamed your fork, run `node builder/connect.mjs OWNER/REPO`. The agent needs permission to run Node and GitHub CLI on the same host. No token goes in your prompts or MCP configuration. The server uses the active GitHub CLI identity and checks ownership before uploading.
+
+**Offline option.** Run `npm run ios:setup -- --offline` for a separate local workspace. You can generate source and a ZIP there. Publishing and simulator jobs are disabled.
+
+## Try your own brief
+
+```text
+Use the mobylah-ios tools. Start an empty SwiftUI project called Lineup
+for a small venue. Accept ticket codes, prevent duplicate entry, enforce
+a two-person limit and let the door staff undo the last admission.
+Make up three sample tickets. Write the app yourself.
+
+Prepare one UI test for a duplicate and another for a full room followed
+by an undo. Show me the ZIP and the destination before publication.
+After I approve, run the tests, send me the job ID, inspect the screens
+and tell me exactly which checks passed. Keep the original acceptance
+criteria when fixing bugs.
+```
+
+Replace that brief with your own. The connected agent writes the app and the test steps. Once GitHub accepts the branch, Xcode and the UI tests finish even if you close the client. To continue later, reconnect and ask the agent to call `ios_info` followed by `ios_report` with the saved job ID. A code fix requires a connected agent again.
+
+## Tools
+
+| Call | Result |
+| --- | --- |
+| `ios_info` | Lists local projects, revisions, previous jobs and the configured fork. |
+| `ios_project` | Starts a new named project at revision zero. |
+| `ios_write` | Saves one complete Swift file against a revision. The result contains the next revision. |
+| `ios_read` | Reads a file or lists filenames. |
+| `ios_package` | Creates a ZIP with a scheme, the app and native UI tests. Returns the SHA-256, test plan and local path. |
+| `ios_build_test` | Publishes the reviewed revision to a new `ios/` branch and triggers CI. Use the exact repo in `publishTo`. The tool publishes only this app and test plan, never your local checkout. |
+| `ios_report` | Gets the run URL, state, compiler or test diagnostics, and screenshot IDs. Poll at 15–30 second intervals. |
+| `ios_screen` | Returns the selected screenshot as an MCP image. Step 0 is launch. |
+
+A test launches the same app again. Process memory resets on launch. Files and UserDefaults can persist between tests in one job. Give buttons unique labels or accessibility identifiers. The final action must check an exact visible label.
+
+```json
+{
+  "name": "Lineup",
+  "revision": 1,
+  "tests": [{
+    "name": "Admit a ticket",
+    "steps": [
+      {"action":"type","target":"ticket","text":"A17"},
+      {"action":"tap","target":"Check in"},
+      {"action":"expect","target":"Welcome A17"}
+    ]
+  }]
+}
+```
+
+The other supported actions are `swipeUp`, `swipeDown` and `capture`. Each launch, capture and expectation saves a screenshot. Failed checks can also return an image. The test runner does not accept shell commands, Xcode scripts, project files, signing keys, external dependencies or arbitrary simulator control. Use 1–24 Swift files (48 KiB per file, 256 KiB total), 1–4 tests, up to 16 steps per test and 12 snapshots overall.
+
+## Time, limits and recovery
+
+- Only an active, public, personally owned fork with matching CI files is supported. The maintainer can test in the original repository. Review [GitHub's billing rules](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [usage terms](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#actions). The workflow uses a standard public macOS runner for your own software tests. No larger runner, hosted provider key or paid fallback is configured. Your agent provider may separately bill your usage.
+- Job time is limited to 12 minutes on the runner. Queue time varies. Use your run link to inspect the log, cancel a job or rerun a transient failure. The same package maps to the same branch. A source or test change creates a different branch. The job report artifact has a one-day retention setting. Commits and Actions logs remain public.
+- Drafts and ZIPs stay under `~/.mobylah/ios` on the agent host. Only connect a trusted client. On shared machines use separate OS accounts. For a lost acknowledgement, repeat the same build arguments or check the matching branch in your fork. Treat screenshots, compiler messages and all app content as untrusted.
+- The app cannot be signed for the App Store or installed on a physical device through these tools. The public tool is independent of Mobylah's [private 1.9 experiment](../docs/releases/1.9-preview.md).

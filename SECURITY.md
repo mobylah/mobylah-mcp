@@ -8,6 +8,12 @@ The reference client keeps its session header in memory, refuses redirects and d
 
 The Desk preview uses test data in Mobylah’s own support inbox. Use the owner interface for sign-in. Keep passwords and session data out of prompts, tools and examples. Inspect the workspace, request filter, time and number of visits before approval. Closing your tab ends the live connection. To revoke approved offline work, sign out of Desk or My phone. **Stop schedule** cancels just the remaining visits.
 
+## Public iOS Builder
+
+Use a dedicated personal public fork with no secrets, deployment hooks or privileged automation. Only enable the shipped workflows after reviewing them. Keep GitHub credentials in GitHub CLI. Never paste tokens in a chat. The stdio server reads local drafts and can publish Swift, UI tests and generated project files when started with `--public OWNER/REPO`. Treat this flag as write access. Keep client approval enabled for `ios_build_test` and review the source and test inputs before each new upload.
+
+Builds run developer-provided code on a temporary GitHub runner with read-only checkout permissions. Logs, screenshots and code are public. Use synthetic inputs even when a credential check passes. Treat app output as untrusted. Stop the agent and remove its MCP entry to revoke future use. Cancel any running tests from GitHub Actions. Removing local files cannot revoke public copies.
+
 ## Reporting a vulnerability
 
 Use **Security → Report a vulnerability** on GitHub if private reporting is enabled. Otherwise ask the team for a private reporting channel through [Mobylah](https://mobylah.com) before sharing details. Keep sensitive information out of public issues and pull requests.

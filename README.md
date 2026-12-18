@@ -11,7 +11,7 @@
   <a href="https://mobylah.com/phone"><strong>Open phone</strong></a> ·
   <a href="docs/connect.md"><strong>Connect</strong></a> ·
   <a href="docs/tools.md"><strong>15 tools</strong></a> ·
-  <a href="docs/releases/1.9-preview.md"><strong>iOS builds</strong></a> ·
+  <a href="builder/README.md"><strong>Build for iPhone</strong></a> ·
   <a href="ROADMAP.md"><strong>Roadmap</strong></a>
 </p>
 
@@ -21,6 +21,14 @@
 </p>
 
 **Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
+
+## Give your agent an empty iOS project
+
+Describe your app to your coding agent. It can write Swift, package a complete Xcode project, run taps and text input on a cloud iPhone Simulator and inspect screenshots when a test fails. Your computer can run Linux or Windows.
+
+**[Set up iOS Builder](builder/README.md)** · [Eight MCP tools](builder/README.md#tools) · [Example brief](builder/README.md#try-your-own-brief)
+
+Use a personal public fork with GitHub Actions enabled. Source, test data, logs and screenshots are public. You can keep the project local until you approve publishing it. Each test run uses a temporary simulator. The separate `mobylah-ios` stdio server runs beside your coding agent.
 
 ## What happens after the MCP client disconnects?
 
@@ -39,7 +47,7 @@ npm run verify:cloud
 
 [See the screens](docs/releases/1.9-preview.md) · [Inspect the Swift](examples/ios/Fairshare/Sources/Generated.swift) · [Download the evidence](https://github.com/mobylah/mobylah-mcp/releases/download/v1.9.0-preview.1/Mobylah-Fairshare-proof.zip)
 
-The cloud builder is private. The verification command reads local files and uses no cloud credits.
+The original Fairshare worker is private. The verification command reads local files and uses no cloud credits. To run your own app, follow the [public builder guide](builder/README.md).
 
 ## Would your agent notice the wrong receipt?
 
@@ -127,6 +135,7 @@ Use Node.js 24 or later from the repository root. The optional browser check nee
 | --- | --- |
 | `npm run verify:cloud` | Verify the recorded Fairshare build and UI checks offline. |
 | `npm run test:tide` | Compile and run 30 Swift fixture checks offline. |
+| `npm run ios:setup` | Check your fork and print the MCP configuration for your agent. |
 | `npm run watch` | Compare two releases, save a note and schedule a review. |
 | `npm run browser` | Add a [local mobile WebKit check](docs/browser.md) of the GitHub pages before pairing. |
 | `npm run demo` | Solve a sample board offline. |
