@@ -197,6 +197,7 @@ export function github(repo, request = api) {
     }
     return commitLink(commit.sha)
   }
+  let checkpoint
   async function report(job) {
     check(typeof job === 'string' && jobPattern.test(job), 'Use the job returned by ios_build_test.')
     const [, commit] = await Promise.all([owner(), head(job)])
@@ -222,11 +223,12 @@ export function github(repo, request = api) {
         ...result,
         hint: 'Waiting for a standard GitHub macOS runner. You can disconnect and resume with this job ID.',
       }
+    let progress
     if (run.status === 'in_progress') {
       const { jobs } = await get('/actions/runs/' + run.id + '/jobs')
       const current = jobs.find((item) => item.name === 'simulator')
       const steps = current?.steps || []
-      return {
+      progress = {
         ...result,
         startedAt: current?.started_at,
         launched: steps.some(
@@ -239,17 +241,23 @@ export function github(repo, request = api) {
         step: steps.find((item) => item.status === 'in_progress')?.name || 'Preparing the runner',
         failedStep: steps.find((item) => item.conclusion === 'failure')?.name,
       }
+      progress.active = Number(/^Run iPhone test ([1-4])$/.exec(progress.step)?.[1] || 0)
+      if (!steps.some((s) => /^Share checkpoint [0-3]$/.test(s.name) && s.conclusion === 'success'))
+        return progress
     }
-    if (run.status !== 'completed') return result
+    if (!progress && run.status !== 'completed') return result
     const artifacts = await get('/actions/runs/' + run.id + '/artifacts')
     const artifact = artifacts.artifacts
       .filter(
         (a) =>
-          a.name === 'ios-report' &&
+          (progress ? /^ios-step-[0-3]$/.test(a.name) : a.name === 'ios-report') &&
           !a.expired &&
           (!run.run_started_at || Date.parse(a.created_at) >= Date.parse(run.run_started_at)),
       )
       .sort((a, b) => b.id - a.id)[0]
+    if (progress && !artifact) return progress
+    if (progress && checkpoint?.id === artifact.id && checkpoint.commit === commit)
+      return { ...progress, details: checkpoint.details }
     if (!artifact)
       return {
         ...result,
@@ -265,6 +273,11 @@ export function github(repo, request = api) {
       details.sha === commit && Array.isArray(details.screens) && details.screens.length <= 12,
       'Incorrect run.',
     )
+    if (progress) {
+      check(job.endsWith('-' + details.digest?.slice(0, 16)), 'Checkpoint mismatch.')
+      checkpoint = { id: artifact.id, commit, details }
+      return { ...progress, details }
+    }
     const ok =
       run.conclusion === 'success' &&
       details.status === 'passed' &&

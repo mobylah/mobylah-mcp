@@ -26,7 +26,9 @@
 
 Describe your app to your coding agent. It can write Swift, package a complete Xcode project, run taps and text input on a cloud iPhone Simulator and inspect screenshots when a test fails. Your computer can run Linux or Windows.
 
-**[Set up iOS Builder](builder/README.md)** · [Eight MCP tools](builder/README.md#tools) · [Example brief](builder/README.md#try-your-own-brief)
+**[Build an App](https://mobylah.com/build)** · [Set up iOS Builder](builder/README.md) · [Ten builder tools](builder/README.md#tools) · [Example brief](builder/README.md#try-your-own-brief)
+
+Pair your own agent with a one-time code. Follow file counts, Xcode progress and iPhone Simulator screenshots in your browser. You decide whether to publish the project to your personal **public** fork. You can explore the recorded Lineup run before setup.
 
 **Lineup** started as an empty project. Our agent wrote a SwiftUI ticket desk, checked duplicate tickets and tested whether undoing an admission freed a seat. [All three UI tests passed](https://github.com/mobylah/mobylah-mcp/actions/runs/50408613906) on an iPhone 16 simulator. [See the code and all 12 screenshots](docs/lineup/README.md).
 

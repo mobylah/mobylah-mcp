@@ -26,6 +26,14 @@ Setup reads your GitHub settings. It does not create a fork or run any jobs. If 
 
 **Offline option.** Run `npm run ios:setup -- --offline` for a separate local workspace. You can generate source and a ZIP there. Publishing and simulator jobs are disabled.
 
+## Watch a build on Mobylah
+
+Open [Build an App](https://mobylah.com/build), describe your idea, select **Connect agent** and paste the prompt into your trusted MCP client. Only use a code generated in your own tab. It pairs one project for up to 90 minutes. Unused codes expire in 10 minutes. If the tools are missing, sync your public fork, update the local checkout with `git pull --ff-only`, run setup again and restart the agent.
+
+The viewer receives your project and repository names, file count, revision and build progress. Your brief stays in the browser until you copy it into your agent. Review the ZIP and destination before you approve any public upload. The MCP process sends public test labels, results and simulator images after launch and at test checkpoints. Keep it running for updates. These are still images. You cannot tap the simulator or run commands from the viewer.
+
+Close the viewer to remove the in-memory copy. A server restart can also clear it. Save the job ID from `ios_build_test` and use **Resume a build** to reconnect through the same fork while the artifacts are available. Call `ios_disconnect` before switching tabs. GitHub Actions runs independently after submission and keeps public branches, logs and short-lived report artifacts under GitHub's own policies.
+
 ## Try your own brief
 
 [Open the recorded Lineup run](../docs/lineup/README.md) to compare the agent's Swift code, test plan and screenshots.
@@ -50,6 +58,8 @@ Replace that brief with your own. The connected agent writes the app and the tes
 | Call | Result |
 | --- | --- |
 | `ios_info` | Lists local projects, revisions, previous jobs and the configured fork. |
+| `ios_connect` | Pairs one app with your Build an App tab. Include an existing job ID to resume without submitting. |
+| `ios_disconnect` | Stops the outbound progress feed. Leaves submitted jobs running. |
 | `ios_project` | Starts a new named project at revision zero. |
 | `ios_write` | Saves one complete Swift file against a revision. The result contains the next revision. |
 | `ios_read` | Reads a file or lists filenames. |
