@@ -1,0 +1,123 @@
+{
+  "name": "Lineup",
+  "tests": [
+    {
+      "name": "Deny unknown ticket and keep both seats",
+      "steps": [
+        {
+          "action": "type",
+          "target": "ticket",
+          "text": "Q07"
+        },
+        {
+          "action": "tap",
+          "target": "Check in"
+        },
+        {
+          "action": "expect",
+          "target": "Unknown ticket"
+        },
+        {
+          "action": "expect",
+          "target": "Inside: 0 of 2"
+        }
+      ]
+    },
+    {
+      "name": "Reject duplicate entry",
+      "steps": [
+        {
+          "action": "type",
+          "target": "ticket",
+          "text": "A17"
+        },
+        {
+          "action": "tap",
+          "target": "Check in"
+        },
+        {
+          "action": "expect",
+          "target": "Welcome A17"
+        },
+        {
+          "action": "type",
+          "target": "ticket",
+          "text": "A17"
+        },
+        {
+          "action": "tap",
+          "target": "Check in"
+        },
+        {
+          "action": "expect",
+          "target": "Already inside"
+        },
+        {
+          "action": "expect",
+          "target": "Inside: 1 of 2"
+        }
+      ]
+    },
+    {
+      "name": "Respect capacity and recover one seat",
+      "steps": [
+        {
+          "action": "type",
+          "target": "ticket",
+          "text": "A17"
+        },
+        {
+          "action": "tap",
+          "target": "Check in"
+        },
+        {
+          "action": "type",
+          "target": "ticket",
+          "text": "B24"
+        },
+        {
+          "action": "tap",
+          "target": "Check in"
+        },
+        {
+          "action": "type",
+          "target": "ticket",
+          "text": "C36"
+        },
+        {
+          "action": "tap",
+          "target": "Check in"
+        },
+        {
+          "action": "expect",
+          "target": "At capacity"
+        },
+        {
+          "action": "tap",
+          "target": "Undo last entry"
+        },
+        {
+          "action": "expect",
+          "target": "Inside: 1 of 2"
+        },
+        {
+          "action": "type",
+          "target": "ticket",
+          "text": "C36"
+        },
+        {
+          "action": "tap",
+          "target": "Check in"
+        },
+        {
+          "action": "expect",
+          "target": "Welcome C36"
+        },
+        {
+          "action": "expect",
+          "target": "Inside: 2 of 2"
+        }
+      ]
+    }
+  ]
+}
