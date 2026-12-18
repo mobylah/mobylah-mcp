@@ -63,15 +63,60 @@ function check() {
   report.digest = project.sha256
   report.tests = tests.map((test) => test.name)
   const work = resolve('BuildInput')
-  mkdirSync(work)
+  const compile = process.argv[2] === 'build'
+  if (compile) mkdirSync(work)
   // Always regenerate the Xcode settings, scheme and harness from trusted code.
   for (const [path, text] of Object.entries(project.files)) {
     if (read(path) !== text) throw Error('Project content mismatch')
+    if (!compile) {
+      if (readFileSync(resolve(work, path), 'utf8') !== text) throw Error('Build inputs changed')
+      continue
+    }
     mkdirSync(resolve(work, path, '..'), { recursive: true })
     writeFileSync(resolve(work, path), text)
   }
-  report.stage = 'simulator'
+  report.stage = 'build'
   report.xcode = run('xcodebuild', ['-version']).text.trim().split('\n')[0]
+  const args = [
+    '-project',
+    work + '/' + name + '.xcodeproj',
+    '-scheme',
+    name,
+    '-derivedDataPath',
+    resolve('Derived'),
+  ]
+  if (compile) {
+    const result = run(
+      'xcodebuild',
+      [
+        'build-for-testing',
+        ...args,
+        '-destination',
+        'generic/platform=iOS Simulator',
+        '-jobs',
+        '2',
+        'ONLY_ACTIVE_ARCH=YES',
+        'ARCHS=' + (process.arch === 'x64' ? 'x86_64' : 'arm64'),
+      ],
+      270000,
+      true,
+    )
+    if (!result.ok) {
+      const errors = result.text
+        .split('\n')
+        .filter((line) => /error:|failed|timed out|ETIMEDOUT/i.test(line))
+      report.diagnostic = (errors.length ? errors.join('\n') : result.text).slice(-2400)
+      throw Error('Could not build the app and its UI tests.')
+    }
+    report.stage = 'compiled'
+    report.status = 'pending'
+    return
+  }
+  const previous = json('report.json')
+  if (previous.sha !== sha || previous.digest !== report.digest || previous.stage !== 'compiled')
+    throw Error('Missing verified build.')
+  report.compiled = true
+  report.stage = 'simulator'
   const list = JSON.parse(xcrun('simctl', 'list', 'devices', 'available', '-j')).devices
   const sdk = xcrun('--sdk', 'iphonesimulator', '--show-sdk-version').trim().split('.')[0]
   const iPhones = Object.entries(list)
@@ -80,28 +125,26 @@ function check() {
     .flatMap(([runtime, devices]) =>
       devices.filter((d) => d.name.startsWith('iPhone ') && d.isAvailable).map((d) => ({ ...d, runtime })),
     )
-  const device = iPhones.find((d) => /^iPhone \d+( Pro)?$/.test(d.name)) || iPhones[0]
+  const device =
+    iPhones.find((d) => d.runtime.endsWith('iOS-18-5') && d.name === 'iPhone 16') ||
+    iPhones.find((d) => /^iPhone \d+$/.test(d.name)) ||
+    iPhones[0]
   if (!device) throw Error('No iPhone simulator on this image.')
   report.device = device.name
   report.runtime = device.runtime.split('SimRuntime.')[1]
   console.log(report.xcode, report.device, report.runtime)
-  run('xcrun', ['simctl', 'bootstatus', device.udid, '-b'], 165000)
-  console.log('Simulator ready')
+  if (device.state !== 'Booted') run('xcrun', ['simctl', 'boot', device.udid], 80000)
+  console.log('Simulator boot requested')
   report.stage = 'xcodebuild'
   const built = run(
     'xcodebuild',
     [
-      'test',
-      '-project',
-      work + '/' + name + '.xcodeproj',
-      '-scheme',
-      name,
+      'test-without-building',
+      ...args,
       '-destination',
       'platform=iOS Simulator,id=' + device.udid,
       '-parallel-testing-enabled',
       'NO',
-      '-derivedDataPath',
-      resolve('Derived'),
       '-resultBundlePath',
       results,
       '-testLanguage',
@@ -109,7 +152,7 @@ function check() {
       '-testRegion',
       'US',
     ],
-    415000,
+    645000,
     true,
   )
   const errors = built.text
@@ -151,7 +194,7 @@ try {
   report.error = error.message.slice(0, 1400)
   process.exitCode = 1
 } finally {
-  writeFileSync('report.json', JSON.stringify(report), { flag: 'wx' })
+  writeFileSync('report.json', JSON.stringify(report), { flag: process.argv[2] === 'build' ? 'wx' : 'w' })
   const { screens, ...details } = report
   console.log(JSON.stringify({ ...details, screenshots: screens.length }))
 }
