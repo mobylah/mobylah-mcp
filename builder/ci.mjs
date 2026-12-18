@@ -113,7 +113,12 @@ function check() {
     return
   }
   const previous = json('report.json')
-  if (previous.sha !== sha || previous.digest !== report.digest || previous.stage !== 'compiled')
+  const launch = process.argv[2] === 'launch'
+  if (
+    previous.sha !== sha ||
+    previous.digest !== report.digest ||
+    previous.stage !== (launch ? 'compiled' : 'launched')
+  )
     throw Error('Missing verified build.')
   report.compiled = true
   report.stage = 'simulator'
@@ -133,8 +138,39 @@ function check() {
   report.device = device.name
   report.runtime = device.runtime.split('SimRuntime.')[1]
   console.log(report.xcode, report.device, report.runtime)
-  if (device.state !== 'Booted') run('xcrun', ['simctl', 'boot', device.udid], 80000)
-  console.log('Simulator boot requested')
+  if (launch) {
+    run('xcrun', ['simctl', 'bootstatus', device.udid, '-b'], 540000)
+    report.stage = 'installation'
+    const product = resolve('Derived/Build/Products/Debug-iphonesimulator/' + name + '.app')
+    run('xcrun', ['simctl', 'install', device.udid, product], 120000)
+    report.stage = 'launch'
+    run('xcrun', ['simctl', 'launch', device.udid, project.bundle], 120000)
+    run('sleep', ['15'])
+    run('xcrun', ['simctl', 'io', device.udid, 'screenshot', 'first.png'], 65000)
+    run('sips', [
+      '-s',
+      'format',
+      'jpeg',
+      '-s',
+      'formatOptions',
+      '85',
+      '-Z',
+      '1450',
+      'first.png',
+      '--out',
+      'first.jpg',
+    ])
+    const image = readFileSync('first.jpg')
+    if (image.length <= 550000)
+      report.screens = [{ id: 'launch', test: 0, step: 0, jpeg: image.toString('base64') }]
+    run('xcrun', ['simctl', 'terminate', device.udid, project.bundle], 60000, true)
+    run('xcrun', ['simctl', 'uninstall', device.udid, project.bundle], 65000)
+    report.stage = 'launched'
+    report.status = 'pending'
+    return
+  }
+  report.launched = true
+  report.screens = previous.screens
   report.stage = 'xcodebuild'
   const built = run(
     'xcodebuild',
@@ -174,7 +210,14 @@ function check() {
         : [],
     ),
   ])
-  if (summary.totalTestCount) capture()
+  if (summary.totalTestCount) {
+    report.screens = []
+    try {
+      capture()
+    } finally {
+      if (!report.screens.length) report.screens = previous.screens
+    }
+  }
   if (
     !built.ok ||
     summary.result !== 'Passed' ||
