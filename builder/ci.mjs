@@ -26,9 +26,10 @@ const run = (command, args, timeout = 35000, allowFailure = false) => {
 const json = (file) => JSON.parse(readFileSync(file, 'utf8'))
 const xcrun = (...args) => run('xcrun', args, args[0] === 'xcresulttool' ? 95000 : 60000).text
 const read = (name) => readFileSync('App/' + name, 'utf8')
-const results = resolve('Checks.xcresult')
+const flow = Number(process.argv[3])
+const results = resolve('Checks' + flow + '.xcresult')
 function capture() {
-  const dir = resolve('screens')
+  const dir = resolve('screens' + flow)
   xcrun('xcresulttool', 'export', 'attachments', '--path', results, '--output-path', dir)
   const data = json(dir + '/manifest.json')
   const attachments = Array.isArray(data)
@@ -110,14 +111,21 @@ function check() {
     }
     report.stage = 'compiled'
     report.status = 'pending'
+    if (process.env.GITHUB_OUTPUT)
+      writeFileSync(process.env.GITHUB_OUTPUT, 'count=' + tests.length + '\n', { flag: 'a' })
     return
   }
   const previous = json('report.json')
   const launch = process.argv[2] === 'launch'
   if (
+    !launch &&
+    (!Number.isInteger(flow) || flow < 1 || flow > tests.length || (previous.passed ?? 0) !== flow - 1)
+  )
+    throw Error('Run tests in order.')
+  if (
     previous.sha !== sha ||
     previous.digest !== report.digest ||
-    previous.stage !== (launch ? 'compiled' : 'launched')
+    previous.stage !== (launch ? 'compiled' : flow === 1 ? 'launched' : 'testing')
   )
     throw Error('Missing verified build.')
   report.compiled = true
@@ -171,12 +179,15 @@ function check() {
   }
   report.launched = true
   report.screens = previous.screens
+  report.passed = previous.passed || 0
+  report.activeTest = flow
   report.stage = 'xcodebuild'
   const built = run(
     'xcodebuild',
     [
       'test-without-building',
       ...args,
+      '-only-testing:MobylahChecks/MobylahUITests/testFlow' + flow,
       '-destination',
       'platform=iOS Simulator,id=' + device.udid,
       '-parallel-testing-enabled',
@@ -188,7 +199,7 @@ function check() {
       '-testRegion',
       'US',
     ],
-    1210000,
+    850000,
     true,
   )
   const errors = built.text
@@ -199,37 +210,35 @@ function check() {
     throw Error('Xcode timed out. Last messages: ' + built.text.slice(-1250))
   if (!existsSync(results)) throw Error('No Xcode result bundle')
   const summary = JSON.parse(xcrun('xcresulttool', 'get', 'test-results', 'summary', '--path', results))
-  report.passed = summary.passedTests
+  report.passed += summary.passedTests
   report.failed = summary.failedTests
   report.stage = 'ui-tests'
-  const expectedScreens = tests.flatMap(({ steps }, i) => [
-    'mob-' + (i + 1) + '-00',
-    ...steps.flatMap((step, j) =>
-      ['capture', 'expect'].includes(step.action)
-        ? ['mob-' + (i + 1) + '-' + String(j + 1).padStart(2, '0')]
-        : [],
-    ),
-  ])
+  const expectedScreens = tests
+    .slice(0, flow)
+    .flatMap(({ steps }, i) => [
+      'mob-' + (i + 1) + '-00',
+      ...steps.flatMap((step, j) =>
+        ['capture', 'expect'].includes(step.action)
+          ? ['mob-' + (i + 1) + '-' + String(j + 1).padStart(2, '0')]
+          : [],
+      ),
+    ])
   if (summary.totalTestCount) {
-    report.screens = []
+    report.screens = previous.screens.filter((s) => s.test > 0)
     try {
       capture()
     } finally {
       if (!report.screens.length) report.screens = previous.screens
     }
   }
-  if (
-    !built.ok ||
-    summary.result !== 'Passed' ||
-    summary.passedTests !== tests.length ||
-    summary.failedTests !== 0
-  ) {
+  if (!built.ok || summary.result !== 'Passed' || summary.passedTests !== 1 || summary.failedTests !== 0) {
     throw Error(summary.testFailures?.[0]?.failureText || 'Build or UI tests failed')
   }
   if (!expectedScreens.every((id) => report.screens.some((s) => s.id === id)))
     throw Error('Missing screenshot evidence')
-  report.status = 'passed'
-  report.stage = 'done'
+  delete report.activeTest
+  report.status = flow === tests.length ? 'passed' : 'pending'
+  report.stage = flow === tests.length ? 'done' : 'testing'
 }
 try {
   check()

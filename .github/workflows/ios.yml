@@ -25,11 +25,53 @@ jobs:
             App
             builder
       - name: Compile the app and test bundle
+        id: compile
         run: node builder/ci.mjs build
       - name: Start iOS and capture the first app launch
         run: node builder/ci.mjs launch
-      - name: Run XCTest on the ready simulator
-        run: node builder/ci.mjs test
+      - name: Share checkpoint 0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ios-step-0
+          path: report.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Run iPhone test 1
+        if: success() && steps.compile.outputs.count >= 1
+        run: node builder/ci.mjs test 1
+      - name: Share checkpoint 1
+        if: success() && steps.compile.outputs.count > 1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ios-step-1
+          path: report.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Run iPhone test 2
+        if: success() && steps.compile.outputs.count >= 2
+        run: node builder/ci.mjs test 2
+      - name: Share checkpoint 2
+        if: success() && steps.compile.outputs.count > 2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ios-step-2
+          path: report.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Run iPhone test 3
+        if: success() && steps.compile.outputs.count >= 3
+        run: node builder/ci.mjs test 3
+      - name: Share checkpoint 3
+        if: success() && steps.compile.outputs.count > 3
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ios-step-3
+          path: report.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Run iPhone test 4
+        if: success() && steps.compile.outputs.count >= 4
+        run: node builder/ci.mjs test 4
       - name: Save the test report for one day
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
