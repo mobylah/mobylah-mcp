@@ -58,7 +58,12 @@ final class MobylahUITests: XCTestCase {
                 return
             }
             item.tap()
-            if step.action == "type" { item.typeText(try XCTUnwrap(step.text)) }
+            if step.action == "type" {
+                // The software keyboard service can start late on a newly booted simulator.
+                // Hardware keyboard mode can accept text without showing a software keyboard.
+                _ = app.keyboards.firstMatch.waitForExistence(timeout: 4)
+                item.typeText(try XCTUnwrap(step.text))
+            }
         }
     }
 

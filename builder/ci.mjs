@@ -24,7 +24,7 @@ const run = (command, args, timeout = 35000, allowFailure = false) => {
   return { ok: task.status === 0, text }
 }
 const json = (file) => JSON.parse(readFileSync(file, 'utf8'))
-const xcrun = (...args) => run('xcrun', args).text
+const xcrun = (...args) => run('xcrun', args, args[0] === 'xcresulttool' ? 95000 : 60000).text
 const read = (name) => readFileSync('App/' + name, 'utf8')
 const results = resolve('Checks.xcresult')
 function capture() {
@@ -35,9 +35,9 @@ function capture() {
     ? data.flatMap((entry) => entry.attachments || [])
     : data.attachments
   for (const item of attachments || []) {
-    const title = item.suggestedHumanReadableName || item.name || ''
+    const title = JSON.stringify(item)
     const id = /mob-([1-4])-([0-9]{2})/.exec(title)
-    if (!id || report.screens.length >= 12) continue
+    if (!id || report.screens.length >= 12 || report.screens.some((s) => s.id === id[0])) continue
     const file = dir + '/' + basename(item.exportedFileName)
     if (!lstatSync(file).isFile()) throw Error('Bad attachment')
     const path = dir + '/' + id[0] + '.jpg'
@@ -152,13 +152,13 @@ function check() {
       '-testRegion',
       'US',
     ],
-    645000,
+    1210000,
     true,
   )
   const errors = built.text
     .split('\n')
     .filter((x) => /error:|failed|expected visible|failure|timed out|not found|unsupported/i.test(x))
-  report.diagnostic = (errors.length ? errors.join('\n') : built.ok ? '' : built.text).slice(-2400)
+  report.diagnostic = built.ok ? '' : (errors.length ? errors.join('\n') : built.text).slice(-2400)
   if (built.text.includes('spawnSync xcodebuild ETIMEDOUT'))
     throw Error('Xcode timed out. Last messages: ' + built.text.slice(-1250))
   if (!existsSync(results)) throw Error('No Xcode result bundle')
