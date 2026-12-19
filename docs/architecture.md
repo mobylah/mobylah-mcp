@@ -12,7 +12,7 @@ Your MCP client or the [JavaScript examples](../examples) initialize a session a
 
 ### 3. The owner decides what the agent can do
 
-The guest phone is a temporary web workspace. Keep its tab open. In [My phone](https://mobylah.com/my-phone), the owner also selects which apps to share. Installing Passes requires a separate decision. A Store request can include its first draft, so the client checks the request result before any new action.
+The guest phone is a temporary web workspace. Keep its tab open. In [My phone](https://mobylah.com/my-phone), the owner also selects which apps to share. When an agent proposes a scheduled Store task, the owner reviews the steps and schedule on the phone. The client can follow the result with `app_result`.
 
 [Agent Browser](releases/1.4-preview.md) uses a separate permission per job. The owner sees the start page, goal, optional phrase and return interval. Approval queues the job on the server. Screenshots stay in My phone. A paired agent can read its own text result until disconnection. Use **Stop task** to cancel pending visits.
 
@@ -36,4 +36,4 @@ The repository contains the public reference client, examples and tests. Mobylah
 
 [Lens](releases/1.7-preview.md) uses an independent, short-lived link. The first tab to accept it owns the exchange. Only an explicit send uploads a resized JPEG. The originating MCP session can read it once. The phone owner checks the reply before opening a destination or saving a card. Local scans and location pins stay out of the MCP session.
 
-[All 18 phone tools](tools.md) · [Owner approval walkthrough](passes.md) · [Security](../SECURITY.md) · [Home](../README.md)
+[Phone tools](tools.md) · [Store tasks](store.md) · [Security](../SECURITY.md) · [Home](../README.md)

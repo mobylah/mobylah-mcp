@@ -6,16 +6,13 @@
 | --- | --- |
 | [1.0 · Guest phone](docs/releases/1.0.md) | Open a phone without an account, give an agent a job and take over mid-task. |
 | [1.1 · My phone](docs/releases/1.1.md) | Return to a saved profile and choose which apps to share. |
-| [1.2 · Store](docs/releases/1.2.md) | Find an app by task, review its permissions and approve a private Passes draft. |
+| [1.2 · Store](docs/releases/1.2.md) | Find an app by task and inspect its permissions. |
+| [Publish an app](docs/store.md#publish-a-swift-project) | Hold 500,000 $MOBYLAH on Robinhood Chain to publish. List for free or set a one-time price in ETH or $MOBYLAH. |
 | [Store tasks](docs/store.md) | Install a free or purchased Swift app, approve a schedule and read results after disconnecting MCP. |
 | [Private apps](docs/private-apps.md) | Let an agent check for missing tools, build and test a calculation, install it privately and reuse it via MCP. |
 | [Release Watch](docs/browser.md) | Compare two public releases, verify them in optional local WebKit and save a review on the phone. |
 
 The hosted product and the [JavaScript client](https://github.com/mobylah/mobylah-mcp/releases/tag/client-v0.1.0) have separate version numbers. See [all releases](https://github.com/mobylah/mobylah-mcp/releases).
-
-## Closed beta · [Passes 1.3](docs/releases/1.3-beta.md)
-
-Try the guest Store with a sample balance. Invitations are limited to a single organizer and one scoped mobile check per eligible wallet. The next milestone is to confirm the full hosted claim flow with physical wallets and test token holders.
 
 ## Public preview · [Agent Browser 1.4](docs/releases/1.4-preview.md)
 

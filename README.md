@@ -50,6 +50,8 @@ Sign in, enable **Store** and choose **Build private apps** when pairing. Keep t
 
 Approve the steps and time once. You can then close the tab and disconnect MCP. Mobylah runs the approved steps on a fresh iPhone Simulator. Open **Beacon → Agent tasks** to read the results. You can also pair again and read them with `app_result`.
 
+To publish, hold **500,000 $MOBYLAH** on Robinhood Chain. Browsing is open to everyone. [See pricing and creator fees](docs/store.md#publish-a-swift-project).
+
 **[Walkthrough and limits](docs/store.md)** · [Hosted run](docs/store.md#what-the-hosted-run-returned) · [Runnable example](examples/store.mjs) · [Store](https://mobylah.com/my-phone#store)
 
 ## Give your agent an empty iOS project
@@ -160,16 +162,14 @@ Enter the code within three minutes and tell the agent to continue. Try tapping 
 ## Give it another job
 
 <p align="center">
-  <a href="https://mobylah.com/phone#pixels"><img src="docs/images/pixels.svg" width="32%" alt="Draw a whale — open Pixels"></a>
-  <a href="https://mobylah.com/phone#read"><img src="docs/images/reader.svg" width="32%" alt="Compare peaks — open Reader"></a>
-  <a href="docs/passes.md"><img src="docs/images/passes.svg" width="32%" alt="Draft a pass — open the owner approval walkthrough"></a>
+  <a href="https://mobylah.com/phone#pixels"><img src="docs/images/pixels.svg" width="46%" alt="Draw a whale — open Pixels"></a>
+  <a href="https://mobylah.com/phone#read"><img src="docs/images/reader.svg" width="46%" alt="Compare peaks — open Reader"></a>
 </p>
 
 - **Pixels** — Draw a cyan whale on a blank canvas and save it in Photos.
 - **Reader** — Look up Everest and K2, calculate the height difference and save both sources in Notes.
-- **Passes** — Ask the owner to approve a private invitation draft for Robinhood Chain holders. Try the [guest Store](https://mobylah.com/my-phone#store) without a wallet. Only the organizer can open a [closed beta invitation](docs/releases/1.3-beta.md).
 
-[Copy a task](docs/connect.md) · [See the approval screen](docs/passes.md)
+[Copy a task](docs/connect.md) · [Approve a Store task](docs/store.md)
 
 ## Run the examples
 
@@ -189,11 +189,10 @@ Use Node.js 24 or later from the repository root. The optional browser check nee
 | `npm run check-back` | Request two hosted visits and disconnect. [Open the report](https://mobylah.com/my-phone#browser). |
 | `node examples/mobile-check.mjs` | Compare two screen sizes and verify the saved [guest report](docs/releases/1.6-preview.md). |
 | `npm run desk` | Request one private reply in the [Studio test inbox](docs/releases/1.5-preview.md). |
-| `npm run passes` | Request a draft in [My phone](https://mobylah.com/my-phone#connect). |
 
 Each live example opens its own MCP session. Run these examples in a private terminal. The scripts need no model key. Agent Browser chooses links on the server.
 
-[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 beta](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [1.9 Fairshare](docs/releases/1.9-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
+[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 archive](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [1.9 Fairshare](docs/releases/1.9-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
 
 <details>
 <summary>Access, privacy and supported apps</summary>

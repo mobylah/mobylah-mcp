@@ -59,3 +59,13 @@ test('reading a result never proposes another task', async () => {
   assert.deepEqual(phone.calls, [{ tool: 'app_result', args: { id: taskId } }])
   await assert.rejects(readBeacon(fixture({ result: { appId: 'someone-else' } }), taskId))
 })
+
+test('Store request schemas separate built-in approvals from Swift project tasks', () => {
+  const request = tools.find(t => t.name === 'store_request_install').inputSchema
+  const task = tools.find(t => t.name === 'app_run').inputSchema
+  assert.deepEqual(request.properties.appId.enum.slice().sort(), ['mobylah.browser', 'mobylah.desk', 'mobylah.repo'])
+  assert.deepEqual(task.properties.action.enum, ['project.task'])
+  assert.ok(task.required.includes('task'))
+  assert.equal(request.additionalProperties, false)
+  assert.equal(task.additionalProperties, false)
+})

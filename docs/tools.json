@@ -214,14 +214,13 @@
   },
   {
     "name": "store_request_install",
-    "description": "Ask the owner to install or grant access for this pairing. For Passes, include draft. For Agent Browser, include job for one owner-approved task, even if already installed. For Desk, include desk after the owner signs in to their test inbox. For Repo Watch, include repo after the owner links a project on their phone. Never request a secret. Check app_result by id. Never invent a token address or block.",
+    "description": "Ask the owner to approve one task. For Agent Browser, include job for one owner-approved task, even if already installed. For Desk, include desk after the owner signs in to their test inbox. For Repo Watch, include repo after the owner links a project on their phone. Never request a secret. Check app_result by id.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "appId": {
           "type": "string",
           "enum": [
-            "mobylah.passes",
             "mobylah.browser",
             "mobylah.desk",
             "mobylah.repo"
@@ -238,45 +237,6 @@
           "minLength": 1,
           "maxLength": 64,
           "pattern": "^[a-zA-Z0-9_-]+$"
-        },
-        "draft": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 72
-            },
-            "seats": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 10000
-            },
-            "minimum": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 25,
-              "description": "Minimum whole tokens per wallet, in decimal digits."
-            },
-            "token": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 42,
-              "description": "Optional Robinhood Chain token contract, omit if unknown."
-            },
-            "block": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 9007199254740991,
-              "description": "Optional snapshot block. Omit if undecided."
-            }
-          },
-          "required": [
-            "title",
-            "seats",
-            "minimum"
-          ],
-          "additionalProperties": false
         },
         "job": {
           "type": "object",
@@ -509,7 +469,7 @@
   },
   {
     "name": "app_run",
-    "description": "For installed free or purchased iOS projects use action project.task with task, appId and exact version from apps_list. Plan tap, conditional tap, fill, read and expect steps matching visible labels. End with read or expect. The owner reviews all steps and the schedule once. Runs continue offline in a fresh simulator. Check app_result with the returned id. Use only sample data. For Passes supply draft for campaign.draft or draftId for preview/status.",
+    "description": "For installed free or purchased iOS projects use action project.task with task, appId and exact version from apps_list. Plan tap, conditional tap, fill, read and expect steps matching visible labels. End with read or expect. The owner reviews all steps and the schedule once. Runs continue offline in a fresh simulator. Check app_result with the returned id. Use only sample data.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -524,58 +484,10 @@
         "action": {
           "type": "string",
           "enum": [
-            "campaign.draft",
-            "campaign.preview",
-            "campaign.status",
             "project.task"
           ]
         },
         "requestKey": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 64,
-          "pattern": "^[a-zA-Z0-9_-]+$"
-        },
-        "draft": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 72
-            },
-            "seats": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 10000
-            },
-            "minimum": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 25,
-              "description": "Minimum whole tokens per wallet, in decimal digits."
-            },
-            "token": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 42,
-              "description": "Optional Robinhood Chain token contract, omit if unknown."
-            },
-            "block": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 9007199254740991,
-              "description": "Optional snapshot block. Omit if undecided."
-            }
-          },
-          "required": [
-            "title",
-            "seats",
-            "minimum"
-          ],
-          "additionalProperties": false
-        },
-        "draftId": {
           "type": "string",
           "minLength": 1,
           "maxLength": 64,
@@ -660,7 +572,8 @@
         "appId",
         "version",
         "action",
-        "requestKey"
+        "requestKey",
+        "task"
       ],
       "additionalProperties": false
     },

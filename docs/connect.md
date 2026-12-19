@@ -89,4 +89,4 @@ You can [start from the same board](https://mobylah.com/lights/b33b) as the [Jav
 | Owner has control | Wait until the owner selects **Return to agent**. Read the screen again. |
 | Session ended | Check whether the last action took effect before pairing again. |
 
-[Tool reference](tools.md) · [Passes walkthrough](passes.md) · [Home](../README.md)
+[Tool reference](tools.md) · [Store walkthrough](store.md) · [Home](../README.md)
