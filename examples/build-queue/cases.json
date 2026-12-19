@@ -1,0 +1,120 @@
+{
+  "goal": "Prioritize our queued native builds over one simulator with tight deadlines and limited spend. Maximize priority delivered on time, break ties by number served then lower cost. Already eligible jobs are ready now. Forecast in whole cents, count a minimum 2c per run, reserve 10c at each start, release unused funds after each job. Give an ordered plan and skipped work. Do not start any actual builds.",
+  "gap": "Repo Watch tracks failures. None of the available apps optimizes a queue under deadlines, both spending limits and the temporary hold at each start.",
+  "metadata": {
+    "name": "Build Queue",
+    "about": "Plan eligible simulator runs under a rolling budget. Paste one JSON list of jobs. Prices are forecasts in cents. All jobs are ready now.",
+    "fields": [
+      {
+        "id": "daily",
+        "kind": "integer",
+        "label": "Daily budget remaining (¢)"
+      },
+      {
+        "id": "total",
+        "kind": "integer",
+        "label": "Total budget remaining (¢)"
+      },
+      {
+        "id": "queue",
+        "kind": "json",
+        "label": "Jobs · [name, minutes, deadline, cents, priority]"
+      }
+    ],
+    "tests": [
+      {
+        "label": "A low-priced job still needs the full hold",
+        "inputs": {
+          "daily": 9,
+          "total": 90,
+          "queue": "[[\"A\",1,2,2,5]]"
+        },
+        "expect": {
+          "cost": 0,
+          "score": 0
+        }
+      },
+      {
+        "label": "The minimum cost is two cents",
+        "inputs": {
+          "daily": 10,
+          "total": 80,
+          "queue": "[[\"A\",5,5,1,3]]"
+        },
+        "expect": {
+          "cost": 2,
+          "count": 1,
+          "score": 3
+        }
+      },
+      {
+        "label": "Two short jobs beat a long one",
+        "inputs": {
+          "daily": 20,
+          "total": 20,
+          "queue": "[[\"A\",7,7,4,9],[\"B\",4,4,3,7],[\"C\",3,7,3,6]]"
+        },
+        "expect": {
+          "score": 13,
+          "count": 2,
+          "cost": 6,
+          "skipped": [
+            "A"
+          ]
+        }
+      },
+      {
+        "label": "Equal scores prefer the cheaper job",
+        "inputs": {
+          "daily": 50,
+          "total": 100,
+          "queue": "[[\"A\",3,3,9,8],[\"B\",3,3,4,8]]"
+        },
+        "expect": {
+          "score": 8,
+          "count": 1,
+          "cost": 4,
+          "skipped": [
+            "A"
+          ]
+        }
+      }
+    ]
+  },
+  "checks": [
+    {
+      "label": "A different execution order preserves the hold",
+      "inputs": {
+        "daily": 50,
+        "total": 12,
+        "queue": "[[\"Large\",1,3,10,18],[\"Small\",1,8,2,7]]"
+      },
+      "expect": {
+        "score": 25,
+        "cost": 12,
+        "count": 2
+      }
+    },
+    {
+      "label": "Lifetime ceiling blocks a second start",
+      "inputs": {
+        "daily": 42,
+        "total": 11,
+        "queue": "[[\"A\",2,3,3,11],[\"B\",3,6,3,12],[\"C\",6,5,2,22]]"
+      },
+      "expect": {
+        "score": 12,
+        "cost": 3,
+        "skipped": [
+          "A",
+          "C"
+        ]
+      }
+    }
+  ],
+  "inputs": {
+    "daily": 26,
+    "total": 48,
+    "queue": "[[\"Airseat\",4,10,8,23],[\"Tide\",2,4,4,14],[\"LedgerView\",3,14,6,22],[\"Soundcheck\",3,9,4,19],[\"Encore\",4,11,8,18],[\"Beacon\",1,5,2,9],[\"LaunchCheck\",2,12,4,12],[\"BeaconQuote\",1,8,2,11],[\"Lineup\",2,14,4,16],[\"Studio\",5,18,10,29]]"
+  }
+}

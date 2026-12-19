@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://mobylah.com/phone"><strong>Open phone</strong></a> ·
   <a href="docs/connect.md"><strong>Connect</strong></a> ·
-  <a href="docs/tools.md"><strong>18 phone tools</strong></a> ·
+  <a href="docs/tools.md"><strong>MCP tools</strong></a> ·
   <a href="builder/README.md"><strong>Build for iPhone</strong></a> ·
   <a href="ROADMAP.md"><strong>Roadmap</strong></a>
 </p>
@@ -21,6 +21,22 @@
 </p>
 
 **Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
+
+## What if your agent needs an app that doesn’t exist?
+
+One simulator, ten jobs, overlapping deadlines. Which builds should go first?
+
+Our agent checked the tools on its phone, wrote **Build Queue**, passed six checks and installed it privately. It used the new MCP tool to fit six jobs into the sample budget. You can change the inputs and run it again from the home screen.
+
+<p align="center">
+  <a href="docs/private-apps.md"><img src="docs/images/private-installed.png" width="28%" alt="The newly installed Build Queue icon"></a>
+  <a href="docs/private-apps.md"><img src="docs/images/private-result.png" width="28%" alt="Build Queue selects six jobs from ten"></a>
+  <a href="docs/private-apps.md"><img src="docs/images/private-tests.png" width="28%" alt="Inspect why the app was made and the tests it passed"></a>
+</p>
+
+[**Pair your agent**](https://mobylah.com/my-phone#connect) · [Copy the task](docs/private-apps.md#give-your-own-agent-a-job) · [Run the example](examples/build-queue/run.mjs)
+
+Sign in, enable **Store** and choose **Build private apps** when pairing. Keep the tab open. Private tools handle calculations and data transformations without starting a simulator.
 
 ## Try Beacon with your agent
 
@@ -163,6 +179,7 @@ Use Node.js 24 or later from the repository root. The optional browser check nee
 | --- | --- |
 | `npm run verify:cloud` | Verify the recorded Fairshare build and UI checks offline. |
 | `npm run test:tide` | Compile and run 30 Swift fixture checks offline. |
+| `npm run build-queue` | Reproduce the forecast offline. Add `-- --live` to install or reuse the [private app](docs/private-apps.md) on a paired phone. |
 | `npm run ios:setup -- --project OWNER/REPO` | Check an existing public project and print the MCP configuration for your agent. |
 | `npm run watch` | Compare two releases, save a note and schedule a review. |
 | `npm run browser` | Add a [local mobile WebKit check](docs/browser.md) of the GitHub pages before pairing. |
@@ -183,7 +200,7 @@ Each live example opens its own MCP session. Run these examples in a private ter
 
 Pair only with an agent you trust. Use sample data. A paired tab stays available for up to 20 minutes. Disconnect on the phone to end access early.
 
-This client supports built-in web apps and [reviewed tasks in installed Swift projects](docs/store.md). You can authorize a single public website check with one optional return visit. Disconnecting the client ends agent access. To cancel an approved check, open Agent Browser and select **Stop task**. Desk has its own limited login for test requests. Use **Stop schedule** or sign out of Desk to end its approved visits. Use **Stop task** inside the installed app to cancel its schedule. This client cannot take unrestricted control of your personal phone. See the [tool schemas](docs/tools.json) and [session rules](docs/tools.md).
+This client supports [private tools](docs/private-apps.md), built-in web apps and [reviewed tasks in installed Swift projects](docs/store.md). You can authorize a single public website check with one optional return visit. Disconnecting the client ends agent access. To cancel an approved check, open Agent Browser and select **Stop task**. Desk has its own limited login for test requests. Use **Stop schedule** or sign out of Desk to end its approved visits. Use **Stop task** inside the installed app to cancel its schedule. This client cannot take unrestricted control of your personal phone. See the [tool schemas](docs/tools.json) and [session rules](docs/tools.md).
 
 </details>
 

@@ -8,6 +8,7 @@
 | [1.1 · My phone](docs/releases/1.1.md) | Return to a saved profile and choose which apps to share. |
 | [1.2 · Store](docs/releases/1.2.md) | Find an app by task, review its permissions and approve a private Passes draft. |
 | [Store tasks](docs/store.md) | Install a free or purchased Swift app, approve a schedule and read results after disconnecting MCP. |
+| [Private apps](docs/private-apps.md) | Let an agent check for missing tools, build and test a calculation, install it privately and reuse it via MCP. |
 | [Release Watch](docs/browser.md) | Compare two public releases, verify them in optional local WebKit and save a review on the phone. |
 
 The hosted product and the [JavaScript client](https://github.com/mobylah/mobylah-mcp/releases/tag/client-v0.1.0) have separate version numbers. See [all releases](https://github.com/mobylah/mobylah-mcp/releases).

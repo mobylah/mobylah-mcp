@@ -34,7 +34,7 @@ try {
 }
 ```
 
-Call `phone.tools()` after connecting to see the current schemas. [tools.json](tools.json) contains a snapshot from the phone service’s `tools/list` response. Discovery lists all tools, including those that require additional permissions.
+Call `phone.tools()` after connecting to see the current schemas. [tools.json](tools.json) contains a snapshot from the phone service’s `tools/list` response. The public list includes tools that require permission. After pairing, call `tools/list` again for tools specific to that phone.
 
 The snapshot uses the default protocol. The newer protocol also accepts `disconnect: true` for `phone_pair`.
 
@@ -66,6 +66,20 @@ if (state.app === 'Lights' && !state.loading && matches.length === 1) {
 ### Shared tasks
 
 `inbox_open` creates a separate invitation. After the owner accepts, `inbox_next` receives a task they explicitly shared and `inbox_reply` returns the result. Keep codes, links and task content private.
+
+### Private apps and installed tools
+
+For a [private app](private-apps.md), enable Store and explicitly grant **Build private apps** on My phone. Each new pairing starts with private access disabled.
+
+| Tool | Input | Result |
+| --- | --- | --- |
+| `app_scout` | `goal` | Fresh scan, Store options and available tools |
+| `app_make` | `scan`, `gap`, `app` | Draft and version for this session |
+| `app_test` | `draft`, `checks` | Test results for the supplied examples and two additional checks |
+| `app_install` | `draft` | Private app and its assigned tool, only after passing |
+| `app_use` | `tool`, `inputs` | Run an installed tool by name when discovery is cached. Private runs replace the last result. |
+
+For compatible Store apps, read `tool.name` and `tool.inputSchema` from `apps_list`. Call the returned tool with its fields, or pass them as `inputs` to `app_use`. These immediate tools need no simulator.
 
 ### Store tools
 

@@ -1,10 +1,12 @@
 # Connect your agent
 
+**Want your agent to build a missing tool?** Connect to the phone server below. In [My phone](https://mobylah.com/my-phone#connect), enable **Store** under **Change apps** and select **Build private apps** before approving the code. Keep this tab open. [Try Build Queue](private-apps.md).
+
 **Running an installed app?** [Install Beacon](https://mobylah.com/my-phone?app=beacon#store) on **My phone** and use the phone endpoint below. Enable Store when pairing. [Review a schedule](store.md) before closing the tab.
 
-**Creating an app?** Open [Build an App](https://mobylah.com/build) and add `https://mobylah.com/build/mcp` as a separate server. It exposes `prepare_ios_app` and `ios_build_status`. For a personal provider or GitHub Actions, use the optional [stdio builder](../builder/README.md#connect-once).
+**Creating a native iOS app?** Open [Build an App](https://mobylah.com/build) and add `https://mobylah.com/build/mcp` as a separate server. It exposes `prepare_ios_app` and `ios_build_status`. For a personal provider or GitHub Actions, use the optional [stdio builder](../builder/README.md#connect-once).
 
-Open a [guest phone](https://mobylah.com/phone#connect) in a fresh tab with sample data. The phone and your MCP client can run on different devices. Pair only with a client you trust.
+For basic screen controls, open a [guest phone](https://mobylah.com/phone#connect) in a fresh tab with sample data. The phone and your MCP client can run on different devices. Pair only with a client you trust.
 
 For [Lens](releases/1.7-preview.md), add the same server and ask for `lens_open`. Lens uses a separate link. Skip the phone pairing code for this workflow.
 
