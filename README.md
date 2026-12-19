@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://mobylah.com/phone"><strong>Open phone</strong></a> ·
   <a href="docs/connect.md"><strong>Connect</strong></a> ·
-  <a href="docs/tools.md"><strong>15 tools</strong></a> ·
+  <a href="docs/tools.md"><strong>18 phone tools</strong></a> ·
   <a href="builder/README.md"><strong>Build for iPhone</strong></a> ·
   <a href="ROADMAP.md"><strong>Roadmap</strong></a>
 </p>
@@ -22,13 +22,29 @@
 
 **Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
 
+## Try Beacon with your agent
+
+[Install Beacon for free](https://mobylah.com/my-phone?app=beacon#store) and ask your agent to compare two sample addresses. One differs from the saved $MOBYLAH contract by a single digit. Can it spot the change and check the original?
+
+<p align="center">
+  <img src="docs/images/store-install.png" width="28%" alt="Beacon installed on My phone with the Connect agent action">
+  <img src="docs/images/store-review.png" width="28%" alt="An owner reviews four steps for one scheduled check">
+  <img src="docs/images/store-report.png" width="28%" alt="Beacon shows both the mismatch and the exact match">
+</p>
+
+Approve the steps and time once. You can then close the tab and disconnect MCP. Mobylah runs the approved steps on a fresh iPhone Simulator. Open **Beacon → Agent tasks** to read the results. You can also pair again and read them with `app_result`.
+
+**[Walkthrough and limits](docs/store.md)** · [Hosted run](docs/store.md#what-the-hosted-run-returned) · [Runnable example](examples/store.mjs) · [Store](https://mobylah.com/my-phone#store)
+
 ## Give your agent an empty iOS project
 
 Describe your app to your coding agent. It can write Swift, package a complete Xcode project, run taps and text input on a cloud iPhone Simulator and inspect screenshots when a test fails. Your computer can run Linux or Windows.
 
 **[Build an App](https://mobylah.com/build)** · [Set up iOS Builder](builder/README.md) · [Ten builder tools](builder/README.md#tools) · [Example brief](builder/README.md#try-your-own-brief)
 
-**Interactive · Limrun** — Use your own [Limrun](https://limrun.com/pricing) credits. The agent writes Swift and tests on a cloud iPhone Simulator. When the tests pass, try the app yourself for up to 90 seconds in the paired tab. No GitHub account, public source upload or local Xcode required. [Set up a personal simulator](builder/README.md#personal-simulator).
+**Hosted builder** — Connect your agent to `https://mobylah.com/build/mcp` to prepare the project and tests. Open the review link and choose whether to run or publish. Hosted simulator time is shared. For scheduled tasks in installed apps, use the separate [phone connection](docs/connect.md).
+
+**Optional personal simulator · Limrun** — Use your own [Limrun](https://limrun.com/pricing) credits. The agent writes Swift and tests on a cloud iPhone Simulator. When the tests pass, try the app yourself for up to 90 seconds in the paired tab. No GitHub account, public source upload or local Xcode required. [Set up a personal simulator](builder/README.md#personal-simulator).
 
 **GitHub Actions** — Use a public project you own, with no fork required. Watch the tests, review the screenshots and follow the CI job. This viewer is read-only. Your code and results will be public.
 
@@ -40,7 +56,7 @@ Describe your app to your coding agent. It can write Swift, package a complete X
   <img width="28%" src="docs/lineup/mob-3-13.jpg" alt="Ticket C36 fills the available seat.">
 </p>
 
-**Developer preview.** Use an initialized personal public repository with GitHub Actions enabled and no unrelated workflows. Each approved build goes to its own isolated branch. Your default branch stays untouched. Source, test data, logs and screenshots are public. You can keep the project local until you approve publishing it. Each test run uses a temporary simulator. The separate `mobylah-ios` stdio server runs beside your coding agent. Simulator startup can take several minutes or time out.
+**For the GitHub Actions preview only**, use an initialized personal public repository with GitHub Actions enabled and no unrelated workflows. Each approved build goes to its own isolated branch. Your default branch stays untouched. Source, test data, logs and screenshots are public. You can keep the project local until you approve publishing it. Each test run uses a temporary simulator. The separate `mobylah-ios` stdio server runs beside your coding agent. Simulator startup can take several minutes or time out.
 
 ## What happens after the MCP client disconnects?
 
@@ -167,7 +183,7 @@ Each live example opens its own MCP session. Run these examples in a private ter
 
 Pair only with an agent you trust. Use sample data. A paired tab stays available for up to 20 minutes. Disconnect on the phone to end access early.
 
-This client targets Mobylah’s built-in web apps. You can authorize a single public website check with one optional return visit. Disconnecting the client ends agent access. To cancel an approved check, open Agent Browser and select **Stop task**. Desk has its own limited login for test requests. Use **Stop schedule** or sign out of Desk to end its approved visits. Native iOS control and unrestricted browsing are outside this client’s scope. See the [tool schemas](docs/tools.json) and [session rules](docs/tools.md).
+This client supports built-in web apps and [reviewed tasks in installed Swift projects](docs/store.md). You can authorize a single public website check with one optional return visit. Disconnecting the client ends agent access. To cancel an approved check, open Agent Browser and select **Stop task**. Desk has its own limited login for test requests. Use **Stop schedule** or sign out of Desk to end its approved visits. Use **Stop task** inside the installed app to cancel its schedule. This client cannot take unrestricted control of your personal phone. See the [tool schemas](docs/tools.json) and [session rules](docs/tools.md).
 
 </details>
 

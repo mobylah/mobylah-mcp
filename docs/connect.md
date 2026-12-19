@@ -1,6 +1,8 @@
 # Connect your agent
 
-**Building your own iOS app?** Follow the [iOS Builder setup](../builder/README.md#connect-once). It connects a separate stdio server to your coding agent. The phone pairing code below is for the hosted web phone.
+**Running an installed app?** [Install Beacon](https://mobylah.com/my-phone?app=beacon#store) on **My phone** and use the phone endpoint below. Enable Store when pairing. [Review a schedule](store.md) before closing the tab.
+
+**Creating an app?** Open [Build an App](https://mobylah.com/build) and add `https://mobylah.com/build/mcp` as a separate server. It exposes `prepare_ios_app` and `ios_build_status`. For a personal provider or GitHub Actions, use the optional [stdio builder](../builder/README.md#connect-once).
 
 Open a [guest phone](https://mobylah.com/phone#connect) in a fresh tab with sample data. The phone and your MCP client can run on different devices. Pair only with a client you trust.
 
@@ -43,7 +45,7 @@ Use a remote MCP client that supports Streamable HTTP and preserves the session 
 1. Start a fresh chat. Ask the agent to **call phone_pair, show the code and wait**.
 2. On the phone, open **Connect agent**. Enter the code within three minutes. If you use [My phone](https://mobylah.com/my-phone#connect), review **Change apps** before approving.
 3. Approve on the phone. Tell the agent to read `phone_screen` and give it a task.
-4. Keep this tab open. A paired session lasts up to 20 minutes. Touch the phone to pause the agent. Use **Return to agent** to hand it back, or disconnect to end access.
+4. Keep the tab open during interactive work and until a schedule is approved. Scheduled Store tasks continue once the tab is closed. A paired session lasts up to 20 minutes. Touch the phone to pause the agent. Use **Return to agent** to hand it back, or disconnect to end access.
 
 An agent can see and change data in the apps it has access to. Use sample content. Keep personal data, passwords and wallet details out of prompts and phone fields.
 

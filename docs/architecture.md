@@ -25,13 +25,15 @@ The guest phone is a temporary web workspace. Keep its tab open. In [My phone](h
 | Surface | Scope |
 | --- | --- |
 | [Web phone](https://mobylah.com/phone) · `/phone/mcp` | Built-in apps, owner-approved pairing and screen controls. The six Store tools also require a signed-in profile and app permissions. |
+| [Store tasks](store.md) · `/phone/mcp` | Review a plan against one installed Swift edition. Each scheduled run starts with a fresh simulator. |
+| [Build an App](https://mobylah.com/build) · `/build/mcp` | Prepare the source and tests for a new app. Use the phone endpoint after installing a project. |
 | [Cloud Studio](https://mobylah.com/studio) · `/mcp` | Separate invitation-only workspace. Guest pairing does not grant Studio access. |
 | [Optional WebKit](../examples/browser.mjs) | Local, isolated check of two public GitHub release pages. |
 
-The repository contains the public reference client, examples and tests. Mobylah hosts the phone service. Native iOS apps, private phone contents and the hosted server are outside this repository.
+The repository contains the public reference client, examples and tests. Mobylah hosts the phone service. The hosted runtime and private profiles stay on the service. You can download Beacon’s Swift source and UI tests from its public Store listing.
 
 ### A separate camera request
 
 [Lens](releases/1.7-preview.md) uses an independent, short-lived link. The first tab to accept it owns the exchange. Only an explicit send uploads a resized JPEG. The originating MCP session can read it once. The phone owner checks the reply before opening a destination or saving a card. Local scans and location pins stay out of the MCP session.
 
-[All 15 tools](tools.md) · [Owner approval walkthrough](passes.md) · [Security](../SECURITY.md) · [Home](../README.md)
+[All 18 phone tools](tools.md) · [Owner approval walkthrough](passes.md) · [Security](../SECURITY.md) · [Home](../README.md)

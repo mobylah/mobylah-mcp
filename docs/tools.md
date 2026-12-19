@@ -36,6 +36,8 @@ try {
 
 Call `phone.tools()` after connecting to see the current schemas. [tools.json](tools.json) contains a snapshot from the phone service’s `tools/list` response. Discovery lists all tools, including those that require additional permissions.
 
+The snapshot uses the default protocol. The newer protocol also accepts `disconnect: true` for `phone_pair`.
+
 ## Screen controls
 
 | Tool | Input | Behavior |
@@ -61,9 +63,15 @@ if (state.app === 'Lights' && !state.loading && matches.length === 1) {
 }
 ```
 
+### Shared tasks
+
+`inbox_open` creates a separate invitation. After the owner accepts, `inbox_next` receives a task they explicitly shared and `inbox_reply` returns the result. Keep codes, links and task content private.
+
 ### Store tools
 
 These require a signed-in profile with Store enabled for this connection. An installed app can still require a separate grant.
+
+For an [installed Swift project](store.md), get the exact app ID and archive version from `apps_list`. Request a schedule using `app_run` with `action: "project.task"`. Before approval, use the request ID with `app_result`. After a fresh pairing, use the persistent task ID in its `id` argument. Owners install these apps from the listing themselves.
 
 | Tool | Inputs | Purpose |
 | --- | --- | --- |
@@ -72,7 +80,7 @@ These require a signed-in profile with Store enabled for this connection. An ins
 | `store_request_install` | `appId`, `version`, `requestKey`, `draft` for Passes, `job` for Agent Browser or `desk` for Desk | Ask the owner for access. |
 | `apps_list` | None | Check installed apps and granted actions. |
 | `app_run` | `appId`, `version`, `action`, `requestKey`, action inputs | Run an approved action. |
-| `app_result` | `id` | Check a request or run from this connection. |
+| `app_result` | `id` | Check a request or read a saved Store task by task ID. |
 
 For [Desk](releases/1.5-preview.md), the owner first signs in to a test workspace. Request one schedule using `desk`. Only the owner can approve it. `app_result` returns the task status, times and counts while paired. The owner opens Desk to read drafts or stop visits. A visit can complete with zero drafts if no open request matched.
 

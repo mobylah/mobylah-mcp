@@ -30,7 +30,7 @@ test('connect, enumerate, pair, read, close and forget session headers', async (
   assert.equal((await client.connect()).name, 'fixture')
   await assert.rejects(client.connect(), /already/)
   const list = await client.tools()
-  assert.equal(list.length, 15)
+  assert.equal(list.length, 18)
   assert.equal(new Set(list.map(t => t.name)).size, list.length)
   assert.equal(await client.pair(), sampleCode)
   assert.equal((await client.call('phone_screen')).app, 'Lights')
