@@ -6,6 +6,7 @@ export function viewer({
   repo,
   remote,
   request = fetch,
+  streamKey = () => undefined,
   origin = process.env.MOBYLAH_BUILDER_ORIGIN || 'https://mobylah.com',
 }) {
   let session
@@ -92,7 +93,9 @@ export function viewer({
     const run = /\/actions\/runs\/(\d+)$/.exec(result.url || '')?.[1]
     const screens = (d.screens || []).map(({ id, test, step, jpeg }) => ({ id, test, step, jpeg }))
     const tests = d.tests || []
+    const ticket = result.streamFingerprint ? streamKey(s.job) : undefined
     await update(s, {
+      ...(ticket ? { live: { ticket, fingerprint: result.streamFingerprint } } : {}),
       state,
       job: s.job,
       run,
@@ -107,6 +110,11 @@ export function viewer({
     })
   }
   return {
+    canBroadcast(name) {
+      return (
+        !!session && !session.job && !session.done && session.name === name && Date.now() < session.expires
+      )
+    },
     async connect({ code, name, job }) {
       validateName(name)
       check(/^MB-[a-zA-Z0-9_-]{24}$/.test(code), 'Copy a new code from the Build an App page.')
@@ -134,7 +142,7 @@ export function viewer({
         job,
         expires,
         notice:
-          'This tab receives progress and public simulator screenshots. Approval to publish is still required.',
+          'This tab receives progress, live simulator video when available and public checkpoints. Approval to publish is still required.',
       }
     },
     async disconnect() {

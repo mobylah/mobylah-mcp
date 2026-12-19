@@ -28,9 +28,14 @@ Describe your app to your coding agent. It can write Swift, package a complete X
 
 **[Build an App](https://mobylah.com/build)** · [Set up iOS Builder](builder/README.md) · [Ten builder tools](builder/README.md#tools) · [Example brief](builder/README.md#try-your-own-brief)
 
-Pair your own agent with a one-time code. Follow file counts, Xcode progress and iPhone Simulator screenshots in your browser. You decide whether to publish the project to your personal **public** fork. You can explore the recorded Lineup run before setup.
+Use a public GitHub repository you own. **No fork required.** Pair your agent with a one-time code before the build. Review the ZIP and confirm the destination. Follow Xcode progress, then watch your app launch and the UI tests run on the simulator. The viewer is read-only. Checkpoint images remain available if the live feed drops.
 
-**Lineup** started as an empty project. Our agent wrote a SwiftUI ticket desk, checked duplicate tickets and tested whether undoing an admission freed a seat. [All three UI tests passed](https://github.com/mobylah/mobylah-mcp/actions/runs/50408613906) on an iPhone 16 simulator. [See the code and all 12 screenshots](docs/lineup/README.md).
+```sh
+# From your local mobylah-mcp checkout, with GitHub CLI signed in
+npm run ios:setup -- --project OWNER/REPO
+```
+
+**Lineup** started as an empty project. Our agent wrote a SwiftUI ticket desk, checked duplicate tickets and tested whether undoing an admission freed a seat. [All three UI tests passed](https://github.com/mobylah/mobylah-mcp/actions/runs/50408613906) on an iPhone 16 simulator. [Live screen test and capture logs](https://github.com/mobylah/mobylah-mcp/actions/runs/50416693178) · [See the code and all 12 screenshots](docs/lineup/README.md).
 
 <p align="center">
   <img width="28%" src="docs/lineup/mob-3-07.jpg" alt="The room is full after two admissions.">
@@ -38,7 +43,7 @@ Pair your own agent with a one-time code. Follow file counts, Xcode progress and
   <img width="28%" src="docs/lineup/mob-3-13.jpg" alt="Ticket C36 fills the available seat.">
 </p>
 
-**Developer preview.** Use a personal public fork with GitHub Actions enabled. Source, test data, logs and screenshots are public. You can keep the project local until you approve publishing it. Each test run uses a temporary simulator. The separate `mobylah-ios` stdio server runs beside your coding agent. Simulator startup can take several minutes or time out.
+**Developer preview.** Use an initialized personal public repository with GitHub Actions enabled and no unrelated workflows. Each approved build goes to its own isolated branch. Your default branch stays untouched. Source, test data, logs and screenshots are public. You can keep the project local until you approve publishing it. Each test run uses a temporary simulator. The separate `mobylah-ios` stdio server runs beside your coding agent. Simulator startup can take several minutes or time out.
 
 ## What happens after the MCP client disconnects?
 
@@ -145,7 +150,7 @@ Use Node.js 24 or later from the repository root. The optional browser check nee
 | --- | --- |
 | `npm run verify:cloud` | Verify the recorded Fairshare build and UI checks offline. |
 | `npm run test:tide` | Compile and run 30 Swift fixture checks offline. |
-| `npm run ios:setup` | Check your fork and print the MCP configuration for your agent. |
+| `npm run ios:setup -- --project OWNER/REPO` | Check an existing public project and print the MCP configuration for your agent. |
 | `npm run watch` | Compare two releases, save a note and schedule a review. |
 | `npm run browser` | Add a [local mobile WebKit check](docs/browser.md) of the GitHub pages before pairing. |
 | `npm run demo` | Solve a sample board offline. |

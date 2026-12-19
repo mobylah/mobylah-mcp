@@ -1,25 +1,35 @@
 import { fileURLToPath } from 'node:url'
-import { api, github, repoPattern, validateTree } from './github.mjs'
+import { api, github, repoPattern, validateTree, validateProject } from './github.mjs'
 
 const engine = fileURLToPath(new URL('./server.mjs', import.meta.url))
-const target = process.argv[2]
+const project = process.argv[2] === '--project'
+const target = process.argv[project ? 3 : 2]
 
 async function setup() {
   if (Number(process.versions.node.split('.')[0]) < 24) throw Error('Use Node.js 24 or later.')
   const args = [engine]
+  if (project && (!target || target === 'OWNER/REPO' || target.startsWith('--')))
+    throw Error('Specify your existing personal repository after --project.')
   if (target !== '--offline') {
     const actor = await api('user')
     const repo = target || actor.login + '/mobylah-mcp'
     if (!repoPattern.test(repo)) throw Error('Use node builder/connect.mjs OWNER/REPO.')
-    await github(repo).owner()
+    const user = await github(repo, undefined, project).owner()
     const [actions, tree] = await Promise.all([
       api('repos/' + repo + '/actions/permissions'),
-      api('repos/' + repo + '/git/trees/main?recursive=1'),
+      api(
+        'repos/' +
+          repo +
+          '/git/trees/' +
+          (project ? user.defaultBranch.split('/').map(encodeURIComponent).join('/') : 'main') +
+          '?recursive=1',
+      ),
     ])
     if (!actions.enabled)
-      throw Error('Enable Actions for this fork at https://github.com/' + repo + '/actions')
-    validateTree(tree)
-    args.push('--public', repo)
+      throw Error('Enable Actions for this project at https://github.com/' + repo + '/actions')
+    if (project) validateProject(tree)
+    else validateTree(tree)
+    args.push(project ? '--project' : '--public', repo)
     console.log(
       'Destination: https://github.com/' +
         repo +
@@ -45,7 +55,7 @@ async function setup() {
 setup().catch((error) => {
   console.error(
     error.message +
-      '\nSign in with gh auth login, fork https://github.com/mobylah/mobylah-mcp/fork and enable Actions there. To work offline use node builder/connect.mjs --offline.',
+      '\nSign in with GitHub CLI and enable Actions on your personal public project. Use --project OWNER/REPO for an existing project. To work offline use node builder/connect.mjs --offline.',
   )
   process.exitCode = 1
 })

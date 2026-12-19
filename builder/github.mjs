@@ -1,4 +1,4 @@
-// Run only the authenticated user's open-source project in their own public fork.
+// Publish only with the authenticated owner's GitHub identity in their own public repository.
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -12,6 +12,7 @@ const required = [
   'builder/project.mjs',
   'builder/Probe.swift',
   'builder/ci.mjs',
+  'builder/live.mjs',
 ]
 export const jobPattern = /^ios\/[a-z][a-z0-9]{1,31}-[a-f0-9]{16}$/
 export const repoPattern = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}\/[A-Za-z0-9_-][A-Za-z0-9_.-]{0,99}$/
@@ -56,7 +57,7 @@ export function api(path, data, binary = false) {
   })
 }
 
-export function validateOwner(repo, actor, meta) {
+export function validateOwner(repo, actor, meta, projectMode = false) {
   check(
     repoPattern.test(repo) &&
       meta.full_name.toLowerCase() === repo.toLowerCase() &&
@@ -71,11 +72,34 @@ export function validateOwner(repo, actor, meta) {
     'The signed-in user must own the repository.',
   )
   check(
-    meta.id === rootId || (meta.fork && meta.source?.id === rootId),
-    'Use a fork of mobylah/mobylah-mcp.',
+    (projectMode && meta.fork === false) || meta.id === rootId || (meta.fork && meta.source?.id === rootId),
+    'Use your own public project with --project or a fork of mobylah/mobylah-mcp.',
   )
 }
 
+export function validateProject(tree) {
+  check(
+    !tree.truncated &&
+      tree.tree.length > 0 &&
+      !tree.tree.some(
+        ({ path }) =>
+          path.startsWith('.github/workflows/') &&
+          !['.github/workflows/ios.yml', '.github/workflows/checks.yml'].includes(path),
+      ),
+    'Choose an initialized personal public project without other CI workflows.',
+  )
+  for (const file of tree.tree.filter((f) => f.path.startsWith('.github/workflows/'))) {
+    check(
+      file.mode === '100644' &&
+        (file.sha === blobId(file.path) ||
+          // Allow upgrading the first published checkpoint-only workflow.
+          // Project mode always writes our current reviewed files on its orphan branch.
+          (file.path === '.github/workflows/ios.yml' &&
+            file.sha === '311e2a496e6918d089c18e6cd3979ffae0e75e57')),
+      'Choose a repository without conflicting workflows.',
+    )
+  }
+}
 export function validateTree(tree) {
   check(
     !tree.truncated &&
@@ -111,15 +135,15 @@ export function readArtifact(data) {
   return JSON.parse(decoded.toString('utf8'))
 }
 
-export function github(repo, request = api) {
-  check(typeof repo === 'string' && repoPattern.test(repo), 'Use --public OWNER/REPOSITORY.')
+export function github(repo, request = api, projectMode = false) {
+  check(typeof repo === 'string' && repoPattern.test(repo), 'Use --project OWNER/REPOSITORY.')
   const prefix = 'repos/' + repo,
     link = 'https://github.com/' + repo
   const get = (path, data, binary) => request(prefix + path, data, binary)
   async function owner() {
     const [actor, meta] = await Promise.all([request('user'), get('')])
-    validateOwner(repo, actor, meta)
-    return actor
+    validateOwner(repo, actor, meta, projectMode)
+    return { ...actor, defaultBranch: meta.default_branch }
   }
   async function head(job) {
     check(jobPattern.test(job), 'Invalid iOS job.')
@@ -130,17 +154,21 @@ export function github(repo, request = api) {
     )
     return row.object.sha
   }
-  async function start(project) {
+  async function start(project, viewer) {
     const job = 'ios/' + project.name.toLowerCase() + '-' + project.sha256.slice(0, 16)
     const actor = await owner()
     const [permission, baseRef] = await Promise.all([
       get('/actions/permissions'),
-      get('/git/ref/heads/main'),
+      get(
+        '/git/ref/heads/' +
+          (projectMode ? actor.defaultBranch.split('/').map(encodeURIComponent).join('/') : 'main'),
+      ),
     ])
-    check(permission.enabled, 'Enable Actions in your fork before submitting a build.')
+    check(permission.enabled, 'Enable Actions in your repository before submitting a build.')
     const parent = baseRef.object.sha
     const tree = await get('/git/trees/' + parent + '?recursive=1')
-    validateTree(tree)
+    if (projectMode) validateProject(tree)
+    else validateTree(tree)
     const commitLink = (commit) => ({
       job,
       commit,
@@ -163,7 +191,7 @@ export function github(repo, request = api) {
                 row.sha === hashBlob(Buffer.from(content)),
             ),
           ),
-        'This branch no longer matches your package. Review your fork.',
+        'This branch no longer matches your package. Review the project branch.',
       )
       return { ...commitLink(commit), existing: true }
     }
@@ -178,11 +206,28 @@ export function github(repo, request = api) {
       mode: '100644',
       content,
     }))
-    const snapshot = await get('/git/trees', { base_tree: tree.sha, tree: files })
+    if (projectMode) {
+      for (const path of required.filter((p) => p !== '.github/workflows/checks.yml')) {
+        files.push({
+          path,
+          type: 'blob',
+          mode: '100644',
+          content: readFileSync(new URL('../' + path, import.meta.url), 'utf8'),
+        })
+      }
+    }
+    if (viewer) {
+      check(/^[0-9a-f]{64}$/.test(viewer), 'Invalid viewer fingerprint.')
+      files.push({ path: 'builder/viewer.txt', type: 'blob', mode: '100644', content: viewer })
+    }
+    const snapshot = await get(
+      '/git/trees',
+      projectMode ? { tree: files } : { base_tree: tree.sha, tree: files },
+    )
     const author = { name: actor.login, email: actor.id + '+' + actor.login + '@users.noreply.github.com' }
     const commit = await get('/git/commits', {
       message: 'Build ' + project.name + ' and exercise its iPhone UI',
-      parents: [parent],
+      parents: projectMode ? [] : [parent],
       tree: snapshot.sha,
       author,
       committer: author,
@@ -190,8 +235,13 @@ export function github(repo, request = api) {
     await owner()
     try {
       await get('/git/refs', { ref: 'refs/heads/' + job, sha: commit.sha })
-    } catch {
+    } catch (err) {
       const stored = await head(job).catch(() => null)
+      if (!stored && err.status === '403') {
+        throw Error(
+          'GitHub refused the branch. Check your repository rules and GitHub CLI workflow permission.',
+        )
+      }
       check(stored, 'Submission uncertain. Check ' + job + ' before trying again.')
       return verifyExisting(stored)
     }
@@ -224,7 +274,7 @@ export function github(repo, request = api) {
         ...common,
         state: 'waiting',
         url: link + '/actions',
-        hint: 'If this persists, check Actions in your fork.',
+        hint: 'If this persists, check Actions in your repository.',
       }
     const result = { ...common, state: run.status, url: link + '/actions/runs/' + run.id }
     if (run.status === 'queued')
@@ -232,7 +282,9 @@ export function github(repo, request = api) {
         ...result,
         hint: 'Waiting for a standard GitHub macOS runner. You can disconnect and resume with this job ID.',
       }
-    let progress
+    let progress,
+      artifacts,
+      savedReport = false
     if (run.status === 'in_progress') {
       const { jobs } = await get('/actions/runs/' + run.id + '/jobs')
       const current = jobs.find((item) => item.name === 'simulator')
@@ -250,20 +302,41 @@ export function github(repo, request = api) {
         step: steps.find((item) => item.status === 'in_progress')?.name || 'Preparing the runner',
         failedStep: steps.find((item) => item.conclusion === 'failure')?.name,
       }
+      savedReport = steps.some(
+        (item) => item.name === 'Save the test report for one day' && item.conclusion === 'success',
+      )
       progress.active = Number(/^Run iPhone test ([1-4])$/.exec(progress.step)?.[1] || 0)
-      if (!steps.some((s) => /^Share checkpoint [0-3]$/.test(s.name) && s.conclusion === 'success'))
+      if (steps.some((s) => s.name === 'Publish simulator feed identifier' && s.conclusion === 'success')) {
+        artifacts = await get('/actions/runs/' + run.id + '/artifacts')
+        const marker = artifacts.artifacts.find(
+          (a) =>
+            !a.expired &&
+            /^ios-live-[a-f0-9]{64}$/.test(a.name) &&
+            (!run.run_started_at || Date.parse(a.created_at) >= Date.parse(run.run_started_at)),
+        )
+        if (marker) progress.streamFingerprint = marker.name.slice(9)
+      }
+      if (
+        !savedReport &&
+        !steps.some((s) => /^Share checkpoint [0-3]$/.test(s.name) && s.conclusion === 'success')
+      )
         return progress
     }
     if (!progress && run.status !== 'completed') return result
-    const artifacts = await get('/actions/runs/' + run.id + '/artifacts')
+    artifacts ??= await get('/actions/runs/' + run.id + '/artifacts')
     const artifact = artifacts.artifacts
       .filter(
         (a) =>
-          (progress ? /^ios-step-[0-3]$/.test(a.name) : a.name === 'ios-report') &&
+          (progress && !savedReport ? /^ios-step-[0-3]$/.test(a.name) : a.name === 'ios-report') &&
           !a.expired &&
           (!run.run_started_at || Date.parse(a.created_at) >= Date.parse(run.run_started_at)),
       )
-      .sort((a, b) => b.id - a.id)[0]
+      // GitHub can allocate lower IDs for later steps. Use the verified step prefix.
+      .sort(
+        (a, b) =>
+          (progress && !savedReport ? Number(b.name.at(-1)) - Number(a.name.at(-1)) : 0) ||
+          Date.parse(b.created_at) - Date.parse(a.created_at),
+      )[0]
     if (progress && !artifact) return progress
     if (progress && checkpoint?.id === artifact.id && checkpoint.commit === commit)
       return { ...progress, details: checkpoint.details }

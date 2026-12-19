@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { server } from '../builder/server.mjs'
 import { packageProject, validateTests } from '../builder/project.mjs'
-import { github, readArtifact, validateOwner, validateTree } from '../builder/github.mjs'
+import { github, readArtifact, validateOwner, validateTree, validateProject } from '../builder/github.mjs'
 
 const repo = 'tester/mobylah-mcp'
 const actor = { login: 'tester', id: 42 }
@@ -36,6 +36,7 @@ const tree = {
     'builder/project.mjs',
     'builder/Probe.swift',
     'builder/ci.mjs',
+    'builder/live.mjs',
   ].map((path) => {
     const data = readFileSync(new URL('../' + path, import.meta.url))
     return {
@@ -344,4 +345,147 @@ test('report lookup filters by exact workflow and handles missing artifacts with
   assert.equal(running.compiled, true)
   status = 'completed'
   assert.equal((await client.report(branch)).state, 'no_report')
+})
+
+test('personal project mode creates only a self-contained root branch without a fork', async () => {
+  const target = 'tester/mobile-lab'
+  const clean = { ...meta, fork: false, full_name: target, default_branch: 'trunk' }
+  validateOwner(target, actor, clean, true)
+  for (const change of [
+    { owner: { id: 43, type: 'User' } },
+    { private: true },
+    { fork: true, source: { id: 99 } },
+    { owner: { ...actor, type: 'Organization' } },
+  ])
+    assert.throws(() => validateOwner(target, actor, { ...clean, ...change }, true))
+  const initial = { tree: [{ path: 'README.md' }] }
+  for (const invalid of [
+    { tree: [] },
+    { ...initial, truncated: true },
+    { tree: [{ path: '.github/workflows/other.yml' }] },
+    { tree: [{ path: '.github/workflows/ios.yml', mode: '100644', sha: 'e'.repeat(40) }] },
+  ])
+    assert.throws(() => validateProject(invalid))
+  let writes = 0
+  const sha = 'b'.repeat(40)
+  const fingerprint = 'a'.repeat(64)
+  const mock = github(
+    target,
+    async (path, data) => {
+      if (path === 'user') return actor
+      if (path.endsWith(target)) return clean
+      if (path.endsWith('/permissions')) return { enabled: true }
+      if (path.endsWith('/heads/trunk')) return { object: { sha } }
+      if (path.endsWith('/trees/' + sha + '?recursive=1')) return initial
+      if (path.includes('/git/ref/heads/ios/')) throw Object.assign(Error('missing'), { status: '404' })
+      if (path.endsWith('/trees')) {
+        assert.equal(data.base_tree, undefined)
+        assert.deepEqual(
+          data.tree
+            .filter((f) => !f.path.startsWith('App/'))
+            .map((f) => f.path)
+            .sort(),
+          [
+            '.github/workflows/ios.yml',
+            'builder/Probe.swift',
+            'builder/ci.mjs',
+            'builder/live.mjs',
+            'builder/project.mjs',
+            'builder/viewer.txt',
+          ],
+        )
+        assert.equal(data.tree.find((f) => f.path === 'builder/viewer.txt').content, fingerprint)
+        assert.ok(data.tree.some((f) => f.path === 'App/Sources/Demo.swift'))
+        return { sha }
+      }
+      if (path.endsWith('/commits')) {
+        assert.deepEqual(data.parents, [])
+        return { sha }
+      }
+      if (path.endsWith('/refs')) {
+        assert.match(data.ref, /^refs\/heads\/ios\/compass-[0-9a-f]{16}$/)
+        writes++
+        return {}
+      }
+      throw Error(path)
+    },
+    true,
+  )
+  const pack = packageProject(name, files, tests)
+  await assert.rejects(mock.start(pack, 'wrong'), /fingerprint/)
+  await mock.start(pack, fingerprint)
+  assert.equal(writes, 1)
+})
+
+test('video decoder handles split frame lengths, partial bytes and batched frames', async () => {
+  const { frames } = await import('../builder/live.mjs')
+  const seen = []
+  const parse = frames((jpeg) => seen.push(jpeg[2]))
+  const bytes = Buffer.from([0, 0, 0, 5, 255, 216, 1, 255, 217, 0, 0, 0, 5, 255, 216, 2, 255, 217])
+  parse(bytes.subarray(0, 1))
+  parse(bytes.subarray(1, 8))
+  assert.deepEqual(seen, [])
+  parse(bytes.subarray(8))
+  parse(Buffer.from([0, 0, 0, 3, 1, 2, 3]))
+  parse(Buffer.from([255, 255, 255, 255]))
+  assert.deepEqual(seen, [1, 2])
+})
+
+test('later simulator checkpoints win when the GitHub artifact IDs run backwards', async () => {
+  const sha = 'b'.repeat(40),
+    branch = 'ios/compass-' + 'd'.repeat(16)
+  let artifactsRead = 0,
+    finalizing = false
+  const client = github(repo, async (path) => {
+    if (path === 'user') return actor
+    if (path.endsWith(repo)) return meta
+    if (path.includes('/git/ref/')) return { ref: 'refs/heads/' + branch, object: { sha } }
+    if (path.includes('/actions/runs?'))
+      return {
+        workflow_runs: [
+          {
+            head_branch: branch,
+            event: 'push',
+            head_sha: sha,
+            path: '.github/workflows/ios.yml',
+            status: 'in_progress',
+            id: 9,
+          },
+        ],
+      }
+    if (path.endsWith('/9/jobs'))
+      return {
+        jobs: [
+          {
+            name: 'simulator',
+            steps: [
+              'Publish simulator feed identifier',
+              'Share checkpoint 0',
+              'Share checkpoint 1',
+              ...(finalizing ? ['Save the test report for one day'] : []),
+            ].map((name) => ({ name, conclusion: 'success' })),
+          },
+        ],
+      }
+    if (path.endsWith('/9/artifacts')) {
+      artifactsRead++
+      return {
+        artifacts: [
+          { name: 'ios-live-' + '7'.repeat(64), id: 3 },
+          { name: 'ios-step-0', id: 999, size_in_bytes: 40 },
+          { name: 'ios-step-1', id: 100, size_in_bytes: 40 },
+          { name: 'ios-step-2', id: 101, expired: true },
+          { name: 'ios-report', id: 12, size_in_bytes: 40 },
+        ],
+      }
+    }
+    if (path.endsWith('/actions/artifacts/100/zip')) throw Error('correct second checkpoint')
+    if (path.endsWith('/actions/artifacts/12/zip')) throw Error('final report while job closes')
+    assert.fail('picked an outdated checkpoint')
+  })
+  await assert.rejects(client.report(branch), /correct second checkpoint/)
+  assert.equal(artifactsRead, 1)
+  finalizing = true
+  await assert.rejects(client.report(branch), /final report while job closes/)
+  assert.equal(artifactsRead, 2)
 })

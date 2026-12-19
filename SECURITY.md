@@ -10,9 +10,11 @@ The Desk preview uses test data in Mobylah’s own support inbox. Use the owner 
 
 ## Public iOS Builder
 
-Use a dedicated personal public fork with no secrets, deployment hooks or privileged automation. Only enable the shipped workflows after reviewing them. Keep GitHub credentials in GitHub CLI. Never paste tokens in a chat. The stdio server reads local drafts and can publish Swift, UI tests and generated project files when started with `--public OWNER/REPO`. Treat this flag as write access. Keep client approval enabled for `ios_build_test` and review the source and test inputs before each new upload.
+Use a dedicated personal public repository with no secrets, deployment hooks or privileged automation. Only enable the shipped workflows after reviewing them. Keep GitHub credentials in GitHub CLI. Never paste tokens in a chat. The stdio server reads local drafts and can publish Swift, UI tests and generated project files with `--project OWNER/REPO` or the original fork flag `--public OWNER/REPO`. Treat either flag as write access. Project mode creates an independent public branch containing a workflow, CI helpers and the reviewed package. Keep client approval enabled for `ios_build_test` and review the source and test inputs before each new upload.
 
 Builds run developer-provided code on a temporary GitHub runner with read-only checkout permissions. Logs, screenshots and code are public. Use synthetic inputs even when a credential check passes. Treat app output as untrusted. Stop the agent and remove its MCP entry to revoke future use. Cancel any running tests from GitHub Actions. Removing local files cannot revoke public copies.
+
+Pairing a tab before publication allows a read-only view of the simulator during your run. Avoid putting any personal data on the device. Mobylah relays the images in memory. The website receives separate public checkpoints, not the app source or GitHub credentials. Keep the per-job viewer key in `~/.mobylah/ios` on the agent host private. Never upload that directory. Ending the view does not cancel an approved CI job.
 
 ## Reporting a vulnerability
 

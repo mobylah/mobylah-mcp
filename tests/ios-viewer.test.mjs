@@ -5,7 +5,7 @@ const repo = 'owner/mobylah-mcp',
   name = 'Lineup',
   code = 'MB-' + 'z'.repeat(24),
   job = 'ios/lineup-0123456789abcdef'
-function fixture(origin = 'https://mobylah.com') {
+function fixture(origin = 'https://mobylah.com', streamKey) {
   const updates = []
   const remote = {
     owner: async () => true,
@@ -23,7 +23,7 @@ function fixture(origin = 'https://mobylah.com') {
       data.code ? { writer: 'post_' + 'a'.repeat(43), expires: Date.now() + 5400000 } : { ok: true },
     )
   }
-  return { monitor: viewer({ repo, request, remote, origin }), updates }
+  return { monitor: viewer({ repo, request, remote, origin, streamKey }), updates }
 }
 test('Optional tab is one-way and sees only selected metadata and public results', async () => {
   const { monitor, updates } = fixture()
@@ -106,4 +106,32 @@ test('a manual report overlapping an automatic final upload sends only one termi
   release()
   await Promise.all([first, second])
   assert.deepEqual(requests, ['passed'])
+})
+
+test('live viewer grant is scoped to the paired build and its agent workspace', async () => {
+  const ticket = '3'.repeat(64)
+  const fingerprint = '4'.repeat(64)
+  const { monitor, updates } = fixture(undefined, (id) => (id === job ? ticket : undefined))
+  assert.equal(monitor.canBroadcast(name), false)
+  await monitor.connect({ name, code })
+  assert.equal(monitor.canBroadcast(name), true)
+  assert.equal(monitor.canBroadcast('Another'), false)
+  await monitor.observe('ios_build_test', { name }, { job })
+  assert.equal(monitor.canBroadcast(name), false)
+  const r = {
+    job,
+    state: 'in_progress',
+    url: 'https://github.com/' + repo + '/actions/runs/19',
+    streamFingerprint: fingerprint,
+  }
+  await monitor.observe('ios_report', { job: 'different' }, r)
+  assert.equal(updates.at(-1).live, undefined)
+  await monitor.observe('ios_report', { job }, r)
+  assert.deepEqual(updates.at(-1).live, { ticket, fingerprint })
+  await monitor.disconnect()
+  const second = fixture()
+  await second.monitor.connect({ name, code, job })
+  await second.monitor.observe('ios_report', { job }, r)
+  assert.equal(second.updates.at(-1).live, undefined)
+  await second.monitor.disconnect()
 })

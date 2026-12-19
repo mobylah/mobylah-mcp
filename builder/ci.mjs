@@ -1,5 +1,5 @@
 // Only the owner's public branch runs this file. No GitHub credentials go to xcodebuild.
-import { spawnSync } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, lstatSync } from 'node:fs'
 import { resolve, basename } from 'node:path'
 import { packageProject } from './project.mjs'
@@ -54,6 +54,15 @@ function capture() {
   }
   report.screens.sort((a, b) => a.id.localeCompare(b.id))
 }
+let video
+function beginVideo(udid) {
+  if (!process.env.RUNNER_TEMP || !existsSync('builder/viewer.txt')) return
+  video = spawn(process.execPath, ['builder/live.mjs', 'stream', udid], {
+    env: { ...env, RUNNER_TEMP: process.env.RUNNER_TEMP, GITHUB_RUN_ID: process.env.GITHUB_RUN_ID },
+    stdio: ['ignore', 'inherit', 'inherit', 'ipc'],
+  })
+  video.on('error', () => console.log('Video capture unavailable.'))
+}
 function check() {
   const { name, tests } = json('App/plan.json')
   const files = Object.fromEntries(readdirSync('App/Sources').map((f) => [f, read('Sources/' + f)]))
@@ -99,7 +108,7 @@ function check() {
         'ONLY_ACTIVE_ARCH=YES',
         'ARCHS=' + (process.arch === 'x64' ? 'x86_64' : 'arm64'),
       ],
-      270000,
+      420000,
       true,
     )
     if (!result.ok) {
@@ -130,7 +139,10 @@ function check() {
     throw Error('Missing verified build.')
   report.compiled = true
   report.stage = 'simulator'
-  const list = JSON.parse(xcrun('simctl', 'list', 'devices', 'available', '-j')).devices
+  // The first CoreSimulator service connection can take over a minute on a cold runner.
+  const list = JSON.parse(
+    run('xcrun', ['simctl', 'list', 'devices', 'available', '-j'], 180000).text,
+  ).devices
   const sdk = xcrun('--sdk', 'iphonesimulator', '--show-sdk-version').trim().split('.')[0]
   const iPhones = Object.entries(list)
     .filter(([k]) => k.includes('SimRuntime.iOS-' + sdk + '-'))
@@ -150,9 +162,22 @@ function check() {
     run('xcrun', ['simctl', 'bootstatus', device.udid, '-b'], 540000)
     report.stage = 'installation'
     const product = resolve('Derived/Build/Products/Debug-iphonesimulator/' + name + '.app')
-    run('xcrun', ['simctl', 'install', device.udid, product], 120000)
+    beginVideo(device.udid)
+    const install = ['simctl', 'install', device.udid, product]
+    const first = run('xcrun', install, 180000, true)
+    if (!first.ok) {
+      if (!first.text.includes('ETIMEDOUT')) throw Error('Install failed: ' + first.text.slice(-1200))
+      // An installation can finish after the CLI times out on a cold runner.
+      const found = run(
+        'xcrun',
+        ['simctl', 'get_app_container', device.udid, project.bundle, 'app'],
+        60000,
+        true,
+      )
+      if (!found.ok) run('xcrun', install, 180000)
+    }
     report.stage = 'launch'
-    run('xcrun', ['simctl', 'launch', device.udid, project.bundle], 120000)
+    run('xcrun', ['simctl', 'launch', device.udid, project.bundle], 180000)
     run('sleep', ['15'])
     run('xcrun', ['simctl', 'io', device.udid, 'screenshot', 'first.png'], 65000)
     run('sips', [
@@ -182,6 +207,7 @@ function check() {
   report.passed = previous.passed || 0
   report.activeTest = flow
   report.stage = 'xcodebuild'
+  beginVideo(device.udid)
   const built = run(
     'xcodebuild',
     [
@@ -246,6 +272,7 @@ try {
   report.error = error.message.slice(0, 1400)
   process.exitCode = 1
 } finally {
+  video?.kill('SIGTERM')
   writeFileSync('report.json', JSON.stringify(report), { flag: process.argv[2] === 'build' ? 'wx' : 'w' })
   const { screens, ...details } = report
   console.log(JSON.stringify({ ...details, screenshots: screens.length }))
