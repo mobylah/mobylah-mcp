@@ -1,6 +1,30 @@
 # Build your iPhone app with an agent
 
-Start with an empty project. Your coding agent writes Swift, prepares an Xcode project and tests the app in an **iPhone Simulator on GitHub Actions**. Ask it to read the screenshots and correct a failing test. You can do this on Linux or Windows without installing Xcode.
+Start with an empty Swift project. Pair your coding agent with [Build an App](https://mobylah.com/build), choose a runner and inspect test results. Both modes run on a temporary iPhone Simulator. Node.js 24+ runs on your agent host. A local Mac is optional.
+
+## Personal simulator
+
+Use **Interactive · Limrun** for a fresh cloud build with a hands-on test at the end. This uses your own Limrun account. No GitHub account, fork, project publication or local Xcode installation is needed. Your ZIP goes to the build service. Use sample data only.
+
+1. [Download the source ZIP](https://github.com/mobylah/mobylah-mcp/archive/refs/heads/main.zip), extract it and open the folder that contains `builder`.
+2. Install the pinned CLI, sign in to your own account, and print the MCP configuration.
+
+```sh
+npm ci --prefix builder/device --ignore-scripts
+node builder/device/node_modules/lim/bin/run.js login
+npm run ios:setup -- --limrun
+```
+
+3. Use the printed command for Codex or Claude Code or paste the MCP configuration into your client. Restart the client. Confirm that `ios_info` shows `provider: limrun`.
+4. Select **Interactive · Limrun** on the website. Enter your app idea and use **Connect agent**. Copy the prompt only into your own trusted agent. Keep the pairing code and the screen key private. Pairing never starts an instance.
+5. Review the ZIP and test plan. Check [your balance and overage setting](https://console.limrun.com/billing-accounts) before starting. **Charges can apply.** The CLI cannot verify billing settings. A run requests one Xcode workspace and one iOS simulator, with a seven-minute hard timeout each. Billing depends on your account.
+6. To approve, run the exact `node builder/approve.mjs APP SHA256 --one-run` command returned by `ios_package` yourself on the agent host. Verify the app and digest first. It expires in ten minutes. Keep the agent in a trusted environment. Access to the operating system shell could bypass a manual approval.
+7. Tell your agent to use `ios_build_test` with `publishTo: "limrun"` and poll `ios_report`. Keep MCP connected. The runner compiles the Swift app in Xcode 26 and uses iOS accessibility labels to drive the UI checks. Use unique visible labels, avoid alerts and provide synthetic input only. Every test relaunches the app on the same simulator. Local app storage can persist between tests.
+8. After all checks pass, interact with the same iPhone for up to 90 seconds within the session limit. **Finish session** releases it early. Screenshots remain in the report. On a network failure, check your Limrun console. An interrupted job cannot restart itself. An unchanged package resolves to its saved job.
+
+**Privacy and recovery.** The account login stays on your agent host. The viewer receives a temporary encrypted stream grant for this iPhone and connects directly to Limrun. The Mobylah server keeps progress, test names and screenshot checkpoints in memory for the viewer session. The prompt, reader ID and screen key are sensitive. Only use a tab you created yourself. Reload the same tab to recover its screen key. A fresh tab can resume a saved report after the job is complete. Closing the viewer requests cancellation at the next poll. A running build stage may take time to stop. Confirm termination in the provider console if the agent disconnects.
+
+## GitHub Actions
 
 This is a developer tool for your own public software projects. You get an Xcode ZIP, an isolated branch in a public GitHub repository you own, test results and screenshots. Each job gets a temporary simulator. The website's guest phone runs separately.
 
@@ -8,7 +32,7 @@ This is a developer tool for your own public software projects. You get an Xcode
 
 > **Public source only.** Your app, tests, build output and screenshots can be read by others. Use synthetic inputs. Keep credentials, private data, proprietary code and personal device paths out of the project. Review the ZIP before allowing publication.
 
-## Connect once
+### Connect once
 
 1. Choose your own **public GitHub repository** with at least one commit, Actions enabled and no unrelated workflows. A repository containing just a README is enough. No fork is required. Use a dedicated development repository without secrets or deployment hooks.
 2. On the machine that runs your agent, install [Node.js 24+](https://nodejs.org/), [GitHub CLI](https://cli.github.com/) and Git. Run these commands in a terminal.
@@ -30,7 +54,7 @@ On approval, `--project` creates an independent root commit on a new `ios/` bran
 
 **Offline option.** Run `npm run ios:setup -- --offline` for a separate local workspace. You can generate source and a ZIP there. Publishing and simulator jobs are disabled.
 
-## Watch a build on Mobylah
+### Watch a GitHub build on Mobylah
 
 Open [Build an App](https://mobylah.com/build), describe your idea, select **Connect agent** and paste the prompt into your trusted MCP client. Only use a code generated in your own tab. It pairs one project for up to 90 minutes. Unused codes expire in 10 minutes. If the tools are missing, update the local checkout with `git pull --ff-only`, run setup again and restart the agent.
 
@@ -65,14 +89,14 @@ Replace that brief with your own. The connected agent writes the app and the tes
 
 | Call | Result |
 | --- | --- |
-| `ios_info` | Lists local projects, revisions, previous jobs and the configured repository. |
+| `ios_info` | Lists local projects, revisions, jobs and the configured destination. |
 | `ios_connect` | Pairs one app with your Build an App tab. Include an existing job ID to resume without submitting. |
-| `ios_disconnect` | Stops the outbound progress feed. Leaves submitted jobs running. |
+| `ios_disconnect` | Stops the progress feed. Requests cleanup in personal mode. Submitted GitHub jobs continue. |
 | `ios_project` | Starts a new named project at revision zero. |
 | `ios_write` | Saves one complete Swift file against a revision. The result contains the next revision. |
 | `ios_read` | Reads a file or lists filenames. |
 | `ios_package` | Creates a ZIP with a scheme, the app and native UI tests. Returns the SHA-256, test plan and local path. |
-| `ios_build_test` | Publishes the reviewed revision to a new `ios/` branch and triggers CI. Use the exact repo in `publishTo`. Project mode includes the CI helpers and workflow described above. |
+| `ios_build_test` | Personal mode runs the approved ZIP in your own account. GitHub mode publishes the reviewed revision to a new `ios/` branch and triggers CI. Use the exact repo in `publishTo`. Project mode includes the CI helpers and workflow described above. |
 | `ios_report` | Gets the run URL, current step, compiler or test diagnostics, and screenshot IDs. Poll at 15–30 second intervals. |
 | `ios_screen` | Returns the selected screenshot as an MCP image. Step 0 is launch. |
 
@@ -95,7 +119,7 @@ A test launches the same app again. Process memory resets on launch. Files and U
 
 The other supported actions are `swipeUp`, `swipeDown` and `capture`. Each launch, capture and expectation saves a screenshot. Failed checks can also return an image. The test runner does not accept shell commands, Xcode scripts, project files, signing keys, external dependencies or arbitrary simulator control. Use 1–24 Swift files (48 KiB per file, 256 KiB total), 1–4 tests, up to 16 steps per test and 12 snapshots overall.
 
-## Time, limits and recovery
+## GitHub Actions limits and recovery
 
 | If you see | What to do |
 | --- | --- |

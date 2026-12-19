@@ -3,6 +3,7 @@ import { jobPattern } from './github.mjs'
 
 // The agent controls this outbound connection. The website never sends tool calls.
 export function viewer({
+  cloud = false,
   repo,
   remote,
   request = fetch,
@@ -27,7 +28,10 @@ export function viewer({
       headers: { 'Content-Type': 'application/json', ...(s ? { 'X-Mobylah-View': s.writer } : {}) },
       body: JSON.stringify(data),
     })
-    if (response.status === 410 && s) stop(s)
+    if (response.status === 410 && s) {
+      if (cloud && s.job) remote.stop(s.job)
+      stop(s)
+    }
     check(
       response.ok,
       response.status === 410
@@ -36,7 +40,7 @@ export function viewer({
     )
     return response.json()
   }
-  function schedule(s, delay = 25000) {
+  function schedule(s, delay = cloud ? 1700 : 25000) {
     clearTimeout(s.timer)
     if (s !== session || !s.job || s.done) return
     s.timer = setTimeout(async () => {
@@ -61,7 +65,8 @@ export function viewer({
     const next = s.upload.then(async () => {
       if (s !== session || s.done || serial !== s.serial) return
       const signature = digest(JSON.stringify(payload))
-      await send(s.sent === signature ? { heartbeat: true } : payload, s)
+      const reply = await send(s.sent === signature ? { heartbeat: true } : payload, s)
+      if (cloud && s.job && reply.finish) remote.stop(s.job)
       s.sent = signature
       // The site revokes the writer when it accepts the final report. Mark it
       // complete before the next queued update runs, even for a manual refresh.
@@ -96,12 +101,13 @@ export function viewer({
     const ticket = result.streamFingerprint ? streamKey(s.job) : undefined
     await update(s, {
       ...(ticket ? { live: { ticket, fingerprint: result.streamFingerprint } } : {}),
-      state,
+      state: cloud && result.phase ? result.phase : state,
+      ...(cloud ? { envelope: result.envelope, until: result.until } : {}),
       job: s.job,
       run,
       compiled,
       launched,
-      active: result.active || 0,
+      active: result.active || d.active || 0,
       tests,
       screens,
       passed: d.passed || 0,
@@ -110,12 +116,15 @@ export function viewer({
     })
   }
   return {
+    key(name) {
+      return this.canBroadcast(name) ? session.key : undefined
+    },
     canBroadcast(name) {
       return (
         !!session && !session.job && !session.done && session.name === name && Date.now() < session.expires
       )
     },
-    async connect({ code, name, job }) {
+    async connect({ code, name, job, screenKey }) {
       validateName(name)
       check(/^MB-[a-zA-Z0-9_-]{24}$/.test(code), 'Copy a new code from the Build an App page.')
       check(
@@ -126,14 +135,27 @@ export function viewer({
         !session || session.done || Date.now() >= session.expires,
         'Call ios_disconnect before pairing another viewer.',
       )
+      check(
+        cloud ? /^[a-zA-Z0-9_-]{43}$/.test(screenKey || '') : !screenKey,
+        'Choose the same provider on the site and in MCP.',
+      )
       await remote.owner()
-      const { writer, expires } = await send({ name, repo, code })
+      const { writer, expires } = await send({ name, repo, code, ...(cloud ? { provider: 'limrun' } : {}) })
       check(
         /^post_[A-Za-z0-9_-]{43}$/.test(writer) && Number.isSafeInteger(expires),
         'Invalid viewer response.',
       )
       stop(session)
-      const s = (session = { writer, expires, name, job, local: {}, serial: 0, upload: Promise.resolve() })
+      const s = (session = {
+        key: screenKey,
+        writer,
+        expires,
+        name,
+        job,
+        local: {},
+        serial: 0,
+        upload: Promise.resolve(),
+      })
       if (job) schedule(s, 250)
       return {
         connected: true,
@@ -141,13 +163,15 @@ export function viewer({
         name,
         job,
         expires,
-        notice:
-          'This tab receives progress, live simulator video when available and public checkpoints. Approval to publish is still required.',
+        notice: cloud
+          ? 'This tab receives the personal simulator and test screenshots. No publication.'
+          : 'This tab receives progress, live simulator video when available and public checkpoints. Approval to publish is still required.',
       }
     },
     async disconnect() {
       const s = session
       if (s) {
+        if (cloud && s.job) remote.stop(s.job)
         stop(s)
         await s.upload
         if (!s.done) await send({ state: 'closed' }, s).catch(() => {})

@@ -28,12 +28,9 @@ Describe your app to your coding agent. It can write Swift, package a complete X
 
 **[Build an App](https://mobylah.com/build)** · [Set up iOS Builder](builder/README.md) · [Ten builder tools](builder/README.md#tools) · [Example brief](builder/README.md#try-your-own-brief)
 
-Use a public GitHub repository you own. **No fork required.** Pair your agent with a one-time code before the build. Review the ZIP and confirm the destination. Follow Xcode progress, then watch your app launch and the UI tests run on the simulator. The viewer is read-only. Checkpoint images remain available if the live feed drops.
+**Interactive · Limrun** — Use your own [Limrun](https://limrun.com/pricing) credits. The agent writes Swift and tests on a cloud iPhone Simulator. When the tests pass, try the app yourself for up to 90 seconds in the paired tab. No GitHub account, public source upload or local Xcode required. [Set up a personal simulator](builder/README.md#personal-simulator).
 
-```sh
-# From your local mobylah-mcp checkout, with GitHub CLI signed in
-npm run ios:setup -- --project OWNER/REPO
-```
+**GitHub Actions** — Use a public project you own, with no fork required. Watch the tests, review the screenshots and follow the CI job. This viewer is read-only. Your code and results will be public.
 
 **Lineup** started as an empty project. Our agent wrote a SwiftUI ticket desk, checked duplicate tickets and tested whether undoing an admission freed a seat. [All three UI tests passed](https://github.com/mobylah/mobylah-mcp/actions/runs/50408613906) on an iPhone 16 simulator. [Live screen test and capture logs](https://github.com/mobylah/mobylah-mcp/actions/runs/50416693178) · [See the code and all 12 screenshots](docs/lineup/README.md).
 

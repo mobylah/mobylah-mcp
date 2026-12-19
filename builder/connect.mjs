@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url'
 import { api, github, repoPattern, validateTree, validateProject } from './github.mjs'
 
 const engine = fileURLToPath(new URL('./server.mjs', import.meta.url))
+const personal = process.argv[2] === '--limrun'
 const project = process.argv[2] === '--project'
 const target = process.argv[project ? 3 : 2]
 
@@ -10,7 +11,12 @@ async function setup() {
   const args = [engine]
   if (project && (!target || target === 'OWNER/REPO' || target.startsWith('--')))
     throw Error('Specify your existing personal repository after --project.')
-  if (target !== '--offline') {
+  if (personal) {
+    const { identity } = await import('./device/lim.mjs')
+    await identity()
+    args.push('--limrun')
+    console.log('Personal Limrun account. No GitHub project. Check your credits before each run.')
+  } else if (target !== '--offline') {
     const actor = await api('user')
     const repo = target || actor.login + '/mobylah-mcp'
     if (!repoPattern.test(repo)) throw Error('Use node builder/connect.mjs OWNER/REPO.')
@@ -55,7 +61,9 @@ async function setup() {
 setup().catch((error) => {
   console.error(
     error.message +
-      '\nSign in with GitHub CLI and enable Actions on your personal public project. Use --project OWNER/REPO for an existing project. To work offline use node builder/connect.mjs --offline.',
+      (personal
+        ? '\nCheck the Limrun login and installation.'
+        : '\nSign in with GitHub CLI and enable Actions on your personal public project. Use --project OWNER/REPO for an existing project. To work offline use node builder/connect.mjs --offline.'),
   )
   process.exitCode = 1
 })
