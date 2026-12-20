@@ -82,13 +82,16 @@ Let a hosted model select or skip candidates on each check. Review its choices a
 
 Watch new Hacker News stories or npm package releases. [Start a watch](docs/topic-watches.md) with a quiet first check, optional filtering and push alerts. Review recent matches after disconnecting.
 
+## Public preview · [Search History 1.21](docs/releases/1.21-preview.md)
+
+Return to older searches with `app_history`. Pick a story category or package release type before a watch considers fresh matches.
+
 ## Public developer preview · [iOS Builder](builder/README.md)
 
 Bring a coding agent, write Swift from a blank project and run UI tests on a temporary iPhone Simulator in your own public GitHub repository. You can use a project without a fork. Pair [Build an App](https://mobylah.com/build) before submission to watch the screen live and inspect checkpoints after reconnecting. This uses a separate MCP server and the standard GitHub Actions runner. Private projects, device signing and interactive remote access are out of scope.
 
 ## Exploring
 
-- **Recurring checks** — Explore a longer history across searches and finer controls for each source.
 - **More Store apps** — Explore finer controls over which installed apps an agent may use on each connection.
 
 These are directions for the public phone. Timing and scope can change.

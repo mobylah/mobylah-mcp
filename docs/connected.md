@@ -61,7 +61,7 @@ For longer observation, [Topic Watches](topic-watches.md) only save matches that
 
 - Select 1–8 checks. The interval after a check finishes ranges from 30 seconds to 24 hours. Capacity or retries can delay a check.
 - Only one schedule, file trigger or connection can control the same copy at once. Stop the existing automation before starting another one. Manual changes are locked during API checks.
-- One connection remembers previously saved IDs until that search ends. Starting a new search replaces its history. Shortlist keeps a separate recent list in its app memory. Saved CSVs stay in Files.
+- One connection remembers previously saved IDs until that search ends. Starting a new search saves a [summary of the previous search](topic-watches.md#previous-searches) and resets the duplicate check. Shortlist keeps a separate recent list in its app memory. Saved CSVs stay in Files.
 - The app result, memory and optional CSV commit together. A CSV needs valid output rows. Source errors can retry twice. The app shows the failed stage if checks stop.
 - Closing a tab or disconnecting MCP leaves an approved search active. Signing out of the authorizing session, removing Store permission, session expiry or deleting the app ends access. A stop prevents new commits. A request already sent to a provider cannot be recalled.
 - Capacity is shared. Up to 16 checks per phone and 180 across the service can be reserved in a rolling hour. Starting a connection reserves its whole batch, even if you stop early.

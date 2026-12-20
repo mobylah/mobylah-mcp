@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { verify, propose, getCopy, settings, listing, version } from '../examples/connected/run.mjs'
+import { verify, propose, getCopy, history, settings, listing, version } from '../examples/connected/run.mjs'
 import tools from '../docs/tools.json' with { type: 'json' }
 
 const row = { name: 'Shortlist', id: listing, plan: 'free', liveApp: { digest: version, live: ['liveState'] } }
@@ -164,4 +164,29 @@ test('recorded watches start quietly, then save only newer story IDs during the 
   assert.equal(filtered.checks.flatMap(c => c.matches).length, 0)
   assert.equal(alert.checks[0].received, 12)
   assert.ok(alert.checks.some(c => c.matches.some(m => m.id === '50980826')))
+})
+
+test('Show HN scope is optional, pinned on approval, and history reads only the installed copy', async () => {
+  const [name, spec] = settings(state, '--show')
+  assert.deepEqual([name, spec.source, spec.query, spec.filter], ['app_monitor', 'hn', '*', 'show'])
+  const schema = tools.find(t => t.name === name).inputSchema
+  assert.ok(!schema.required.includes('filter'))
+  assert.deepEqual(schema.properties.filter.enum, ['all', 'show', 'ask', 'stable', 'prerelease'])
+  const bad = { call: async tool => tool === name ? { id: 'watch', status: 'pending' } :
+    { status: 'scheduled', appId: state.appId, worker: { ...spec, status: 'active', nextAt: 100, watch: { checks: 0 }, filter: 'ask' } } }
+  await assert.rejects(propose(bad, state, '--show', async () => {}), /schedule/)
+  const row = { appId: state.appId, previous: [{ matches: [] }] }
+  const phone = { call: async (tool, args) => {
+    assert.equal(tool, 'app_history')
+    assert.deepEqual(args, { id: state.appId })
+    return row
+  } }
+  assert.deepEqual(await history(phone, state), row.previous)
+  row.previous = Array(9).fill({ matches: [] })
+  await assert.rejects(history(phone, state), /history/)
+  row.previous = [{ matches: Array(13).fill({}) }]
+  await assert.rejects(history(phone, state), /history/)
+  row.appId = 'local.' + 'b'.repeat(32)
+  row.previous = []
+  await assert.rejects(history(phone, state), /history/)
 })

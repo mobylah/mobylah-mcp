@@ -24,6 +24,18 @@
 
 **Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
 
+## Search again without losing the first list
+
+[Open Shortlist](https://mobylah.com/apps/shortlist) · [Search history](docs/releases/1.21-preview.md) · [Try the MCP example](examples/connected/run.mjs)
+
+Find Playwright packages on npm. Once the search finishes, start a **Show HN** watch for new launches. Open **Previous searches** to get back to the packages, their versions and original links while the new watch runs.
+
+```sh
+npm run shortlist -- --history
+```
+
+This reads the last eight searches on the installed copy. Use `--status` for the current search. Watch filters include **Show HN**, **Ask HN**, stable npm versions and prereleases.
+
 ## Tell me when someone posts about MCP
 
 [Open Shortlist](https://mobylah.com/apps/shortlist) · [Set up a topic watch](docs/topic-watches.md) · [See the 1.20 run](docs/releases/1.20-preview.md)
@@ -341,7 +353,7 @@ Use Node.js 24 or later from the repository root. The optional browser check nee
 
 Each live example opens its own MCP session. Run these examples in a private terminal. The scripts need no model key. Agent Browser chooses links on the server.
 
-[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 archive](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [1.9 Fairshare](docs/releases/1.9-preview.md) · [1.10 Pulse](docs/releases/1.10-preview.md) · [1.11 Apps with Memory](docs/releases/1.11-preview.md) · [1.12 Live Apps in the Store](docs/releases/1.12-preview.md) · [1.13 Signal review](docs/releases/1.13-preview.md) · [1.14 Files](docs/releases/1.14-preview.md) · [1.15 Live Apps](docs/releases/1.15-preview.md) · [1.16 Scheduled Live Apps](docs/releases/1.16-preview.md) · [1.17 Live App Triggers](docs/releases/1.17-preview.md) · [1.18 Connected Apps](docs/releases/1.18-preview.md) · [1.19 Agent Workers](docs/releases/1.19-preview.md) · [1.20 Topic Watches](docs/releases/1.20-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
+[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 archive](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [1.9 Fairshare](docs/releases/1.9-preview.md) · [1.10 Pulse](docs/releases/1.10-preview.md) · [1.11 Apps with Memory](docs/releases/1.11-preview.md) · [1.12 Live Apps in the Store](docs/releases/1.12-preview.md) · [1.13 Signal review](docs/releases/1.13-preview.md) · [1.14 Files](docs/releases/1.14-preview.md) · [1.15 Live Apps](docs/releases/1.15-preview.md) · [1.16 Scheduled Live Apps](docs/releases/1.16-preview.md) · [1.17 Live App Triggers](docs/releases/1.17-preview.md) · [1.18 Connected Apps](docs/releases/1.18-preview.md) · [1.19 Agent Workers](docs/releases/1.19-preview.md) · [1.20 Topic Watches](docs/releases/1.20-preview.md) · [1.21 Search History](docs/releases/1.21-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
 
 <details>
 <summary>Access, privacy and supported apps</summary>

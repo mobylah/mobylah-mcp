@@ -8,7 +8,7 @@
 
 1. Install **Shortlist** from the Store and open **Agent**. If a search has finished, choose **New search**.
 2. Choose **Watch for new matches**, **Hacker News stories**, and the public topic `MCP`. To watch the newest stories across topics, enter `*`.
-3. For a narrower watch, turn on **Ask the agent to filter results** and describe your goal. Leave it off to save all candidates considered on each check.
+3. Under **Include**, choose **All results**, **Show HN** or **Ask HN**. For npm, choose all, stable versions or prereleases. For a narrower watch, turn on **Ask the agent to filter results** and describe your goal. Leave it off to save all candidates considered on each check.
 4. Pick a duration and interval. **Notify me on this device** enables Web Push where supported. On iPhone, add My phone to the Home Screen and open it there first. Leave CSV off unless you need files.
 5. Confirm and select **Start watch**. The first successful check establishes a baseline without importing results. After that, you can close the tab and disconnect MCP. Stay signed in.
 6. Open the notification or return to Shortlist. View source links and recent activity. Choose **Stop watching** to cancel future checks.
@@ -39,7 +39,25 @@ const decision = await phone.call('app_live_status', { id: pending.id })
 if (decision.status !== 'scheduled') throw Error('Check approval on My phone.')
 ```
 
-On reconnect, read the installed copy with `app_live_status({ id: state.appId })`. The `worker.watch` object includes `baselineAt` once ready, `checks`, total saved item `count`, up to 12 recent `matches` and the latest push status when enabled. `worker.history` separately holds the last 12 checks, including quiet checks and skips. Starting a new search replaces this watch history. Files and the app's own memory have separate lifetimes.
+On reconnect, read the installed copy with `app_live_status({ id: state.appId })`. The `worker.watch` object includes `baselineAt` once ready, `checks`, total saved item `count`, up to 12 recent `matches` and the latest push status when enabled. `worker.history` separately holds the last 12 checks, including quiet checks and skips. Starting a new search archives a summary of the last one. Files and the app's own memory have separate lifetimes.
+
+## Previous searches
+
+Open **Agent → Previous searches** or call `app_history` with the same local id. The response contains `appId` and `previous`, newest first. Each entry holds the public topic, source, filter, last check time, counts and up to 12 recent matches with source links. There are up to eight earlier searches on this installed copy. The current search stays in `app_live_status`. A run stopped before its first successful check takes no archive slot. Uninstalling removes the archive.
+
+```sh
+npm run shortlist -- --history
+```
+
+## Source filters
+
+The optional `app_monitor` field `filter` defaults to `all`. On `hn`, `show` and `ask` request the corresponding story category and require a matching title prefix. On `npm`, `stable` and `prerelease` select versions without and with a prerelease suffix respectively. They filter the versions returned by search. Early builds absent from those results will be missed. Filters run before the model and never change the goal.
+
+```sh
+npm run shortlist -- --show
+```
+
+This requests a one-day watch on a fresh Shortlist, every 15 minutes, with the Show HN filter on all topics. It needs your review. It saves matches in the app with push and CSV off.
 
 ## Scope and limits
 
