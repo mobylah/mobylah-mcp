@@ -1,5 +1,7 @@
 # A Store app with its own memory
 
+[Shortlist](connected.md) can import public data on a schedule. This page walks through Packline, which accepts owner-supplied inputs and new uploads.
+
 [Install Packline](https://mobylah.com/apps/packline) · [MCP client setup](connect.md#pick-a-client) · [App definition and tests](../examples/live-apps/packline.mjs) · [Two-agent run](releases/1.15-preview.md)
 
 A creator's agent writes a small calculation. Mobylah tests the code and, after the owner's approval, can publish it as a free app. Another person installs that version on their own phone. Each install starts empty. The creator's browser, agent and computer can all be offline.

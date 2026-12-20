@@ -97,7 +97,8 @@ Select **Store** and **Use Live Apps** to use installed Store services. **Build 
 | `app_install_live` | Store `appId` and exact `version` from `store_describe` | Pending installation request for a free app with `service: true`. |
 | `app_schedule` | Local `appId`, `expectedRun`, `delaySeconds`, `everySeconds`, `saveReport`, `batches` | Pending approval for a [finite schedule](live-apps.md#schedule-a-live-app). |
 | `app_trigger` | `appId`, `expectedRun`, `field`, `fileType`, `prefix`, `hours`, `constants`, `saveReport` | Request owner approval for a [file trigger](live-apps.md#run-on-upload) on one installed Live App. |
-| `app_live_status` | `id` of the request or installed `local.*` copy | Decision for this pairing or latest saved result, `run` and optional `queue` or `trigger` for this copy. |
+| `app_connect` | Local `appId`, `expectedRun`, `field`, `constants`, `source`, `query`, `runs`, `everySeconds`, `saveReport` | Propose a [public search](connected.md#bind-an-input) for an installed Live App. Requires phone approval. |
+| `app_live_status` | `id` of the request or installed `local.*` copy | Decision for this pairing or latest saved result, `run` and optional `queue`, `trigger` or `worker` for this copy. |
 
 Pass the installed tool's declared inputs plus `expectedRun` equal to the latest `run`. Optional `saveReport` exports rows to Files. The server supplies `liveState`. Calling `app_use` with a cached tool name follows the same rules.
 

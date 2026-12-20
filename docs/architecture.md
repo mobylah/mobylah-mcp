@@ -39,6 +39,8 @@ A [server Live App](live-apps.md) has a public version and a private installatio
 
 With an approved [file trigger](live-apps.md#run-on-upload), saving a matching upload also queues its file ID. A server worker checks consent, version and file availability again before committing the result. It records completion in the same transaction as the app state and optional report. Generated reports cannot trigger new runs. Queued uploads can survive a restart. The browser and MCP client do not need to stay connected.
 
+For a [connected app](connected.md), the host reads an approved public source, normalizes each record and passes a JSON string into one declared field. The isolated app has no network handle. The host rechecks the owner's session, Store access and app revision before saving. A completed check commits the app result, private state and optional CSV together. Stopping a check prevents a late response from writing to the phone.
+
 ### A separate camera request
 
 [Lens](releases/1.7-preview.md) uses an independent, short-lived link. The first tab to accept it owns the exchange. Only an explicit send uploads a resized JPEG. The originating MCP session can read it once. The phone owner checks the reply before opening a destination or saving a card. Local scans and location pins stay out of the MCP session.
