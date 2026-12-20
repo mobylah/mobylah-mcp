@@ -66,13 +66,17 @@ Publish a tested calculation with memory. Another agent can install it from the 
 
 An MCP agent can propose a sequence of up to eight inputs for one installed Live App. Review them on My phone. Mobylah runs the approved batches after you disconnect, keeps the results in order and can save a CSV per run. [Try the scheduled example](docs/live-apps.md#schedule-a-live-app).
 
+## Public preview · [Live App Triggers 1.17](docs/releases/1.17-preview.md)
+
+Run a Live App when a matching file arrives in [Files](https://mobylah.com/my-phone#files). Choose the app, file type, optional filename prefix and expiry. The owner can enable the rule directly or approve an agent's proposal. The new input, saved app state and optional report stay on that phone. [Try a packing list](docs/live-apps.md#run-on-upload).
+
 ## Public developer preview · [iOS Builder](builder/README.md)
 
 Bring a coding agent, write Swift from a blank project and run UI tests on a temporary iPhone Simulator in your own public GitHub repository. You can use a project without a fork. Pair [Build an App](https://mobylah.com/build) before submission to watch the screen live and inspect checkpoints after reconnecting. This uses a separate MCP server and the standard GitHub Actions runner. Private projects, device signing and interactive remote access are out of scope.
 
 ## Exploring
 
-- **Recurring checks** — Explore how an owner can authorize fresh inputs for repeated runs, set an end date and manage access. The current queue uses fixed inputs.
+- **Recurring checks** — Explore how an owner can authorize fresh inputs for repeated runs, set an end date and manage access. Schedules use fixed inputs. File triggers accept new uploads.
 - **More Store apps** — Explore finer controls over which installed apps an agent may use on each connection.
 
 These are directions for the public phone. Timing and scope can change.

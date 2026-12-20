@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import tools from '../docs/tools.json' with { type: 'json' }
 import { app, create, checks, code, digest, version } from '../examples/live-apps/packline.mjs'
-import { verify, listing, install, sample, run, schedule } from '../examples/live-apps/run.mjs'
+import { verify, listing, install, sample, run, schedule, trigger } from '../examples/live-apps/run.mjs'
 
 // Only the committed example is executed here. Never evaluate downloaded app code.
 const execute = Function('input', '"use strict";\n' + code)
@@ -184,4 +184,75 @@ test('reproduce the four hosted CSV checksums from the published sample inputs',
     assert.equal(createHash('sha256').update(csv).digest('hex'), run.sha256)
   }
   assert.deepEqual(Object.fromEntries(state.stock), receipt.stock)
+})
+
+test('file trigger sends only a rule, waits for the owner and checks the exact app and filter', async () => {
+  const schema = tools.find(t => t.name === 'app_trigger').inputSchema
+  assert.equal(schema.additionalProperties, false)
+  assert.deepEqual(schema.properties.fileType.enum, ['csv', 'txt', 'json'])
+  assert.equal(schema.properties.hours.maximum, 168)
+  assert.throws(() => verify([store], tools.filter(t => t.name !== 'app_trigger')))
+  for (const mode of ['ok', 'changed', 'busy', 'existing', 'denied', 'wrong filter', 'other installation', 'no report']) {
+    const calls = []
+    let reviewed = false
+    const phone = { async call(name, args) {
+      calls.push(name)
+      if (name === 'app_trigger') {
+        assert.deepEqual(Object.keys(args).sort(), [...schema.required].sort())
+        assert.deepEqual(args, { appId: item.appId, expectedRun: 0, field: 'batch', fileType: 'csv',
+          prefix: 'orders-', hours: 1, constants: {}, saveReport: true })
+        return { id: 'request', status: 'pending' }
+      }
+      assert.equal(name, 'app_live_status')
+      if (args.id === item.appId) return {
+        ...item, run: mode === 'changed' ? 1 : 0, queue: mode === 'busy' ? { status: 'active' } : null,
+        trigger: mode === 'existing' ? { status: 'active' } : null,
+      }
+      assert.equal(args.id, 'request')
+      assert.ok(reviewed)
+      return { status: mode === 'denied' ? 'denied' : 'enabled', appId: item.appId, trigger: {
+        appId: mode === 'other installation' ? 'other' : item.appId, status: 'active',
+        field: 'batch', prefix: mode === 'wrong filter' ? '' : 'orders-', fileType: 'csv',
+        saveReport: mode !== 'no report', until: Date.now() + 3600000,
+      } }
+    } }
+    const start = () => trigger(phone, item, async () => { reviewed = true })
+    if (mode === 'ok') assert.equal((await start()).prefix, 'orders-')
+    else await assert.rejects(start())
+    assert.deepEqual(calls, ['changed', 'busy', 'existing'].includes(mode) ? ['app_live_status']
+      : ['app_live_status', 'app_trigger', 'app_live_status'])
+  }
+  await assert.rejects(trigger({}, { ...item, run: 2 }), /empty/)
+  await assert.rejects(trigger({}, { ...item, listingVersion: 'other' }), /empty/)
+})
+
+test('merchandise upload keeps duplicates, conflicts and shortages out of stock changes', () => {
+  const text = readFileSync(new URL('../examples/live-apps/sample/orders-tour.csv', import.meta.url), 'utf8')
+  const result = batch(text)
+  assert.equal(result.headline, '454 units to pack')
+  assert.deepEqual(result.metrics, { received: 635, available: 181, duplicates: 1, blocked: 3 })
+  assert.equal(result.rows.length, 14)
+  assert.deepEqual(result.rows.filter(r => r.missing).map(r => [r.sku, r.missing]), [['VINYL', 7], ['HOODIE-M', 7]])
+  assert.equal(result.rows.at(-1).action, 'ID conflict')
+  assert.deepEqual(Object.fromEntries(result.nextState.stock), { 'HOODIE-M': 48, 'TEE-L': 94, VINYL: 37, POSTER: 2 })
+})
+
+test('recompute the production report and check both disconnected intervals', () => {
+  const read = file => readFileSync(new URL('../examples/live-apps/sample/' + file, import.meta.url), 'utf8')
+  const record = JSON.parse(read('upload-run.json'))
+  const a = record.profileWithAgent
+  assert.ok(a.disconnected < a.queued && a.queued < a.browserClosed)
+  assert.equal(a.runsAfterDuplicate, 1)
+  for (const check of [a, record.profileWithoutAgent]) {
+    assert.ok(Date.parse(check.browserClosed) < Date.parse(check.reportSaved))
+    assert.ok(Date.parse(check.reportSaved) < Date.parse(check.checkedAgain))
+  }
+  assert.equal(record.input, 'orders-tour.csv')
+  const result = batch(read('orders-tour.csv'))
+  assert.equal(result.rows.length, record.rows)
+  assert.deepEqual(result.metrics, record.metrics)
+  const keys = ['ref', 'sku', 'delta', 'action', 'missing', 'available']
+  const rows = [keys, ...result.rows.map(r => keys.map(k => r[k]))]
+  const csv = rows.map(row => row.map(x => '"' + String(x).replaceAll('"', '""') + '"').join(',') + '\r\n').join('')
+  assert.equal(createHash('sha256').update(csv).digest('hex'), record.sha256)
 })

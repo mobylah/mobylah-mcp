@@ -23,6 +23,53 @@ Use one reference per line item. Packline accepts 1–30 rows and an optional `r
 
 <p align="center"><img src="images/packline-input.png" width="36%" alt="Packline showing CSV import, the sample order and the report option"></p>
 
+## Run on upload
+
+A file trigger sends the contents of a **new upload** into one input of one installed Live App. You can set the rule directly on the phone. An MCP agent can also propose the rule and wait for you to approve it. The app runs on Mobylah even when neither client is connected.
+
+### Try Packline
+
+Use a fresh installation so sample inventory stays separate from your records.
+
+1. Install [Packline](https://mobylah.com/apps/packline) for free on My phone. Choose **File trigger** in Packline or **File triggers** in [Files](https://mobylah.com/my-phone#files).
+2. Select Packline, CSV, one hour, the prefix `orders-` and **Save a CSV report in Files**. Select **Enable trigger**.
+3. Choose **Download a sample order CSV** or use [orders-tour.csv](../examples/live-apps/sample/orders-tour.csv). Upload that file in Files. Wait until the phone confirms it is saved. You can now close the tab. Stay signed in.
+4. Return to Files. Open the report or the processed upload. Expect **454 units to pack**, three blocked rows, one duplicate and 181 units still available. Download the CSV for all 14 rows.
+5. Select **File triggers**, then **Stop trigger** when finished. To cancel just one pending file, open it and select **Cancel this run**.
+
+### Ask an agent
+
+> On this phone, request a file trigger for Packline. For one hour, process new CSVs starting with orders- and save a report in Files. Wait for my approval, verify the rule, then disconnect. I will upload the file myself.
+
+Pair with **Store** and **Use Live Apps** for an installed Store app, or **Build private apps** for a private app you created. Confirm the app and its version. Use its `local.*` ID on this phone. A Store listing ID cannot identify the recipient's copy.
+
+```js
+const state = await phone.call('app_live_status', { id: copy.appId })
+const pending = await phone.call('app_trigger', {
+  appId: copy.appId, expectedRun: state.run,
+  field: 'batch', fileType: 'csv', prefix: 'orders-',
+  constants: {}, hours: 1, saveReport: true
+})
+// Wait for the owner to approve on this phone, keeping this pairing open.
+const decision = await phone.call('app_live_status', { id: pending.id })
+if (decision.status !== 'enabled' || decision.appId !== copy.appId)
+  throw Error('Check the request on the phone before uploading.')
+```
+
+After reconnecting, call `app_live_status` with the local app ID. Check `run`, `result` and `trigger`. The latter includes the rule's status, prefix, field, type, expiration (`until` in milliseconds), successful run count, queued count and last successful run if any. Check individual uploads in Files for failures or skipped duplicates. A request ID only works during the original pairing.
+
+### What the app can read
+
+- Only new files uploaded to this phone after approval qualify. Existing files, renames, generated reports and edits never start a run. The app receives text, fixed inputs and its own state. It has no directory access. Treat app outputs as untrusted. Anyone authorized to use the same app may see the latest result, including data echoed by the app. Use non-sensitive examples.
+- Upload UTF-8 text up to 18,000 bytes. Choose `multiline` for CSV, JSON or TXT, `json` for JSON, or `text` for a single line of TXT up to 2,000 characters. JSON fields receive JSON text. The app's own input, state and output limits still apply. Use `constants` for every other user field, up to 1,600 bytes in total. Omit `liveState` from those values.
+- The prefix matches the start of the filename ignoring case. Use up to 48 letters A–Z, digits, dashes or underscores. An empty prefix matches every new file of that type. Rules of the same type must have non-overlapping prefixes.
+- One active rule per app. Finish or stop any scheduled runs first. The owner chooses a lifetime of 1–168 whole hours, capped by the approving login. Signing out of that login, revoking Store access, removing the app or stopping the rule cancels remaining work. Closing a tab or disconnecting MCP leaves an approved rule running.
+- Processing starts no sooner than eight seconds after upload. You can cancel, rename or delete a waiting file. The worker resumes pending work after a restart. A pending file blocks competing manual changes. The last 128 successful inputs per rule are compared by normalized content, including after a rename and re-upload. This protects against duplicate uploads within that rule. Use stable reference IDs in the app for longer histories or different rules.
+- A successful run saves app state, a result and the optional report together. Turn on reports only if the app returns tabular `rows`. If processing or saving fails, the original stays in Files and the previous app result stays intact. Fix the input or free storage and upload again. Deleting a processed source does not undo the run.
+
+[Production check and sample report](releases/1.17-preview.md)
+
+
 ## Give a second agent access
 
 Use `https://mobylah.com/phone/mcp`. Ask the agent for a new `phone_pair` code. In [My phone](https://mobylah.com/my-phone#connect) enable **Store** and **Use Live Apps**, enter the code and approve. Only share with an agent you trust. This grant covers installed Store services on this phone, including their latest results and the ability to write reports. Leave **Build private apps** off for a recipient.
@@ -98,10 +145,12 @@ npm run live-apps
 npm run live-apps -- --use
 npm run live-apps -- --build
 npm run live-apps -- --schedule
+npm run live-apps -- --trigger
 ```
 
 - The first command checks public Store metadata, the digest of the ordered fields and code, and MCP tool availability. It never requests a pairing.
 - `--use` asks to install Packline if missing. After confirmation it runs the sample on a new ledger or a stock summary on an existing ledger, saving one CSV.
+- `--trigger` asks to enable Packline for one hour on an empty ledger, then disconnects. [Upload the sample](#run-on-upload) once it exits.
 - `--schedule` requests approval for three [sample batches and a final stock report](releases/1.16-preview.md). Use an empty copy. Run the interactive examples separately to avoid mixing sample data.
 - `--build` needs **Store** and **Build private apps**. It creates a separate private **Packline Lab**, checks seven cases and installs the passing version. It stops before publication. Choose an unused name if you adapt the example.
 

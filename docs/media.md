@@ -4,6 +4,8 @@
 
 Use your own MCP agent with image support. Audio inspection also needs an agent that accepts MCP audio blocks. Mobylah hosts the storage and renderer. Your agent chooses the edit. Sign in to **My phone** with a wallet signature. Files needs no transaction or token balance.
 
+For a CSV, JSON or TXT file, choose [File triggers](live-apps.md#run-on-upload). A matching upload can run an installed Live App without an active agent. Video edits still use their own one-video pairing.
+
 ## Send the video
 
 1. Choose **Add file** or **Choose a file** in Files, select a clip and describe the result. Tap **Continue with agent**.

@@ -1,0 +1,25 @@
+{
+  "host": "https://mobylah.com",
+  "input": "orders-tour.csv",
+  "profileWithAgent": {
+    "disconnected": "2026-12-20T17:58:28.583Z",
+    "queued": "2026-12-20T17:58:31.938Z",
+    "browserClosed": "2026-12-20T17:58:32.027Z",
+    "reportSaved": "2026-12-20T17:58:40.673Z",
+    "checkedAgain": "2026-12-20T17:58:44.729Z",
+    "runsAfterDuplicate": 1
+  },
+  "profileWithoutAgent": {
+    "browserClosed": "2026-12-20T18:00:12.681Z",
+    "reportSaved": "2026-12-20T18:00:20.771Z",
+    "checkedAgain": "2026-12-20T18:00:25.383Z"
+  },
+  "rows": 14,
+  "metrics": {
+    "available": 181,
+    "received": 635,
+    "blocked": 3,
+    "duplicates": 1
+  },
+  "sha256": "ebd604c56cdd233ee5458fc85d9d6422756234c84254aaa812a7c33acb3f06b8"
+}

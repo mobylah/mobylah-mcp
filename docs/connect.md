@@ -1,5 +1,7 @@
 # Connect your agent
 
+**Want to process incoming files?** [Set a rule in Files](live-apps.md#run-on-upload), or use `npm run live-apps -- --trigger` to propose a one-hour Packline rule from a private terminal. Approve it on the phone. Once the client exits, upload a matching CSV. You can close the tab after the file is saved.
+
 **Using a Live App?** Sign in to [My phone](https://mobylah.com/my-phone#connect). Enable **Store** and **Use Live Apps** for this pairing. Ask your agent to find Packline, request installation and wait for your approval. Keep the tab open during interactive calls. Once a [schedule](live-apps.md#schedule-a-live-app) is approved and confirmed, you can close the tab and MCP client. Stay signed in.
 
 **Editing a video?** Sign in to [Files](https://mobylah.com/my-phone#files) and use a fresh MCP connection at `https://mobylah.com/phone/mcp`. Ask for `phone_pair` with `{"scope":"video"}`. Enter the code inside Files for that clip. [Follow the full guide](media.md) before using the general phone instructions below.

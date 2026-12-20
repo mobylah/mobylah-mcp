@@ -8,7 +8,7 @@ import { create, version } from './packline.mjs'
 export const listing = 'mobylah.packline'
 export const sample = 'ref,sku,delta\nDELIVERY-1,TEE,12\nORDER-1,TEE,-8\nORDER-1,TEE,-8\nORDER-2,TEE,-7'
 const required = ['store_search', 'store_describe', 'app_install_live', 'app_live_status',
-  'apps_list', 'app_use', 'app_schedule', 'app_scout', 'app_make', 'app_test', 'app_install', 'app_publish']
+  'apps_list', 'app_use', 'app_schedule', 'app_trigger', 'app_scout', 'app_make', 'app_test', 'app_install', 'app_publish']
 
 export function verify(items, tools) {
   const rows = items.filter(x => x.id === listing)
@@ -60,7 +60,7 @@ export async function schedule(phone, item, review) {
     throw Error('Use an empty Packline installation for the scheduled sample.')
   const current = await phone.call('app_live_status', { id: item.appId })
   if (current.appId !== item.appId || current.version !== item.version || current.run !== 0 ||
-      current.queue?.status === 'active') throw Error('The ledger is in use. No sample data sent.')
+      current.queue?.status === 'active' || current.trigger?.status === 'active') throw Error('The ledger is in use. No sample data sent.')
   const batches = [1, 2, 3].map(i => ({
     batch: readFileSync(new URL('./sample/batch-' + i + '.csv', import.meta.url), 'utf8'),
   }))
@@ -76,6 +76,29 @@ export async function schedule(phone, item, review) {
   return accepted.queue
 }
 
+// Owner approves one bounded rule in the phone. The client never reads the file.
+export async function trigger(phone, item, review) {
+  if (item.listing !== listing || item.listingVersion !== version || item.run !== 0 ||
+      !/^local\.[a-f0-9]{32}$/.test(item.appId) || !item.version || item.service !== true)
+    throw Error('Use an empty Packline installation for the upload example.')
+  const current = await phone.call('app_live_status', { id: item.appId })
+  if (current.appId !== item.appId || current.version !== item.version || current.run !== 0 ||
+      current.queue?.status === 'active' || current.trigger?.status === 'active')
+    throw Error('The ledger is in use. No trigger requested.')
+  const rule = { appId: item.appId, expectedRun: 0, field: 'batch', fileType: 'csv',
+    prefix: 'orders-', hours: 1, constants: {}, saveReport: true }
+  const pending = await phone.call('app_trigger', rule)
+  if (!pending.id || pending.status !== 'pending') throw Error('Check the trigger in My phone.')
+  await review()
+  const accepted = await phone.call('app_live_status', { id: pending.id })
+  const t = accepted.trigger
+  if (accepted.status !== 'enabled' || accepted.appId !== item.appId || t?.status !== 'active' ||
+      t.appId !== item.appId || t.prefix !== rule.prefix || t.field !== rule.field ||
+      t.fileType !== rule.fileType || t.saveReport !== true || !Number.isSafeInteger(t.until))
+    throw Error('Trigger not confirmed. Review File triggers in My phone before uploading.')
+  return t
+}
+
 // Never inject orders into an existing ledger. A STOCK request still saves a new result.
 export async function run(phone, item) {
   const inputs = { batch: item.run === 0 ? sample : 'STOCK', expectedRun: item.run, saveReport: true }
@@ -88,8 +111,8 @@ export async function run(phone, item) {
 
 async function main(args) {
   const [mode = '--verify'] = args
-  if (args.length > 1 || !['--verify', '--use', '--build', '--schedule'].includes(mode))
-    throw Error('Usage: npm run live-apps [-- --verify|--use|--build|--schedule]')
+  if (args.length > 1 || !['--verify', '--use', '--build', '--schedule', '--trigger'].includes(mode))
+    throw Error('Usage: npm run live-apps [-- --verify|--use|--build|--schedule|--trigger]')
   const build = mode === '--build'
   if (mode !== '--verify' && (!process.stdin.isTTY || !process.stdout.isTTY))
     throw Error('Run the interactive example in a private terminal.')
@@ -118,6 +141,17 @@ async function main(args) {
       await confirm('Review the source and approve the free install on My phone. Finished?')
       await sleep(350)
     })
+    if (mode === '--trigger') {
+      await confirm('Ask Packline to process new orders-*.csv uploads for up to one hour and save each report?')
+      const rule = await trigger(phone, item, async () => {
+        await confirm('Review the filename filter, destination and expiry on the phone. Did you approve?')
+        await sleep(350)
+      })
+      console.log('Enabled until ' + new Date(rule.until).toISOString() + ' or sign-out.')
+      console.log('After this client exits, upload examples/live-apps/sample/orders-tour.csv at https://mobylah.com/my-phone#files')
+      console.log('Wait for the saved confirmation, then close the tab. Check Files for the report. Stop in File triggers.')
+      return
+    }
     if (mode === '--schedule') {
       if (item.run !== 0) throw Error('Use an empty copy. The example never adds to an existing ledger.')
       await confirm('Propose three sample order batches followed by stock totals and save four CSVs?')

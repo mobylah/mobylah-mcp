@@ -24,6 +24,20 @@
 
 **Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
 
+## Drop in an order file. Come back to a packing list.
+
+[Install Packline](https://mobylah.com/apps/packline) · [Open Files](https://mobylah.com/my-phone#files) · [Try the sample CSV](examples/live-apps/sample/orders-tour.csv) · [Reproduce the check](docs/releases/1.17-preview.md)
+
+Tell Packline to process new `orders-*.csv` files. Once the upload is saved, close the tab. Your phone keeps working with the inventory in your copy of the app. In the sample, Packline finds two shortages, a reused ID and a duplicate. It leaves **454 units to pack**.
+
+<p align="center">
+  <img width="29%" src="docs/images/trigger-rule.png" alt="Choose a file type, prefix, report and duration for Packline">
+  <img width="29%" src="docs/images/trigger-files.png" alt="Files shows the uploaded CSV and the new packing report">
+  <img width="29%" src="docs/images/trigger-report.png" alt="The report shows 454 units to pack, 181 available, 3 blocked rows and 1 duplicate">
+</p>
+
+Choose **File triggers** in Files, or ask your agent to propose a rule with [`app_trigger`](docs/live-apps.md#run-on-upload). After your approval, the app can process matching uploads with MCP disconnected. Stay signed in. Use an empty copy for the example.
+
 ## Queue the work. Close the tab.
 
 [Try Packline](https://mobylah.com/apps/packline) · [Schedule a Live App](docs/live-apps.md#schedule-a-live-app) · [Reproduce the run](docs/releases/1.16-preview.md)
@@ -286,7 +300,7 @@ Use Node.js 24 or later from the repository root. The optional browser check nee
 
 Each live example opens its own MCP session. Run these examples in a private terminal. The scripts need no model key. Agent Browser chooses links on the server.
 
-[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 archive](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [1.9 Fairshare](docs/releases/1.9-preview.md) · [1.10 Pulse](docs/releases/1.10-preview.md) · [1.11 Apps with Memory](docs/releases/1.11-preview.md) · [1.12 Live Apps in the Store](docs/releases/1.12-preview.md) · [1.13 Signal review](docs/releases/1.13-preview.md) · [1.14 Files](docs/releases/1.14-preview.md) · [1.15 Live Apps](docs/releases/1.15-preview.md) · [1.16 Scheduled Live Apps](docs/releases/1.16-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
+[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 archive](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [1.9 Fairshare](docs/releases/1.9-preview.md) · [1.10 Pulse](docs/releases/1.10-preview.md) · [1.11 Apps with Memory](docs/releases/1.11-preview.md) · [1.12 Live Apps in the Store](docs/releases/1.12-preview.md) · [1.13 Signal review](docs/releases/1.13-preview.md) · [1.14 Files](docs/releases/1.14-preview.md) · [1.15 Live Apps](docs/releases/1.15-preview.md) · [1.16 Scheduled Live Apps](docs/releases/1.16-preview.md) · [1.17 Live App Triggers](docs/releases/1.17-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
 
 <details>
 <summary>Access, privacy and supported apps</summary>
