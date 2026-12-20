@@ -1,0 +1,28 @@
+[
+  {
+    "from": "0xb300000b72deaeb607a12d5f54773d1c19c7028d",
+    "to": "0x2eb23e6b97fa20dc013075c658ed36a83adac9f2",
+    "amount": "738680309161195124182896",
+    "id": "0x703ad6460d696a9caa80a1c18e01661a8d7fe54db284fdc183f1f92e9e91ab48:9",
+    "block": 142517456,
+    "kind": "buy",
+    "wallet": "0x2eb23e6b97fa20dc013075c658ed36a83adac9f2",
+    "wei": "15000000000000000",
+    "basis": "input",
+    "poolWei": "14477250000000000",
+    "time": "2026-12-20T09:37:20.000Z"
+  },
+  {
+    "from": "0xb300000b72deaeb607a12d5f54773d1c19c7028d",
+    "to": "0x2eb23e6b97fa20dc013075c658ed36a83adac9f2",
+    "amount": "49113376067823005258943",
+    "id": "0x5f46619a5b1e8d902c03a4fedabd42a6baeb31970ad6246c37508d1347283579:9",
+    "block": 142517982,
+    "kind": "buy",
+    "wallet": "0x2eb23e6b97fa20dc013075c658ed36a83adac9f2",
+    "wei": "1000000000000000",
+    "basis": "input",
+    "poolWei": "965150000000000",
+    "time": "2026-12-20T09:38:20.000Z"
+  }
+]

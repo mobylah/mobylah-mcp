@@ -21,6 +21,8 @@
     "watch": "node examples/review.mjs",
     "browser": "node examples/review.mjs --browser",
     "ios:setup": "node builder/connect.mjs",
+    "flow": "node examples/flow/run.mjs",
+    "verify:flow": "node examples/flow/verify.mjs",
     "pulse": "node examples/pulse/run.mjs",
     "verify:pulse": "node examples/pulse/verify.mjs",
     "verify:tools": "node examples/check-tools.mjs"

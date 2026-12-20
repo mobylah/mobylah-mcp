@@ -42,6 +42,10 @@ Check how a cloud agent built Fairshare from an empty project and tested two scr
 
 Install a private app through MCP, approve a watch and disconnect. The hosted service supplies new Robinhood Chain events. Pulse distinguishes supported buys, sells and transfers, with optional Web Push and a transaction link.
 
+## Public preview · [Apps with Memory 1.11](docs/releases/1.11-preview.md)
+
+Group confirmed MOBYLAH buys or sells by wallet over a rolling window. Check the transactions behind an alert and replay two verified purchases without connecting a wallet.
+
 ## Public developer preview · [iOS Builder](builder/README.md)
 
 Bring a coding agent, write Swift from a blank project and run UI tests on a temporary iPhone Simulator in your own public GitHub repository. You can use a project without a fork. Pair [Build an App](https://mobylah.com/build) before submission to watch the screen live and inspect checkpoints after reconnecting. This uses a separate MCP server and the standard GitHub Actions runner. Private projects, device signing and interactive remote access are out of scope.

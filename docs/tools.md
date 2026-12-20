@@ -98,6 +98,9 @@ Use the returned private app ID, an ERC-20 contract on Robinhood Chain, an optio
 | `totalAmount` | `text` | Cumulative base units as a decimal string |
 | `totalCount` | `integer` | Cumulative number of transfers since activation |
 | `mobylahPulse` | `json` | One [classified event](../examples/pulse/events.json) per run, restricted to MOBYLAH. Use this instead of the three raw fields. |
+| `mobylahWindow` | `json` | Rolling total for a single wallet and swap direction. Use as the only live field. [Two-buy example](../examples/flow/run.mjs) |
+
+For a rolling watch, add three fixed fields. Use `minutes` (integer 1–60), `direction` (text, `buy` or `sell`) and `minimum` (a positive decimal string in base units). Set the contract to MOBYLAH and the mode to `match`. The service processes supported confirmed swaps and supplies each wallet separately. The app sees `previous`, `amount`, `count`, block time in milliseconds, the latest 12 transaction references and, when comparable, `wei` and `basis`. Only alert when `BigInt(previous) < limit && BigInt(amount) >= limit`. [Window semantics and limits](releases/1.11-preview.md)
 
 Parse JSON fields with `JSON.parse`. Pulse reports `buy`, `sell`, `transfer` or `other`. For a swap, `basis` describes the recorded `wei` as transaction input, router output or pool value. Skip `other`. Use integer arithmetic for base units. The host formats push content from chain data.
 

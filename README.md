@@ -22,6 +22,19 @@
 
 **Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
 
+## Catch a series of smaller buys
+
+A wallet bought 738,680.31 MOBYLAH, then another 49,113.38 a minute later. Neither purchase reached 750,000. Flow counted them together and fired once.
+
+[Change the threshold](https://mobylah.com/) · [Replay both transactions](docs/releases/1.11-preview.md) · [Read the app](examples/flow/app.mjs)
+
+```sh
+npm run flow
+npm run verify:flow
+```
+
+The first command works offline. The second checks both receipts on Robinhood Chain. To create your own private version with MCP, run `npm run flow -- --live` and approve the watch on My phone.
+
 ## Pulse keeps watching after your agent disconnects
 
 We closed the tab and disconnected MCP. Three minutes later, a wallet sold **40,864.88 MOBYLAH** on Robinhood Chain. Pulse sent a push with the seller, amount and ETH value at the pool. The next purchase appeared in the app.
@@ -207,7 +220,7 @@ Use Node.js 24 or later from the repository root. The optional browser check nee
 
 Each live example opens its own MCP session. Run these examples in a private terminal. The scripts need no model key. Agent Browser chooses links on the server.
 
-[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 archive](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [1.9 Fairshare](docs/releases/1.9-preview.md) · [1.10 Pulse](docs/releases/1.10-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
+[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 archive](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [1.9 Fairshare](docs/releases/1.9-preview.md) · [1.10 Pulse](docs/releases/1.10-preview.md) · [1.11 Apps with Memory](docs/releases/1.11-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
 
 <details>
 <summary>Access, privacy and supported apps</summary>
