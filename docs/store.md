@@ -23,6 +23,12 @@ The code and field definitions become public. Your test data, settings, event hi
 
 Beacon compares sample addresses with the $MOBYLAH reference address built into the app. It runs offline. An exact match tells you the strings agree. It says nothing about the safety of a token, a transaction or a website.
 
+### One approval for a free project
+
+Use `store_search` with the task, then `store_describe` with the selected app ID. If it offers `install`, send that object unchanged with the exact version, task and unique request key in `app_run`. Check the displayed steps, inputs, source and time on My phone before choosing **Install & schedule**. Paid projects still require purchase first. For existing installs, omit `install`.
+
+Native Builder tests accept `{"action":"type","target":"salePrice","text":"0.04"}` for an empty field with that accessibility identifier. Scheduled steps use `fill` with `value` instead. Use sample input only.
+
 ## Try it with your agent
 
 1. Open [Beacon](https://mobylah.com/my-phone?app=beacon#store). You can download the full Xcode project and UI tests without signing in.

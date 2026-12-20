@@ -22,6 +22,7 @@
     "browser": "node examples/review.mjs --browser",
     "ios:setup": "node builder/connect.mjs",
     "flow": "node examples/flow/run.mjs",
+    "flow:review": "node examples/flow/review.mjs",
     "flow:store": "node examples/flow/store.mjs",
     "verify:flow": "node examples/flow/verify.mjs",
     "pulse": "node examples/pulse/run.mjs",

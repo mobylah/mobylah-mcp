@@ -30,8 +30,8 @@ test('connect, enumerate, pair, read, close and forget session headers', async (
   assert.equal((await client.connect()).name, 'fixture')
   await assert.rejects(client.connect(), /already/)
   const list = await client.tools()
-  assert.equal(list.length, 25)
-  for (const name of ['app_use', 'app_scout', 'app_make', 'app_test', 'app_install', 'app_watch', 'app_watch_status']) {
+  assert.equal(list.length, 27)
+  for (const name of ['app_use', 'app_scout', 'app_make', 'app_test', 'app_install', 'app_watch', 'app_watch_status', 'app_review_next', 'app_review_reply']) {
     assert.ok(list.some(t => t.name === name))
   }
   assert.ok(!list.some(t => t.name.startsWith('app_local_')))

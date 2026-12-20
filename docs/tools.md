@@ -91,6 +91,8 @@ A paired agent with **Store** and **Build private apps** can propose a read-only
 | --- | --- | --- |
 | `app_watch` | `appId`, `contract`, `wallet`, `hours`, `mode`, `inputs` | Pending request, valid for two minutes |
 | `app_watch_status` | `appId` | Status, starting block, progress, counters and recent results |
+| `app_review_next` | `{}` | Claim one owner-requested [alert review](releases/1.13-preview.md) for three minutes or return `empty`. |
+| `app_review_reply` | `requestId`, `appId`, `answer`, `minimum` | Return up to 700 characters. Use an empty string for no proposal or a positive base-unit string when `canSuggest` is true. Only the owner applies a change. |
 
 Use the returned private app ID, an ERC-20 contract on Robinhood Chain, an optional wallet address (send an empty string for all), and 1–168 whole hours. Only include fixed fields in `inputs`. Keep the tab open until the owner approves and status is `active` with a starting block. Disconnecting the agent leaves the approved watch running. The owner can stop it in **Live**.
 
@@ -112,7 +114,7 @@ Use `match` for every matching run, `edge` for transitions to a match or `activi
 
 These require a signed-in profile with Store enabled for this connection. An installed app can still require a separate grant.
 
-For an [installed Swift project](store.md), get the exact app ID and archive version from `apps_list`. Request a schedule using `app_run` with `action: "project.task"`. Before approval, use the request ID with `app_result`. After a fresh pairing, use the persistent task ID in its `id` argument. Owners install these apps from the listing themselves.
+For an [installed Swift project](store.md), get the exact app ID and archive version from `apps_list`. Request a schedule using `app_run` with `action: "project.task"`. Before approval, use the request ID with `app_result`. After a fresh pairing, use the persistent task ID in its `id` argument. For a compatible free project, copy the exact `install` and `version` from `store_describe` into `app_run` to request installation and scheduling together.
 
 | Tool | Inputs | Purpose |
 | --- | --- | --- |
@@ -120,7 +122,7 @@ For an [installed Swift project](store.md), get the exact app ID and archive ver
 | `store_describe` | `appId` | Inspect the manifest, actions, schemas and permissions. |
 | `store_request_install` | `appId`, `version`, `requestKey`, `job` for Agent Browser, `desk` for Desk or `repo` for Repo Watch | Request one task for owner review. |
 | `apps_list` | None | Check installed apps and granted actions. |
-| `app_run` | `appId`, `version`, `action` set to `project.task`, `requestKey`, `task` | Propose a task for an installed Swift project. |
+| `app_run` | `appId`, `version`, `action` set to `project.task`, `requestKey`, `task` | Propose a Swift task. Include `install` for a combined free installation request. |
 | `app_result` | `id` | Check a request or read a saved Store task by task ID. |
 
 For [Desk](releases/1.5-preview.md), the owner first signs in to a test workspace. Request one schedule using `desk`. Only the owner can approve it. `app_result` returns the task status, times and counts while paired. The owner opens Desk to read drafts or stop visits. A visit can complete with zero drafts if no open request matched.
