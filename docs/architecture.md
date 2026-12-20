@@ -41,6 +41,8 @@ With an approved [file trigger](live-apps.md#run-on-upload), saving a matching u
 
 For a [connected app](connected.md), the host reads an approved public source, normalizes each record and passes a JSON string into one declared field. The isolated app has no network handle. The host rechecks the owner's session, Store access and app revision before saving. A completed check commits the app result, private state and optional CSV together. Stopping a check prevents a late response from writing to the phone.
 
+[Agent Workers](agent-workers.md) use the same host boundaries. Qwen chooses an index or abstains. A semantic check can reject the selection. The host constructs the detail lookup from the original provider and the chosen public ID. Model output never becomes an execution command or URL. Only a confirmed result updates app memory. An abstention still updates the check history.
+
 ### A separate camera request
 
 [Lens](releases/1.7-preview.md) uses an independent, short-lived link. The first tab to accept it owns the exchange. Only an explicit send uploads a resized JPEG. The originating MCP session can read it once. The phone owner checks the reply before opening a destination or saving a card. Local scans and location pins stay out of the MCP session.

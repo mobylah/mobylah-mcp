@@ -1,5 +1,7 @@
 # Connect your agent
 
+**Want an agent to choose what to save?** Use [Agent Workers](agent-workers.md) to request a public search with a separate selection goal. Confirm the scope on My phone, then close the browser and disconnect. The hosted model handles the remaining checks.
+
 **Want fresh API results?** Install [Shortlist](https://mobylah.com/apps/shortlist). Pair with **Store** and **Use Live Apps**. On a fresh copy, [request a feed](connected.md) and review the topic and schedule on My phone. Confirm `scheduled` before closing the tab and disconnecting.
 
 **Want to process incoming files?** [Set a rule in Files](live-apps.md#run-on-upload), or use `npm run live-apps -- --trigger` to propose a one-hour Packline rule from a private terminal. Approve it on the phone. Once the client exits, upload a matching CSV. You can close the tab after the file is saved.

@@ -1,0 +1,181 @@
+[
+  {
+    "source": "npm",
+    "model": "Qwen3 0.6B",
+    "query": "playwright",
+    "goal": "Find tools to control a Playwright browser via MCP or CLI",
+    "closed": 1797794073269,
+    "opened": 1797794176272,
+    "checks": [
+      {
+        "fetched": 1797794088960,
+        "received": 12,
+        "candidates": [
+          "playwright",
+          "@playwright/mcp",
+          "@vitest/browser-playwright",
+          "allure-playwright",
+          "@playwright/cli",
+          "eslint-plugin-playwright"
+        ],
+        "decided": 1797794090363,
+        "inspected": 1797794090483,
+        "action": "selected",
+        "selection": "@playwright/cli",
+        "version": "0.1.27",
+        "csv": true,
+        "finished": 1797794090553
+      },
+      {
+        "fetched": 1797794120635,
+        "received": 12,
+        "candidates": [
+          "playwright",
+          "@playwright/mcp",
+          "@vitest/browser-playwright",
+          "allure-playwright",
+          "eslint-plugin-playwright",
+          "playwright-bdd"
+        ],
+        "decided": 1797794122050,
+        "inspected": 1797794122215,
+        "action": "selected",
+        "selection": "@playwright/mcp",
+        "version": "0.0.88",
+        "csv": true,
+        "finished": 1797794122318
+      }
+    ]
+  },
+  {
+    "source": "npm",
+    "model": "Qwen3 0.6B",
+    "query": "playwright",
+    "goal": "Generate Allure reports for browser tests",
+    "closed": 1797794257564,
+    "opened": 1797794294066,
+    "checks": [
+      {
+        "fetched": 1797794272649,
+        "received": 12,
+        "candidates": [
+          "playwright",
+          "@playwright/mcp",
+          "@vitest/browser-playwright",
+          "allure-playwright",
+          "@playwright/cli",
+          "eslint-plugin-playwright"
+        ],
+        "decided": 1797794273903,
+        "inspected": 1797794274012,
+        "action": "selected",
+        "selection": "allure-playwright",
+        "version": "3.16.0",
+        "csv": true,
+        "finished": 1797794274094
+      }
+    ]
+  },
+  {
+    "source": "npm",
+    "model": "Qwen3 0.6B",
+    "query": "playwright",
+    "goal": "Find a recipe for apple pie",
+    "closed": 1797794243249,
+    "opened": 1797794279751,
+    "checks": [
+      {
+        "fetched": 1797794258655,
+        "received": 12,
+        "candidates": [
+          "playwright",
+          "@playwright/mcp",
+          "@vitest/browser-playwright",
+          "allure-playwright",
+          "@playwright/cli",
+          "eslint-plugin-playwright"
+        ],
+        "decided": 1797794259953,
+        "action": "skipped",
+        "csv": false,
+        "finished": 1797794259953
+      }
+    ]
+  },
+  {
+    "source": "hn",
+    "model": "Qwen3 0.6B",
+    "query": "playwright",
+    "goal": "Fix flaky browser tests",
+    "closed": 1797794127226,
+    "opened": 1797794178228,
+    "checks": [
+      {
+        "fetched": 1797794140964,
+        "received": 12,
+        "candidates": [
+          "50971816",
+          "50938463",
+          "50935196",
+          "50890206",
+          "50877727",
+          "50838745"
+        ],
+        "decided": 1797794142614,
+        "inspected": 1797794142713,
+        "action": "selected",
+        "selection": "50971816",
+        "csv": true,
+        "finished": 1797794142778
+      }
+    ]
+  },
+  {
+    "source": "npm",
+    "model": "Qwen3 0.6B",
+    "query": "playwright",
+    "goal": "Find tools to control a Playwright browser via MCP or CLI",
+    "closed": 1797794235860,
+    "opened": 1797794306861,
+    "checks": [
+      {
+        "fetched": 1797794250675,
+        "received": 12,
+        "candidates": [
+          "playwright",
+          "@playwright/mcp",
+          "@vitest/browser-playwright",
+          "allure-playwright",
+          "@playwright/cli",
+          "eslint-plugin-playwright"
+        ],
+        "decided": 1797794251927,
+        "inspected": 1797794252046,
+        "action": "selected",
+        "selection": "@playwright/cli",
+        "version": "0.1.27",
+        "csv": true,
+        "finished": 1797794252145
+      },
+      {
+        "fetched": 1797794282655,
+        "received": 12,
+        "candidates": [
+          "playwright",
+          "@playwright/mcp",
+          "@vitest/browser-playwright",
+          "allure-playwright",
+          "eslint-plugin-playwright",
+          "playwright-bdd"
+        ],
+        "decided": 1797794284059,
+        "inspected": 1797794284176,
+        "action": "selected",
+        "selection": "@playwright/mcp",
+        "version": "0.0.88",
+        "csv": true,
+        "finished": 1797794284275
+      }
+    ]
+  }
+]

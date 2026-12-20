@@ -4,6 +4,8 @@
 
 A Live App can receive fresh search results on a schedule. The phone owner chooses the public topic, the source, how many checks to run and where to save results. One server-side connection belongs to one installed copy.
 
+For **Let the agent pick**, follow [Agent Workers](agent-workers.md). The hosted model selects or skips a record, and the API can also receive the selected ID.
+
 ## Try it in the browser
 
 1. Install **Shortlist** on My phone. Sign in with a wallet message if prompted. The installation is free.

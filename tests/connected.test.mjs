@@ -46,3 +46,43 @@ test('connection needs the exact grant after phone review', async () => {
   changed = true
   await assert.rejects(propose(phone, state, '--connect', async () => {}), /Check the schedule/)
 })
+
+import records from '../examples/connected/worker-checks.json' with { type: 'json' }
+test('worker example requests two decisions and requires a matching goal', async () => {
+  const [name, spec] = settings(state, '--worker')
+  assert.equal(name, 'app_worker')
+  const schema = tools.find(t => t.name === name).inputSchema
+  assert.deepEqual(Object.keys(spec).sort(), [...schema.required].sort())
+  assert.equal(spec.goal, records[0].goal)
+  assert.equal(spec.runs, 2)
+  assert.throws(() => verify([row], tools.filter(t => t.name !== 'app_worker')))
+  const client = { async call(t) {
+    if (t === name) return { id: 'request', status: 'pending' }
+    return { status: 'scheduled', appId: state.appId, worker: { ...spec, nextAt: 20000, status: 'active', goal: 'other goal' } }
+  } }
+  await assert.rejects(propose(client, state, '--worker', async () => {}), /Check the schedule/)
+})
+test('recorded checks occurred after disconnect, honored the choice set and did not repeat saved IDs', () => {
+  for (const search of records) {
+    const seen = new Set()
+    let prior = search.closed
+    for (const c of search.checks) {
+      assert.ok(prior < c.fetched && c.fetched <= c.decided && c.decided <= c.finished && c.finished < search.opened)
+      assert.ok(c.candidates.every(id => !seen.has(id)))
+      if (c.action === 'selected') {
+        assert.ok(c.candidates.includes(c.selection))
+        assert.ok(c.decided <= c.inspected && c.inspected <= c.finished && c.csv)
+        seen.add(c.selection)
+      } else {
+        assert.equal(c.action, 'skipped')
+        assert.ok(!c.selection && !c.csv && !c.inspected)
+      }
+      prior = c.finished
+    }
+  }
+  const [browser, report, unrelated] = records.map(s => s.checks[0])
+  assert.deepEqual(browser.candidates, report.candidates)
+  assert.deepEqual(browser.candidates, unrelated.candidates)
+  assert.notEqual(browser.selection, report.selection)
+  assert.equal(unrelated.action, 'skipped')
+})

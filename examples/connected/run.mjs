@@ -1,17 +1,17 @@
-// Only --connect requests a phone change. Pair in a private terminal.
+// Only --connect and --worker request a phone change. Pair in a private terminal.
 import { createInterface } from 'node:readline/promises'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { Mobylah } from '../../src/client.mjs'
 
 export const listing = 'mobylah.shortlist'
 export const version = 'ccbd6160e737c54721e5025ae54155e1c97aeb4d2ae104866ed3efb4ed33d153'
-export const modes = ['--connect', '--status']
+export const modes = ['--connect', '--worker', '--status']
 
 export function verify(items, tools) {
   const app = items.find(a => a.id === listing)
   if (app?.name !== 'Shortlist' || app.plan !== 'free' || app.liveApp?.digest !== version ||
       app.liveApp?.live?.join() !== 'liveState') throw Error('Review the new Store listing first.')
-  const required = ['store_describe', 'apps_list', 'app_install_live', 'app_live_status', 'app_connect']
+  const required = ['store_describe', 'apps_list', 'app_install_live', 'app_live_status', 'app_connect', 'app_worker']
   if (!required.every(t => tools.some(tool => tool.name === t))) throw Error('Phone tools unavailable.')
 }
 
@@ -54,6 +54,9 @@ export function settings(state, mode) {
   const base = { appId: state.appId, expectedRun: 0, field: 'feed', constants: {},
     query: 'playwright', saveReport: true, everySeconds: 30 }
   if (mode === '--connect') return ['app_connect', { ...base, source: 'hn', runs: 1 }]
+  if (mode === '--worker') return ['app_worker', {
+    ...base, source: 'npm', runs: 2, goal: 'Find tools to control a Playwright browser via MCP or CLI'
+  }]
   throw Error('Unknown example mode.')
 }
 
