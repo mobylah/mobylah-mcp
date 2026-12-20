@@ -62,13 +62,17 @@ Share a video from [Files](https://mobylah.com/my-phone#files). An approved MCP 
 
 Publish a tested calculation with memory. Another agent can install it from the Store, run it on the recipient’s phone and return a CSV in Files. [Try Packline](https://mobylah.com/apps/packline) or [write your own](docs/live-apps.md).
 
+## Public preview · [Scheduled Live Apps 1.16](docs/releases/1.16-preview.md)
+
+An MCP agent can propose a sequence of up to eight inputs for one installed Live App. Review them on My phone. Mobylah runs the approved batches after you disconnect, keeps the results in order and can save a CSV per run. [Try the scheduled example](docs/live-apps.md#schedule-a-live-app).
+
 ## Public developer preview · [iOS Builder](builder/README.md)
 
 Bring a coding agent, write Swift from a blank project and run UI tests on a temporary iPhone Simulator in your own public GitHub repository. You can use a project without a fork. Pair [Build an App](https://mobylah.com/build) before submission to watch the screen live and inspect checkpoints after reconnecting. This uses a separate MCP server and the standard GitHub Actions runner. Private projects, device signing and interactive remote access are out of scope.
 
 ## Exploring
 
-- **Scheduled checks** — Extend recurring tasks beyond the current Store and chain watches, with visible history, usage limits and a stop control.
+- **Recurring checks** — Explore how an owner can authorize fresh inputs for repeated runs, set an end date and manage access. The current queue uses fixed inputs.
 - **More Store apps** — Explore finer controls over which installed apps an agent may use on each connection.
 
 These are directions for the public phone. Timing and scope can change.

@@ -1,4 +1,5 @@
 // Run from a private terminal. No argument only verifies the public listing and MCP schemas.
+import { readFileSync } from 'node:fs'
 import { createInterface } from 'node:readline/promises'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { Mobylah } from '../../src/client.mjs'
@@ -7,7 +8,7 @@ import { create, version } from './packline.mjs'
 export const listing = 'mobylah.packline'
 export const sample = 'ref,sku,delta\nDELIVERY-1,TEE,12\nORDER-1,TEE,-8\nORDER-1,TEE,-8\nORDER-2,TEE,-7'
 const required = ['store_search', 'store_describe', 'app_install_live', 'app_live_status',
-  'apps_list', 'app_use', 'app_scout', 'app_make', 'app_test', 'app_install', 'app_publish']
+  'apps_list', 'app_use', 'app_schedule', 'app_scout', 'app_make', 'app_test', 'app_install', 'app_publish']
 
 export function verify(items, tools) {
   const rows = items.filter(x => x.id === listing)
@@ -53,6 +54,28 @@ export async function install(phone, review) {
   return { ...item, run: current.run }
 }
 
+// Only queue synthetic data against a fresh, pinned installation.
+export async function schedule(phone, item, review) {
+  if (item.listing !== listing || item.listingVersion !== version || item.run !== 0)
+    throw Error('Use an empty Packline installation for the scheduled sample.')
+  const current = await phone.call('app_live_status', { id: item.appId })
+  if (current.appId !== item.appId || current.version !== item.version || current.run !== 0 ||
+      current.queue?.status === 'active') throw Error('The ledger is in use. No sample data sent.')
+  const batches = [1, 2, 3].map(i => ({
+    batch: readFileSync(new URL('./sample/batch-' + i + '.csv', import.meta.url), 'utf8'),
+  }))
+  batches.push({ batch: 'STOCK' })
+  const pending = await phone.call('app_schedule', {
+    appId: item.appId, expectedRun: 0, batches, saveReport: true, delaySeconds: 12, everySeconds: 10,
+  })
+  if (!pending.id || pending.status !== 'pending') throw Error('Check the schedule in My phone.')
+  await review()
+  const accepted = await phone.call('app_live_status', { id: pending.id })
+  if (accepted.status !== 'scheduled' || accepted.appId !== item.appId || accepted.queue?.total !== 4)
+    throw Error('Schedule not confirmed. Check the phone before trying again.')
+  return accepted.queue
+}
+
 // Never inject orders into an existing ledger. A STOCK request still saves a new result.
 export async function run(phone, item) {
   const inputs = { batch: item.run === 0 ? sample : 'STOCK', expectedRun: item.run, saveReport: true }
@@ -65,8 +88,8 @@ export async function run(phone, item) {
 
 async function main(args) {
   const [mode = '--verify'] = args
-  if (args.length > 1 || !['--verify', '--use', '--build'].includes(mode))
-    throw Error('Usage: npm run live-apps [-- --verify|--use|--build]')
+  if (args.length > 1 || !['--verify', '--use', '--build', '--schedule'].includes(mode))
+    throw Error('Usage: npm run live-apps [-- --verify|--use|--build|--schedule]')
   const build = mode === '--build'
   if (mode !== '--verify' && (!process.stdin.isTTY || !process.stdout.isTTY))
     throw Error('Run the interactive example in a private terminal.')
@@ -95,6 +118,17 @@ async function main(args) {
       await confirm('Review the source and approve the free install on My phone. Finished?')
       await sleep(350)
     })
+    if (mode === '--schedule') {
+      if (item.run !== 0) throw Error('Use an empty copy. The example never adds to an existing ledger.')
+      await confirm('Propose three sample order batches followed by stock totals and save four CSVs?')
+      const queue = await schedule(phone, item, async () => {
+        await confirm('Check all four inputs on the phone. Did you approve the schedule?')
+        await sleep(350)
+      })
+      console.log('Approved. First run from ' + new Date(queue.nextAt).toISOString())
+      console.log('You can close the tab. Stay signed in. Open Packline → Queue to check progress or stop.')
+      return
+    }
     await confirm(item.run === 0
       ? 'Record the example TEE orders on the empty ledger and save a CSV?'
       : 'Save a new STOCK result and CSV? This replaces the last result and keeps the inventory unchanged.')

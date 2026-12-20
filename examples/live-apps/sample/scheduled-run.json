@@ -1,0 +1,54 @@
+{
+  "disconnected": "2026-12-20T17:22:37.152Z",
+  "readAfterReopening": "2026-12-20T17:23:29.864Z",
+  "runs": [
+    {
+      "run": 1,
+      "at": "2026-12-20T17:22:49.068Z",
+      "headline": "1110 units to pack",
+      "file": "batch-1.csv",
+      "available": 1268,
+      "sha256": "8ef5c326a16b2a14c69ce354c4e0a040e9a5168b462ea785f5d10784ab6569f2"
+    },
+    {
+      "run": 2,
+      "at": "2026-12-20T17:23:01.045Z",
+      "headline": "1244 units to pack",
+      "file": "batch-2.csv",
+      "available": 598,
+      "sha256": "6259e19130007253facbdee293a0eb1e44a153023a070ffc1689c9846755e2e1"
+    },
+    {
+      "run": 3,
+      "at": "2026-12-20T17:23:13.053Z",
+      "headline": "706 units to pack",
+      "file": "batch-3.csv",
+      "available": 517,
+      "sha256": "c7e1afcba261be054475b3de80200300020722ad0d7fd5be3962315b2f3f4153"
+    },
+    {
+      "run": 4,
+      "at": "2026-12-20T17:23:25.048Z",
+      "headline": "Stock by SKU",
+      "file": "stock.csv",
+      "available": 517,
+      "sha256": "764bde89c48376ed514bdcf3469e11a14253fd93704e24f81ae205fe9fd2eced"
+    }
+  ],
+  "summary": {
+    "Received units": 3577,
+    "Received": 11,
+    "rows": 43,
+    "Pack units": 3060,
+    "Pack": 18,
+    "Duplicate": 8,
+    "Short": 6
+  },
+  "stock": {
+    "BOX-L": 37,
+    "PAD-5": 161,
+    "TAPE": 2,
+    "LABEL": 246,
+    "POUCH": 71
+  }
+}

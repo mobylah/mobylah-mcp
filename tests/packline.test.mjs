@@ -1,9 +1,10 @@
 import test from 'node:test'
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import tools from '../docs/tools.json' with { type: 'json' }
 import { app, create, checks, code, digest, version } from '../examples/live-apps/packline.mjs'
-import { verify, listing, install, sample, run } from '../examples/live-apps/run.mjs'
+import { verify, listing, install, sample, run, schedule } from '../examples/live-apps/run.mjs'
 
 // Only the committed example is executed here. Never evaluate downloaded app code.
 const execute = Function('input', '"use strict";\n' + code)
@@ -125,4 +126,62 @@ test('recipient must review a fresh install, can reuse it and cannot overwrite a
     else await run(phone, await task)
     assert.equal(reviewed, mode === 'new' || mode === 'denied')
   }
+})
+
+test('schedule requires an unused matching installation and an approved four-run plan', async () => {
+  const schema = tools.find(t => t.name === 'app_schedule').inputSchema
+  for (const mode of ['ok', 'started', 'queued', 'different', 'pending', 'denied', 'wrong copy']) {
+    const calls = []
+    let reviewed = false
+    const phone = { async call(name, args) {
+      calls.push(name)
+      if (name === 'app_live_status' && args.id === item.appId) {
+        return { ...item, version: mode === 'different' ? 'changed' : item.version, run: mode === 'started' ? 1 : 0,
+          queue: mode === 'queued' ? { status: 'active' } : undefined }
+      }
+      if (name === 'app_schedule') {
+        assert.deepEqual(Object.keys(args).sort(), [...schema.required].sort())
+        assert.equal(args.expectedRun, 0)
+        assert.equal(args.saveReport, true)
+        assert.equal(args.appId, item.appId)
+        assert.equal(args.batches.length, 4)
+        assert.equal(args.batches[3].batch, 'STOCK')
+        assert.deepEqual(args.batches.slice(0, 3).map(b => b.batch.trim().split('\n').length - 1), [15, 14, 14])
+        for (const b of args.batches) assert.deepEqual(Object.keys(b), ['batch'])
+        return { id: 'review', status: 'pending' }
+      }
+      assert.equal(name, 'app_live_status')
+      assert.equal(args.id, 'review')
+      assert.equal(reviewed, true)
+      return { status: ['denied', 'pending'].includes(mode) ? mode : 'scheduled',
+        appId: mode === 'wrong copy' ? 'other' : item.appId, queue: { total: 4 } }
+    } }
+    const go = () => schedule(phone, item, async () => { reviewed = true })
+    if (mode === 'ok') assert.equal((await go()).total, 4)
+    else await assert.rejects(go())
+    assert.equal(calls.includes('app_schedule'), !['started', 'queued', 'different'].includes(mode))
+    assert.equal(calls.includes('app_use'), false)
+  }
+  await assert.rejects(schedule({}, { ...item, run: 1 }), /empty/)
+  await assert.rejects(schedule({}, { ...item, listingVersion: 'new' }), /empty/)
+})
+
+test('reproduce the four hosted CSV checksums from the published sample inputs', () => {
+  const read = file => readFileSync(new URL('../examples/live-apps/sample/' + file, import.meta.url), 'utf8')
+  const receipt = JSON.parse(read('scheduled-run.json'))
+  let state = {}
+  assert.equal(receipt.runs.length, 4)
+  for (const [index, run] of receipt.runs.entries()) {
+    assert.equal(run.run, index + 1)
+    assert.ok(run.at > receipt.disconnected && run.at < receipt.readAfterReopening)
+    if (index) assert.ok(Date.parse(run.at) - Date.parse(receipt.runs[index - 1].at) >= 10000)
+    const out = batch(index === 3 ? 'STOCK' : read('batch-' + (index + 1) + '.csv'), state)
+    state = out.nextState
+    assert.equal(out.metrics.available, run.available)
+    const keys = index === 3 ? ['sku', 'available'] : ['ref', 'sku', 'delta', 'action', 'missing', 'available']
+    const rows = [keys, ...out.rows.map(row => keys.map(k => row[k]))]
+    const csv = rows.map(row => row.map(x => '"' + String(x).replaceAll('"', '""') + '"').join(',') + '\r\n').join('')
+    assert.equal(createHash('sha256').update(csv).digest('hex'), run.sha256)
+  }
+  assert.deepEqual(Object.fromEntries(state.stock), receipt.stock)
 })

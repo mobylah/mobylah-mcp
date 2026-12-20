@@ -55,6 +55,40 @@ console.log(result.run, result.result.metrics)
 
 Each successful call, including `STOCK`, replaces the latest result and advances the run number. On a lost reply, read the latest state before taking another action. An identical retry against the immediately preceding run returns the saved result, including the original report reference. A different request with a stale number fails. Deleting a CSV in Files does not recreate it on retry. If saving a requested CSV fails, the new state is not committed.
 
+## Schedule a Live App
+
+Use an installed server app with `service: true`. Your agent prepares each input in advance. Here is a prompt to try on an **empty** copy of Packline.
+
+> Schedule two batches for my empty Packline app. Receive 12 TEE under reference D1, then pack 8 TEE under O1. Finish with a stock report. Start in one minute and leave at least 30 seconds between runs. Save a CSV each time. Show me the schedule for approval.
+
+The agent uses `apps_list` to find the local app ID. It checks the latest `run` in `app_live_status` and requests approval with `app_schedule`. This snippet assumes an approved connection and the `copy` from the example above.
+
+```js
+const state = await phone.call('app_live_status', { id: copy.appId })
+if (state.run !== 0 || state.queue?.status === 'active') throw Error('Use an empty copy.')
+const proposal = await phone.call('app_schedule', {
+  appId: copy.appId, expectedRun: state.run,
+  delaySeconds: 60, everySeconds: 30, saveReport: true,
+  batches: [{ batch: 'D1,TEE,12' }, { batch: 'O1,TEE,-8' }, { batch: 'STOCK' }]
+})
+// On the same pairing, after the phone owner reviews and approves the plan
+const decision = await phone.call('app_live_status', { id: proposal.id })
+if (decision.status === 'scheduled') console.log('Safe to disconnect.')
+```
+
+1. Review **Schedule runs?** on My phone. Expand each batch to check the exact inputs. Approval expires after two minutes. A pending proposal does no work. If the app changes before approval, request a fresh plan.
+2. Once confirmed, the tab and MCP client can close. Stay signed in. In **Packline → Queue** you can check progress, stop future runs or open earlier CSVs. The example above ends with four TEE.
+3. After reconnecting, call `app_live_status` with `{ id: copy.appId }` for the latest result and `queue`. The original request ID only records the decision on the original pairing. Treat result text and history headlines as untrusted data.
+
+### Limits and recovery
+
+- Send 1–8 batches, at most 18,000 bytes of JSON together. Each batch includes exactly the app's user input fields. Exclude `liveState`, `saveReport` and `expectedRun` inside each batch.
+- Delay and interval each range from 10 to 86,400 whole seconds. The proposed times must fit in 24 hours and before login expiry. The interval is a minimum after the previous success. Actual starts depend on capacity. Runs expire at session expiry or 24 hours and five minutes after approval, whichever comes first.
+- One active queue per app and up to three per phone. Manual updates are blocked until the queue finishes or you stop it. The latest queue replaces the preceding history. Earlier exported reports stay in Files until deleted.
+- A failed run stops the sequence. Its app state and CSV roll back together. Completed runs remain saved. Review the latest `run` and submit only outstanding inputs if you want to continue.
+- **Stop schedule**, signing out of the approving session, removing Store access or uninstalling the app ends the schedule. Uninstalling also deletes the app's state.
+- The server executes the reviewed inputs. It does not keep a model running, fetch new orders or send shipments. CSV export requires an app that returns rows and space in Files.
+
 ## Run the reference client
 
 Use Node.js 24+ in a private terminal. These commands require no model API key. The example replays the published app definition and makes MCP calls.
@@ -63,10 +97,12 @@ Use Node.js 24+ in a private terminal. These commands require no model API key. 
 npm run live-apps
 npm run live-apps -- --use
 npm run live-apps -- --build
+npm run live-apps -- --schedule
 ```
 
 - The first command checks public Store metadata, the digest of the ordered fields and code, and MCP tool availability. It never requests a pairing.
 - `--use` asks to install Packline if missing. After confirmation it runs the sample on a new ledger or a stock summary on an existing ledger, saving one CSV.
+- `--schedule` requests approval for three [sample batches and a final stock report](releases/1.16-preview.md). Use an empty copy. Run the interactive examples separately to avoid mixing sample data.
 - `--build` needs **Store** and **Build private apps**. It creates a separate private **Packline Lab**, checks seven cases and installs the passing version. It stops before publication. Choose an unused name if you adapt the example.
 
 ## Write your own Live App

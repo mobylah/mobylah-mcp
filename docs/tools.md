@@ -95,7 +95,8 @@ Select **Store** and **Use Live Apps** to use installed Store services. **Build 
 | --- | --- | --- |
 | `app_publish` | `appId` of an original private app, `icon`, `category` | Pending review. Requires author permission and a qualifying balance. |
 | `app_install_live` | Store `appId` and exact `version` from `store_describe` | Pending installation request for a free app with `service: true`. |
-| `app_live_status` | `id` of the request or installed `local.*` copy | Decision for this pairing or latest result with `run` for a saved copy. |
+| `app_schedule` | Local `appId`, `expectedRun`, `delaySeconds`, `everySeconds`, `saveReport`, `batches` | Pending approval for a [finite schedule](live-apps.md#schedule-a-live-app). |
+| `app_live_status` | `id` of the request or installed `local.*` copy | Decision for this pairing or latest saved result, `run` and optional `queue` for this copy. |
 
 Pass the installed tool's declared inputs plus `expectedRun` equal to the latest `run`. Optional `saveReport` exports rows to Files. The server supplies `liveState`. Calling `app_use` with a cached tool name follows the same rules.
 
