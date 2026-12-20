@@ -1,5 +1,7 @@
 # Connect your agent
 
+**Using a Live App?** Sign in to [My phone](https://mobylah.com/my-phone#connect). Enable **Store** and **Use Live Apps** for this pairing. Ask your agent to find Packline, request installation and wait for your approval. Keep the tab open during calls. [Follow the example](live-apps.md).
+
 **Editing a video?** Sign in to [Files](https://mobylah.com/my-phone#files) and use a fresh MCP connection at `https://mobylah.com/phone/mcp`. Ask for `phone_pair` with `{"scope":"video"}`. Enter the code inside Files for that clip. [Follow the full guide](media.md) before using the general phone instructions below.
 
 **Just want a background alert?** Install [Flow](https://mobylah.com/apps/flow) directly. Choose your settings, approve the watch and close the tab once a starting block appears. No MCP setup is required for the recipient. [See the Store guide](store.md#install-a-live-app).

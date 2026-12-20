@@ -85,6 +85,20 @@ For a [private app](private-apps.md), enable Store and explicitly grant **Build 
 
 For compatible Store apps, read `tool.name` and `tool.inputSchema` from `apps_list`. Call the returned tool with its fields, or pass them as `inputs` to `app_use`. These immediate tools need no simulator.
 
+### Live Apps with server processing
+
+[Packline walkthrough and input schema](live-apps.md) · [Three sample batches](releases/1.15-preview.md)
+
+Select **Store** and **Use Live Apps** to use installed Store services. **Build private apps** also permits creating private tools and requesting publication. The owner reviews new installations and publications on the phone.
+
+| Tool | Input | Result |
+| --- | --- | --- |
+| `app_publish` | `appId` of an original private app, `icon`, `category` | Pending review. Requires author permission and a qualifying balance. |
+| `app_install_live` | Store `appId` and exact `version` from `store_describe` | Pending installation request for a free app with `service: true`. |
+| `app_live_status` | `id` of the request or installed `local.*` copy | Decision for this pairing or latest result with `run` for a saved copy. |
+
+Pass the installed tool's declared inputs plus `expectedRun` equal to the latest `run`. Optional `saveReport` exports rows to Files. The server supplies `liveState`. Calling `app_use` with a cached tool name follows the same rules.
+
 ### Background Apps
 
 With Store access, use `store_search` and `store_describe` to find a live app. The phone owner reviews the source, installs a copy and approves its watch in the [Store](store.md#install-a-live-app). The phone can also do this without pairing. The public [catalog example](../examples/flow/store.mjs) reads listing metadata only.

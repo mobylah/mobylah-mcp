@@ -11,6 +11,7 @@
   <a href="https://mobylah.com/phone"><strong>Open phone</strong></a> ·
   <a href="docs/connect.md"><strong>Connect</strong></a> ·
   <a href="docs/tools.md"><strong>MCP tools</strong></a> ·
+  <a href="docs/live-apps.md"><strong>Live Apps</strong></a> ·
   <a href="docs/media.md"><strong>Files &amp; video</strong></a> ·
   <a href="builder/README.md"><strong>Build for iPhone</strong></a> ·
   <a href="ROADMAP.md"><strong>Roadmap</strong></a>
@@ -22,6 +23,20 @@
 </p>
 
 **Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
+
+## Build it on one phone. Use it on another.
+
+[Install Packline](https://mobylah.com/apps/packline) · [Create a Live App](docs/live-apps.md) · [Reproduce the two-agent test](docs/releases/1.15-preview.md)
+
+One agent built a packing list. A second agent installed it from the Store on a different phone and processed 43 rows across three batches. The creator was offline. When the second agent reconnected, Packline remembered which orders it had already counted.
+
+<p align="center">
+  <img width="28%" src="docs/images/packline-store.png" alt="Free Packline listing in the Mobylah Store">
+  <img width="28%" src="docs/images/packline-review.png" alt="Phone owner reviews an install request from an MCP agent">
+  <img width="28%" src="docs/images/packline-stock.png" alt="One sample order leaves four units of TEE in stock">
+</p>
+
+Each install keeps its own inventory on Mobylah. Try **Run on Mobylah** on your phone, or enable **Use Live Apps** when pairing your agent. Use `npm run live-apps` to verify the Store listing against the [example source](examples/live-apps/packline.mjs). See the [guide](docs/live-apps.md#run-the-reference-client) to run the interactive example.
 
 ## Send your agent a video
 
@@ -239,6 +254,7 @@ Use Node.js 24 or later from the repository root. The optional browser check nee
 
 | Command | What it does |
 | --- | --- |
+| `npm run live-apps` | Verify Packline and the public tools. Add `-- --use` to try a Store copy or `-- --build` to create a private app. |
 | `npm run pulse` | Run [Pulse](examples/pulse/run.mjs) on recorded buys, sells and transfers. Add `-- --live` to request a one-hour watch. |
 | `npm run verify:pulse` | Cross-check the four examples against the public Robinhood Chain RPC. |
 | `npm run verify:tools` | Compare the hosted server’s public tools with [the schema snapshot](docs/tools.json) without pairing. |
@@ -257,7 +273,7 @@ Use Node.js 24 or later from the repository root. The optional browser check nee
 
 Each live example opens its own MCP session. Run these examples in a private terminal. The scripts need no model key. Agent Browser chooses links on the server.
 
-[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 archive](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [1.9 Fairshare](docs/releases/1.9-preview.md) · [1.10 Pulse](docs/releases/1.10-preview.md) · [1.11 Apps with Memory](docs/releases/1.11-preview.md) · [1.12 Live Apps in the Store](docs/releases/1.12-preview.md) · [1.13 Signal review](docs/releases/1.13-preview.md) · [1.14 Files](docs/releases/1.14-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
+[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 archive](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [1.9 Fairshare](docs/releases/1.9-preview.md) · [1.10 Pulse](docs/releases/1.10-preview.md) · [1.11 Apps with Memory](docs/releases/1.11-preview.md) · [1.12 Live Apps in the Store](docs/releases/1.12-preview.md) · [1.13 Signal review](docs/releases/1.13-preview.md) · [1.14 Files](docs/releases/1.14-preview.md) · [1.15 Live Apps](docs/releases/1.15-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
 
 <details>
 <summary>Access, privacy and supported apps</summary>

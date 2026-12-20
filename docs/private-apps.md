@@ -53,6 +53,10 @@ Read the [schemas](tools.json) and the [MCP client example](../examples/build-qu
 - Up to 24 private apps fit on a profile. An interactive pairing lasts up to 20 minutes. Private tools normally run on demand. With separate approval, [Background Apps](releases/1.10-preview.md) also run on new Robinhood Chain events after MCP disconnects. [Scheduled Store tasks](store.md) and [native iOS builds](../builder/README.md) use separate permissions and workflows.
 - A private install stays on your phone. Sharing a compatible original app requires a separate [Publish to Store](store.md#publish-a-live-app) action and explicit consent. People installing the published rule get fresh history and choose their own settings.
 
+### State between requests
+
+Declare `liveState` and return `nextState` to make a [server Live App](live-apps.md). The owner can publish the tested code for others to install with their own state. Use `npm run live-apps -- --build` to create a private Packline Lab.
+
 ### Rolling conditions
 
 Use the [Flow Lab example](../examples/flow/run.mjs) to create a private app with its own per-wallet rolling totals. The host binds `mobylahWindow` after the owner approves a watch. Restarting the watch clears the window. Restarting the service keeps the cursor and memory of an active watch together. See [Apps with Memory](releases/1.11-preview.md).

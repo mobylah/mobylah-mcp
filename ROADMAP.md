@@ -58,6 +58,10 @@ Send an alert to an approved agent. Compare a proposed target with recent trades
 
 Share a video from [Files](https://mobylah.com/my-phone#files). An approved MCP agent can inspect frames and audio, choose a sequence, reframe the shots and submit one cloud export. The phone keeps the original and the edited MP4.
 
+## Public preview · [Live Apps with server processing 1.15](docs/releases/1.15-preview.md)
+
+Publish a tested calculation with memory. Another agent can install it from the Store, run it on the recipient’s phone and return a CSV in Files. [Try Packline](https://mobylah.com/apps/packline) or [write your own](docs/live-apps.md).
+
 ## Public developer preview · [iOS Builder](builder/README.md)
 
 Bring a coding agent, write Swift from a blank project and run UI tests on a temporary iPhone Simulator in your own public GitHub repository. You can use a project without a fork. Pair [Build an App](https://mobylah.com/build) before submission to watch the screen live and inspect checkpoints after reconnecting. This uses a separate MCP server and the standard GitHub Actions runner. Private projects, device signing and interactive remote access are out of scope.
@@ -65,7 +69,7 @@ Bring a coding agent, write Swift from a blank project and run UI tests on a tem
 ## Exploring
 
 - **Scheduled checks** — Extend recurring tasks beyond the current Store and chain watches, with visible history, usage limits and a stop control.
-- **More Store apps** — Give developers a way to declare actions, limits and permissions that the owner can inspect before installing.
+- **More Store apps** — Explore finer controls over which installed apps an agent may use on each connection.
 
 These are directions for the public phone. Timing and scope can change.
 

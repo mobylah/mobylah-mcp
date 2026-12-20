@@ -25,13 +25,17 @@ The guest phone is a temporary web workspace. Keep its tab open. In [My phone](h
 | Surface | Scope |
 | --- | --- |
 | [Files](https://mobylah.com/my-phone#files) · `/phone/mcp` | A video-scoped session can inspect one clip and queue one [cloud export](media.md). The owner can retrieve the MP4 after disconnecting. |
-| [Web phone](https://mobylah.com/phone) · `/phone/mcp` | Built-in apps, owner-approved pairing and screen controls. The six Store tools also require a signed-in profile and app permissions. |
+| [Web phone](https://mobylah.com/phone) · `/phone/mcp` | Built-in apps, owner-approved pairing and screen controls. Store tools also require a signed-in profile and app permissions. |
 | [Store tasks](store.md) · `/phone/mcp` | Review a plan against one installed Swift edition. Each scheduled run starts with a fresh simulator. |
 | [Build an App](https://mobylah.com/build) · `/build/mcp` | Prepare the source and tests for a new app. Use the phone endpoint after installing a project. |
 | [Cloud Studio](https://mobylah.com/studio) · `/mcp` | Separate invitation-only workspace. Guest pairing does not grant Studio access. |
 | [Optional WebKit](../examples/browser.mjs) | Local, isolated check of two public GitHub release pages. |
 
 The repository contains the public reference client, examples and tests. Mobylah hosts the phone service. The hosted runtime and private profiles stay on the service. You can download Beacon’s Swift source and UI tests from its public Store listing.
+
+### State on a signed-in phone
+
+A [server Live App](live-apps.md) has a public version and a private installation on each recipient’s phone. The host runs the reviewed code with the saved state in an isolated runtime. It commits a new result, state and optional CSV together if the run number still matches. The author supplies no infrastructure and receives no access to the installation.
 
 ### A separate camera request
 

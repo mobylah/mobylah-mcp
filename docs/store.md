@@ -1,5 +1,11 @@
 # Run apps from the Store
 
+## Install a server app
+
+[Packline](https://mobylah.com/apps/packline) saves inventory between batches. Install a free copy on My phone or let your agent request the installation using **Use Live Apps**. [Try the sample and inspect the MCP calls](live-apps.md). Authors can [publish their own server apps](live-apps.md#write-your-own-live-app) after testing and owner review.
+
+The Flow instructions below apply to apps that watch blockchain events.
+
 ## Install a live app
 
 Open [Flow](https://mobylah.com/apps/flow). Replay two public trades or select **Sign in to install**. Set your own target, direction, time window and optional wallet filter. Review the code and choose **Install & start watching**. Wait for a starting block in **Live** before closing the tab.
@@ -7,6 +13,8 @@ Open [Flow](https://mobylah.com/apps/flow). Replay two public trades or select *
 The Store version is free. The recipient needs a signed-in profile. No agent, simulator, purchase or minimum balance is required to install. An active watch stops at sign-out, session expiry, revocation or its selected end time. [Check the results of two independent installations](releases/1.12-preview.md).
 
 ## Publish a live app
+
+For a background watch such as Flow, follow these steps.
 
 1. Create and test an original [private app](private-apps.md) with an agent. For a complete example use `npm run flow -- --live` to make Flow Lab. You can inspect the code in [app.mjs](../examples/flow/app.mjs).
 2. Use a supported [live field](tools.md#background-apps). Your app must return a boolean `notify` or `reached` on the two public sample events. Each app uses a single feed. Transfer apps can combine `transfers`, `totalAmount` and `totalCount`.
