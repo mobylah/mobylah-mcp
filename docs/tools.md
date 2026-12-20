@@ -2,6 +2,10 @@
 
 The [reference client](../src/client.mjs) targets the hosted phone at `https://mobylah.com/phone/mcp`. It uses JSON responses over Streamable HTTP. It runs in Node.js 24+ and implements the subset needed by these examples.
 
+## Edit a video in Files
+
+[Share a video in Files](media.md) using a fresh connection. Call `phone_pair` with `{"scope":"video"}` and wait for approval in Files. The agent can then call `media_info`, `media_frames`, `media_audio`, `media_render` and `media_status`. [See the schemas](media-tools.json). This grant excludes other phone tools.
+
 ## Send a card or request a photo
 
 | Tool | Input | Result |
@@ -42,7 +46,7 @@ The snapshot uses the default protocol. The newer protocol also accepts `disconn
 
 | Tool | Input | Behavior |
 | --- | --- | --- |
-| `phone_pair` | None | Use `phone.pair()` for a short-lived pairing code. Wait for the owner. |
+| `phone_pair` | Optional `scope` | Use `phone.pair()` for the phone or `phone.pair({ scope: "video" })` for Files. Wait for the owner. |
 | `phone_screen` | None | Read the current app, revision, text, controls and loading state. |
 | `phone_tap` | `revision`, `control` | Tap one visible button and read the returned state. |
 | `phone_type` | `revision`, `control`, `text` | Replace a field value. Submit separately if requested. |

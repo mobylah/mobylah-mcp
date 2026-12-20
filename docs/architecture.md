@@ -24,6 +24,7 @@ The guest phone is a temporary web workspace. Keep its tab open. In [My phone](h
 
 | Surface | Scope |
 | --- | --- |
+| [Files](https://mobylah.com/my-phone#files) · `/phone/mcp` | A video-scoped session can inspect one clip and queue one [cloud export](media.md). The owner can retrieve the MP4 after disconnecting. |
 | [Web phone](https://mobylah.com/phone) · `/phone/mcp` | Built-in apps, owner-approved pairing and screen controls. The six Store tools also require a signed-in profile and app permissions. |
 | [Store tasks](store.md) · `/phone/mcp` | Review a plan against one installed Swift edition. Each scheduled run starts with a fresh simulator. |
 | [Build an App](https://mobylah.com/build) · `/build/mcp` | Prepare the source and tests for a new app. Use the phone endpoint after installing a project. |

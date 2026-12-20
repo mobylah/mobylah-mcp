@@ -1,0 +1,24 @@
+{
+  "clips": [
+    {
+      "startMs": 0,
+      "endMs": 3250
+    },
+    {
+      "startMs": 5208,
+      "endMs": 8291
+    },
+    {
+      "startMs": 10042,
+      "endMs": 15375
+    },
+    {
+      "startMs": 16666,
+      "endMs": 20000
+    }
+  ],
+  "sound": "keep",
+  "layout": "original",
+  "fadeMs": 120,
+  "summary": "Trimmed the press sequence and the pause on the results screen. Kept the app reveal, MCP result and end card."
+}

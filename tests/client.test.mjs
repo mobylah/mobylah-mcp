@@ -30,7 +30,7 @@ test('connect, enumerate, pair, read, close and forget session headers', async (
   assert.equal((await client.connect()).name, 'fixture')
   await assert.rejects(client.connect(), /already/)
   const list = await client.tools()
-  assert.equal(list.length, 27)
+  assert.equal(list.length, 32)
   for (const name of ['app_use', 'app_scout', 'app_make', 'app_test', 'app_install', 'app_watch', 'app_watch_status', 'app_review_next', 'app_review_reply']) {
     assert.ok(list.some(t => t.name === name))
   }
@@ -119,4 +119,42 @@ test('Lens rejects a claimed photo with no image', async () => {
   await client.connect()
   await assert.rejects(client.call('lens_read'), /Invalid tool output/)
   await client.close()
+})
+
+test('pair only the selected video and reject unknown scopes before sending', async () => {
+  const { client, requests } = session(() => assert.fail())
+  await client.connect()
+  const n = requests.length
+  await assert.rejects(client.pair({ scope: 'files' }), PhoneError)
+  assert.equal(requests.length, n)
+  assert.equal(await client.pair({ scope: 'video' }), sampleCode)
+  assert.deepEqual(requests.at(-1).body.params.arguments, { scope: 'video' })
+  await client.close()
+})
+
+test('Read all video frames in order and return WAV audio separately', async () => {
+  const img = data => ({ type: 'image', mimeType: 'image/jpeg', data })
+  const wave = { type: 'audio', mimeType: 'audio/wav', data: 'UklGRg==' }
+  const {client} = session((body, ok) => {
+    const frames = body.params.name === 'media_frames'
+    const details = frames ? { timesMs: [200, 800] } : { startMs: 0, endMs: 900 }
+    return ok({content: [{type: 'text', text: JSON.stringify(details)}, ...(frames ? [img('YWJj'),img('ZGVm')] : [wave])]})
+  })
+  await client.connect()
+  const r = await client.call('media_frames', { timesMs: [200, 800] })
+  assert.deepEqual(r.images.map(i => i.data), ['YWJj','ZGVm'])
+  const a = await client.call('media_audio', { startMs: 0, endMs: 900 })
+  assert.deepEqual(a.audio, wave)
+  await assert.rejects(client.call('media_frames',{ timesMs: [800, 200] }), PhoneError)
+  await assert.rejects(client.call('media_audio',{ startMs: 10, endMs: 900 }), PhoneError)
+  await client.close()
+})
+
+test('An unexpected attachment cannot be mistaken for a requested video frame', async () => {
+  for (const wrong of [[],[{type:'image',mimeType:'image/png',data:'AAAA'}],[{type:'image',mimeType:'image/jpeg',data:'?'}]]) {
+    const {client} = session((_, ok) => ok({content:[{type:'text',text:'{"timesMs":[42]}'},...wrong]}))
+    await client.connect()
+    await assert.rejects(client.call('media_frames',{timesMs:[42]}), PhoneError)
+    await client.close()
+  }
 })

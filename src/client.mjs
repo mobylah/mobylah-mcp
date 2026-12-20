@@ -10,6 +10,10 @@ export class PhoneError extends Error {}
 
 // Only surface known, actionable errors. A server response may contain phone data.
 function toolError(text) {
+  if (/File access ended|Pair this client with a video/.test(text)) return 'Pair the selected video in My phone → Files.'
+  if (/already submitted|export is not ready/i.test(text)) return 'Check media_status before requesting another edit.'
+  if (/No frame at that time/.test(text)) return 'Request a frame slightly earlier in the clip.'
+  if (/The video has no audio|no audio track/i.test(text)) return 'This video has no audio track.'
   if (/Waiting for (owner )?approval/.test(text)) return 'Approve the code in the phone first.'
   if (/owner has control|Control changed/.test(text)) return 'The owner took control. Stop and check the phone.'
   if (/Screen changed|current phone screen/.test(text)) return 'The screen changed. Read it again before acting.'
@@ -143,8 +147,9 @@ export class Mobylah {
     return result.content
   }
 
-  async pair() {
-    const [{ text: offer }] = await this.#content('phone_pair', {})
+  async pair({ scope } = {}) {
+    if (scope !== undefined && scope !== 'video') throw new PhoneError('Unsupported pairing scope.')
+    const [{ text: offer }] = await this.#content('phone_pair', scope ? {scope} : {})
     const code = offer.match(/\b[A-F0-9]{5}-[A-F0-9]{5}\b/)?.[0]
     if (!code) throw new PhoneError('No new code. Check whether this phone is already paired.')
     return code
@@ -152,9 +157,20 @@ export class Mobylah {
 
   async call(name, args = {}) {
     if (name === 'phone_pair') throw new PhoneError('Use pair() for the one-time code.')
-    const [{ text }, image] = await this.#content(name, args)
+    const [{ text }, ...media] = await this.#content(name, args)
+    const [image] = media
     try {
       const data = JSON.parse(text)
+      if (name === 'media_frames' || name === 'media_audio') {
+        const frames = name === 'media_frames'
+        const expected = frames ? args.timesMs?.length : 1
+        if (frames && JSON.stringify(data.timesMs) !== JSON.stringify(args.timesMs)) throw new Error('Unordered media response')
+        if (!frames && (data.startMs !== args.startMs || data.endMs !== args.endMs)) throw new Error('Wrong audio range')
+        if (!expected || expected > 8 || media.length !== expected || media.some(part =>
+          part?.type !== (frames ? 'image' : 'audio') || part.mimeType !== (frames ? 'image/jpeg' : 'audio/wav') ||
+          typeof part.data !== 'string' || !part.data || part.data.length > 810000 || part.data.length % 4 || /[^A-Za-z0-9+/=]/.test(part.data))) throw new Error('Incomplete media response')
+        return frames ? { ...data, images: media } : { ...data, audio: media[0] }
+      }
       if (name === 'lens_open' || (name === 'lens_read' && data.status === 'received')) {
         const expected = name === 'lens_open' ? 'image/png' : 'image/jpeg'
         if (image?.type !== 'image' || image.mimeType !== expected || typeof image.data !== 'string' ||

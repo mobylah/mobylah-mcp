@@ -27,6 +27,7 @@
     "verify:flow": "node examples/flow/verify.mjs",
     "pulse": "node examples/pulse/run.mjs",
     "verify:pulse": "node examples/pulse/verify.mjs",
+    "verify:files": "node examples/files.mjs",
     "verify:tools": "node examples/check-tools.mjs"
   }
 }

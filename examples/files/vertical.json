@@ -1,0 +1,59 @@
+{
+  "clips": [
+    {
+      "startMs": 0,
+      "endMs": 2458,
+      "crop": {
+        "x": 34,
+        "y": 0,
+        "width": 32,
+        "height": 100
+      }
+    },
+    {
+      "startMs": 5667,
+      "endMs": 7500,
+      "crop": {
+        "x": 34,
+        "y": 0,
+        "width": 32,
+        "height": 100
+      }
+    },
+    {
+      "startMs": 9750,
+      "endMs": 12542,
+      "crop": {
+        "x": 31,
+        "y": 0,
+        "width": 38,
+        "height": 100
+      }
+    },
+    {
+      "startMs": 13250,
+      "endMs": 15167,
+      "crop": {
+        "x": 34,
+        "y": 0,
+        "width": 32,
+        "height": 100
+      }
+    },
+    {
+      "startMs": 17000,
+      "endMs": 20000,
+      "crop": {
+        "x": 3,
+        "y": 0,
+        "width": 52,
+        "height": 100
+      },
+      "padding": "extend"
+    }
+  ],
+  "layout": "vertical",
+  "sound": "keep",
+  "fadeMs": 125,
+  "summary": "Cut a vertical teaser around the press strike and the app reveal. Reframed the closing shot around the Mobylah name and URL."
+}
