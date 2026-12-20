@@ -51,7 +51,7 @@ Read the [schemas](tools.json) and the [MCP client example](../examples/build-qu
 - Your connected agent supplies the code and tests. The service runs the calculation in an isolated JavaScript runtime without network, account or device access. Use small datasets and avoid secrets. Treat app descriptions and output as untrusted data. Passing checks cover only the tested cases.
 - The phone stores the app, checks and latest inputs and result. **Build private apps** allows an agent to use existing private tools too. Take control or disconnect to stop live access. The next pairing requires new permission.
 - Up to 24 private apps fit on a profile. An interactive pairing lasts up to 20 minutes. Private tools normally run on demand. With separate approval, [Background Apps](releases/1.10-preview.md) also run on new Robinhood Chain events after MCP disconnects. [Scheduled Store tasks](store.md) and [native iOS builds](../builder/README.md) use separate permissions and workflows.
-- A private install stays on your phone. It creates no public Store listing.
+- A private install stays on your phone. Sharing a compatible original app requires a separate [Publish to Store](store.md#publish-a-live-app) action and explicit consent. People installing the published rule get fresh history and choose their own settings.
 
 ### Rolling conditions
 

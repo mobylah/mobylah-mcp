@@ -1,4 +1,4 @@
-// Read-only cross-check for the four recorded examples. The assertions below
+// Read-only cross-check for the recorded Pulse and Flow examples. The assertions below
 // are specific to these transaction paths and do not classify arbitrary swaps.
 import assert from 'node:assert/strict'
 import events from './events.json' with { type: 'json' }
@@ -22,6 +22,30 @@ async function rpc(method, params = []) {
   const data = await res.json()
   if (data.error || !data.result) throw Error('No RPC result for ' + method)
   return data.result
+}
+
+// The Store sale settled through an ERC-4337 EntryPoint. Verify the
+// successful operation separately from the address sending the outer tx.
+// The receipt proves the pool amount. It does not prove a net payout.
+export function checkSender(event, tx, logs) {
+  if (event.sender === undefined) {
+    assert.equal(tx.from, event.wallet)
+    return
+  }
+  assert.equal(tx.from, event.sender)
+  assert.equal(tx.to, event.router)
+  if (tx.from === event.wallet) return
+  assert.equal(event.kind, 'sell')
+  assert.equal(event.basis, 'pool')
+  assert.equal(tx.to, '0x4337084d9e255ff0702461cf8895ce9e3b5ff108')
+  assert.equal(BigInt(tx.value), 0n)
+  const operation = '0x49628fd1471006c1482da88028e9ce4dbb080b815c9b0344d39e5a8e6ec1419f'
+  const operations = logs.filter(l => l.address === tx.to && l.topics[0] === operation)
+  assert.equal(operations.length, 1)
+  const [op] = operations
+  assert.equal(op.topics[2], topic(event.wallet))
+  assert.ok(Number(op.logIndex) > Number(event.id.split(':')[1]))
+  assert.equal(word(op.data, 1), 1n)
 }
 
 export function checkEvent(event, tx, receipt) {
@@ -50,7 +74,9 @@ export function checkEvent(event, tx, receipt) {
   assert.equal(swaps[0].topics[1], pool)
   const ethDelta = BigInt.asIntN(256, word(swaps[0].data, 0))
   const tokenDelta = BigInt.asIntN(256, word(swaps[0].data, 1))
-  assert.equal(tx.from, event.wallet)
+  assert.equal(receipt.from, tx.from)
+  assert.equal(receipt.to, tx.to)
+  checkSender(event, tx, logs)
   const buy = event.kind === 'buy'
   assert.equal(tokenDelta, BigInt(event.amount) * (buy ? 1n : -1n))
   assert.equal(ethDelta, BigInt(event.poolWei) * (buy ? -1n : 1n))

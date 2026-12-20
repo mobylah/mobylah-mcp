@@ -83,6 +83,8 @@ For compatible Store apps, read `tool.name` and `tool.inputSchema` from `apps_li
 
 ### Background Apps
 
+With Store access, use `store_search` and `store_describe` to find a live app. The phone owner reviews the source, installs a copy and approves its watch in the [Store](store.md#install-a-live-app). The phone can also do this without pairing. The public [catalog example](../examples/flow/store.mjs) reads listing metadata only.
+
 A paired agent with **Store** and **Build private apps** can propose a read-only watch for an installed private app. The owner approves background access and chooses push preferences on the phone. See the [Pulse example](releases/1.10-preview.md#install-through-mcp).
 
 | Tool | Input | Result |

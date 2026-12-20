@@ -46,6 +46,10 @@ Install a private app through MCP, approve a watch and disconnect. The hosted se
 
 Group confirmed MOBYLAH buys or sells by wallet over a rolling window. Check the transactions behind an alert and replay two verified purchases without connecting a wallet.
 
+## Public preview · [Live Apps in the Store 1.12](docs/releases/1.12-preview.md)
+
+Publish a compatible app from your private workspace. Others can install a separate copy from the Store with their own settings and background permission. [Try Flow](https://mobylah.com/apps/flow) without pairing an agent.
+
 ## Public developer preview · [iOS Builder](builder/README.md)
 
 Bring a coding agent, write Swift from a blank project and run UI tests on a temporary iPhone Simulator in your own public GitHub repository. You can use a project without a fork. Pair [Build an App](https://mobylah.com/build) before submission to watch the screen live and inspect checkpoints after reconnecting. This uses a separate MCP server and the standard GitHub Actions runner. Private projects, device signing and interactive remote access are out of scope.

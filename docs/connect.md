@@ -1,5 +1,7 @@
 # Connect your agent
 
+**Just want a background alert?** Install [Flow](https://mobylah.com/apps/flow) directly. Choose your settings, approve the watch and close the tab once a starting block appears. No MCP setup is required for the recipient. [See the Store guide](store.md#install-a-live-app).
+
 **Want your agent to build a missing tool?** Connect to the phone server below. In [My phone](https://mobylah.com/my-phone#connect), enable **Store** under **Change apps** and select **Build private apps** before approving the code. Keep this tab open. [Try Build Queue](private-apps.md).
 
 **Want alerts after disconnecting?** Follow [Pulse](releases/1.10-preview.md#install-through-mcp) to pair, approve a read-only watch and check its starting block. The phone owner chooses whether to enable push.

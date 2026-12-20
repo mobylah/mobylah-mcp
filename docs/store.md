@@ -1,4 +1,23 @@
-# Run an installed Store app on a schedule
+# Run apps from the Store
+
+## Install a live app
+
+Open [Flow](https://mobylah.com/apps/flow). Replay two public trades or select **Sign in to install**. Set your own target, direction, time window and optional wallet filter. Review the code and choose **Install & start watching**. Wait for a starting block in **Live** before closing the tab.
+
+The Store version is free. The recipient needs a signed-in profile. No agent, simulator, purchase or minimum balance is required to install. An active watch stops at sign-out, session expiry, revocation or its selected end time. [Check the results of two independent installations](releases/1.12-preview.md).
+
+## Publish a live app
+
+1. Create and test an original [private app](private-apps.md) with an agent. For a complete example use `npm run flow -- --live` to make Flow Lab. You can inspect the code in [app.mjs](../examples/flow/app.mjs).
+2. Use a supported [live field](tools.md#background-apps). Your app must return a boolean `notify` or `reached` on the two public sample events. Each app uses a single feed. Transfer apps can combine `transfers`, `totalAmount` and `totalCount`.
+3. On **My phone**, open the original app, choose **About → Publish to Store**, and provide a unique title, description, icon and category. Review the fields and source. Remove private data from the code itself. Confirm public sharing and choose **Publish for free**.
+4. Share the listing URL. Each recipient reviews the app and chooses their own inputs and permissions.
+
+Publishing requires a balance of 500,000 MOBYLAH. The server rechecks the balance, runs the tests and records the public sample outcomes. Only free listings are supported for live apps in this preview. There is no payment or token transfer.
+
+The code and field definitions become public. Your test data, settings, event history, paired agents and notification subscriptions stay private. Existing installs are pinned to the reviewed version. Withdrawing a listing prevents new installations. The installer controls whether their copy continues watching.
+
+## Run a Swift app on a schedule
 
 [Open Beacon](https://mobylah.com/my-phone?app=beacon#store) · [Read the example](../examples/store.mjs) · [Connect a client](connect.md) · [Tool schemas](tools.json)
 

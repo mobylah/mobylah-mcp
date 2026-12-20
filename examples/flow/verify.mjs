@@ -1,4 +1,4 @@
-// Read-only cross-check for the two recorded buys. The assertions below
+// Read-only cross-check for recorded Flow trades. The assertions below
 // are specific to these transaction paths and do not classify arbitrary swaps.
 import assert from 'node:assert/strict'
 import events from './events.json' with { type: 'json' }
@@ -16,9 +16,9 @@ async function rpc(method, params = []) {
   return data.result
 }
 
-async function main() {
+export async function verify(records = events) {
   assert.equal(Number(await rpc('eth_chainId')), 4663)
-  for (const event of events) {
+  for (const event of records) {
     const hash = event.id.split(':')[0]
     const tx = await rpc('eth_getTransactionByHash', [hash])
     const receipt = await rpc('eth_getTransactionReceipt', [hash])
@@ -31,7 +31,7 @@ async function main() {
   }
 }
 
-if (import.meta.main) main().catch(error => {
+if (import.meta.main) verify().catch(error => {
   console.error(error.message)
   process.exitCode = 1
 })
