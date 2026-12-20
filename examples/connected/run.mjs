@@ -1,17 +1,17 @@
-// Only --connect and --worker request a phone change. Pair in a private terminal.
+// Only --connect, --worker and --watch request a phone change. Pair in a private terminal.
 import { createInterface } from 'node:readline/promises'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { Mobylah } from '../../src/client.mjs'
 
 export const listing = 'mobylah.shortlist'
 export const version = 'ccbd6160e737c54721e5025ae54155e1c97aeb4d2ae104866ed3efb4ed33d153'
-export const modes = ['--connect', '--worker', '--status']
+export const modes = ['--connect', '--worker', '--watch', '--status']
 
 export function verify(items, tools) {
   const app = items.find(a => a.id === listing)
   if (app?.name !== 'Shortlist' || app.plan !== 'free' || app.liveApp?.digest !== version ||
       app.liveApp?.live?.join() !== 'liveState') throw Error('Review the new Store listing first.')
-  const required = ['store_describe', 'apps_list', 'app_install_live', 'app_live_status', 'app_connect', 'app_worker']
+  const required = ['store_describe', 'apps_list', 'app_install_live', 'app_live_status', 'app_connect', 'app_worker', 'app_monitor']
   if (!required.every(t => tools.some(tool => tool.name === t))) throw Error('Phone tools unavailable.')
 }
 
@@ -43,9 +43,13 @@ export async function getCopy(phone, review) {
 async function decision(phone, pending, expected, review) {
   if (pending.status !== 'pending' || !pending.id) throw Error('No approval request.')
   await review(expected)
-  const result = await phone.call('app_live_status', { id: pending.id })
-  if (result.status !== expected) throw Error('Approval was not confirmed.')
-  return result
+  for (let attempt = 0; attempt < 6; attempt++) {
+    if (attempt) await sleep(500)
+    const result = await phone.call('app_live_status', { id: pending.id })
+    if (result.status === expected) return result
+    if (result.status !== 'pending') break
+  }
+  throw Error('Approval was not confirmed. Inspect My phone before making another request.')
 }
 
 export function settings(state, mode) {
@@ -57,6 +61,9 @@ export function settings(state, mode) {
   if (mode === '--worker') return ['app_worker', {
     ...base, source: 'npm', runs: 2, goal: 'Find tools to control a Playwright browser via MCP or CLI'
   }]
+  if (mode === '--watch') return ['app_monitor', {
+    ...base, source: 'hn', query: 'MCP', goal: '', minutes: 1440, everySeconds: 900, notify: false, saveReport: false
+  }]
   throw Error('Unknown example mode.')
 }
 
@@ -66,7 +73,8 @@ export async function propose(phone, state, mode, review) {
   const w = result.worker
   if (result.appId !== state.appId || w?.appId !== state.appId || w.status !== 'active' ||
       w.source !== spec.source || w.goal !== spec.goal || w.query !== spec.query || w.runs !== spec.runs ||
-      w.field !== spec.field || w.saveReport !== true || w.everySeconds !== spec.everySeconds ||
+      w.field !== spec.field || w.saveReport !== spec.saveReport || w.everySeconds !== spec.everySeconds ||
+      w.minutes !== spec.minutes || w.notify !== spec.notify || (mode === '--watch' && !Number.isSafeInteger(w.watch?.checks)) ||
       !Number.isSafeInteger(w.nextAt)) throw Error('Check the schedule on My phone.')
   return w
 }
@@ -92,17 +100,20 @@ async function main(args) {
     await confirm('Paired with your phone?')
     const review = async expected => confirm(expected === 'installed'
       ? 'Review the free install on My phone. Approved?'
-      : 'Review the source, topic, frequency and CSV on My phone. Approved?')
+      : 'Review the source, topic, frequency and output on My phone. Approved?')
     const state = await getCopy(phone, mode === '--status' ? null : review)
     if (mode === '--status') {
       const w = state.worker
       console.log(JSON.stringify({ runs: state.run, status: w?.status, lastError: w?.lastError,
+        watch: w?.watch && { checks: w.watch.checks, count: w.watch.count, delivery: w.watch.delivery,
+          recent: w.watch.matches.map(m => ({ at: m.at, id: m.id, url: m.url })) },
         checks: w?.history.map(h => ({ at: h.at, action: h.action, items: h.saved.map(v => v.id) })) }, null, 2))
       return
     }
     const [, spec] = settings(state, mode)
-    console.log(JSON.stringify({ source: spec.source, query: spec.query, goal: spec.goal, checks: spec.runs }))
-    await confirm('Propose this search with CSV reports?')
+    console.log(JSON.stringify({ source: spec.source, query: spec.query, goal: spec.goal, checks: spec.runs,
+      minutes: spec.minutes, everySeconds: spec.everySeconds, push: spec.notify, csv: spec.saveReport }))
+    await confirm(mode === '--watch' ? 'Propose a silent first check and a one-day watch in the app?' : 'Propose this search with CSV reports?')
     const worker = await propose(phone, state, mode, review)
     console.log('Accepted. First check from', new Date(worker.nextAt).toISOString())
     console.log('Close the tab and stay signed in. Open Shortlist to stop or check results.')

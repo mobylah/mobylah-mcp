@@ -24,6 +24,27 @@
 
 **Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
 
+## Tell me when someone posts about MCP
+
+[Open Shortlist](https://mobylah.com/apps/shortlist) · [Set up a topic watch](docs/topic-watches.md) · [See the 1.20 run](docs/releases/1.20-preview.md)
+
+Your agent sets up a watch on your phone. Shortlist quietly records the current Hacker News results. Close the tab and disconnect MCP. When a new story matches, you can get a push and open the original discussion from the app. Give the watch a goal to filter the results, or keep every new candidate it sees.
+
+```sh
+npm run shortlist -- --watch
+```
+
+This example checks for new Hacker News stories about MCP every 15 minutes for up to a day. Approve on My phone. The example saves results in the app. For push alerts, choose **Notify me on this device** when setting up a watch in Shortlist.
+
+<details>
+<summary>See the hosted check with a push delivery receipt</summary>
+
+The first check set aside 12 existing stories. The next saved [a new discussion](https://news.ycombinator.com/item?id=50980826) after the Mobylah tab closed and the MCP client disconnected. Chrome acknowledged the notification before we reopened the app. This run watched the full feed with push enabled.
+
+![Shortlist showing the new story and notification status](docs/images/topic-push.png)
+
+</details>
+
 ## Same search. Different goals.
 
 [Try Shortlist](https://mobylah.com/apps/shortlist) · [Connect your agent](docs/agent-workers.md) · [Check the recorded runs](docs/releases/1.19-preview.md)
@@ -320,7 +341,7 @@ Use Node.js 24 or later from the repository root. The optional browser check nee
 
 Each live example opens its own MCP session. Run these examples in a private terminal. The scripts need no model key. Agent Browser chooses links on the server.
 
-[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 archive](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [1.9 Fairshare](docs/releases/1.9-preview.md) · [1.10 Pulse](docs/releases/1.10-preview.md) · [1.11 Apps with Memory](docs/releases/1.11-preview.md) · [1.12 Live Apps in the Store](docs/releases/1.12-preview.md) · [1.13 Signal review](docs/releases/1.13-preview.md) · [1.14 Files](docs/releases/1.14-preview.md) · [1.15 Live Apps](docs/releases/1.15-preview.md) · [1.16 Scheduled Live Apps](docs/releases/1.16-preview.md) · [1.17 Live App Triggers](docs/releases/1.17-preview.md) · [1.18 Connected Apps](docs/releases/1.18-preview.md) · [1.19 Agent Workers](docs/releases/1.19-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
+[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 archive](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [1.9 Fairshare](docs/releases/1.9-preview.md) · [1.10 Pulse](docs/releases/1.10-preview.md) · [1.11 Apps with Memory](docs/releases/1.11-preview.md) · [1.12 Live Apps in the Store](docs/releases/1.12-preview.md) · [1.13 Signal review](docs/releases/1.13-preview.md) · [1.14 Files](docs/releases/1.14-preview.md) · [1.15 Live Apps](docs/releases/1.15-preview.md) · [1.16 Scheduled Live Apps](docs/releases/1.16-preview.md) · [1.17 Live App Triggers](docs/releases/1.17-preview.md) · [1.18 Connected Apps](docs/releases/1.18-preview.md) · [1.19 Agent Workers](docs/releases/1.19-preview.md) · [1.20 Topic Watches](docs/releases/1.20-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
 
 <details>
 <summary>Access, privacy and supported apps</summary>

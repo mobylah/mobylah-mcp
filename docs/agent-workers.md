@@ -4,6 +4,8 @@
 
 Give the search a goal. Each check can pick one unseen result, look up its details and pass it to your installed app. If nothing fits, the check can finish without changing the app. Your original MCP client can be offline.
 
+For a quiet first check and alerts on fresh results, use [Topic Watches](topic-watches.md).
+
 ## Try it in Shortlist
 
 1. Install the free app, or open your copy. Select **Agent** and **New search** if you already have a result.

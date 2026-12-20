@@ -78,6 +78,10 @@ Connect an installed app to public npm or Hacker News search. Review the source 
 
 Let a hosted model select or skip candidates on each check. Review its choices and source links on the phone. The app can keep the result in memory and save a CSV. [Run the example](docs/agent-workers.md).
 
+## Public preview · [Topic Watches 1.20](docs/releases/1.20-preview.md)
+
+Watch new Hacker News stories or npm package releases. [Start a watch](docs/topic-watches.md) with a quiet first check, optional filtering and push alerts. Review recent matches after disconnecting.
+
 ## Public developer preview · [iOS Builder](builder/README.md)
 
 Bring a coding agent, write Swift from a blank project and run UI tests on a temporary iPhone Simulator in your own public GitHub repository. You can use a project without a fork. Pair [Build an App](https://mobylah.com/build) before submission to watch the screen live and inspect checkpoints after reconnecting. This uses a separate MCP server and the standard GitHub Actions runner. Private projects, device signing and interactive remote access are out of scope.

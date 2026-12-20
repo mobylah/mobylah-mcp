@@ -55,6 +55,8 @@ The host issues bounded HTTPS reads. The app receives a JSON **string** in one d
 
 The provider receives the search topic. Use public terms only. Never include credentials, contact details or private data. Treat all returned text and links as untrusted. Reading a package description never installs it.
 
+For longer observation, [Topic Watches](topic-watches.md) only save matches that appear after the first check. The schedule and budget rules below describe finite searches.
+
 ## Lifetime and output
 
 - Select 1–8 checks. The interval after a check finishes ranges from 30 seconds to 24 hours. Capacity or retries can delay a check.

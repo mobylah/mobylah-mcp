@@ -86,3 +86,82 @@ test('recorded checks occurred after disconnect, honored the choice set and did 
   assert.notEqual(browser.selection, report.selection)
   assert.equal(unrelated.action, 'skipped')
 })
+
+test('watch binds a new Shortlist and verifies the owner-approved scope before disconnect', async () => {
+  const [name, spec] = settings(state, '--watch')
+  assert.equal(name, 'app_monitor')
+  const tool = tools.find(t => t.name === name)
+  assert.deepEqual(Object.keys(spec).sort(), [...tool.inputSchema.required].sort())
+  assert.equal(tool.annotations.openWorldHint, true)
+  assert.equal(spec.minutes, 1440)
+  assert.equal(spec.notify, false)
+  assert.equal(spec.saveReport, false)
+  assert.throws(() => settings({ ...state, worker: {} }, '--watch'))
+  assert.throws(() => verify([row], tools.filter(t => t.name !== name)))
+  let changed = {}
+  const phone = { async call(toolName, args) {
+    if (toolName === name) {
+      assert.deepEqual(args, spec)
+      return { status: 'pending', id: 'request' }
+    }
+    assert.equal(toolName, 'app_live_status')
+    assert.equal(args.id, 'request')
+    return { status: 'scheduled', appId: state.appId,
+      worker: { ...spec, status: 'active', nextAt: 15000, watch: { checks: 0 }, ...changed } }
+  } }
+  const start = () => propose(phone, state, '--watch', async () => {})
+  assert.equal((await start()).watch.checks, 0)
+  for (changed of [{ notify: true }, { minutes: 60 }, { saveReport: true }, { watch: undefined }, { goal: 'other topic' }])
+    await assert.rejects(start(), /schedule/)
+})
+
+test('the watch example waits for a pending approval without repeating a phone change', async () => {
+  const calls = []
+  const phone = { async call(name, args) {
+    calls.push(name)
+    if (name === 'app_monitor') return { id: 'watch', status: 'pending' }
+    assert.deepEqual(args, { id: 'watch' })
+    if (calls.length === 2) return { status: 'pending' }
+    return { appId: state.appId, status: 'scheduled',
+      worker: { ...settings(state, '--watch')[1], nextAt: 32000, status: 'active', watch: { checks: 1 } } }
+  } }
+  await propose(phone, state, '--watch', async () => {})
+  assert.deepEqual(calls, ['app_monitor', 'app_live_status', 'app_live_status'])
+})
+
+import watches from '../examples/connected/watch-checks.json' with { type: 'json' }
+test('recorded watches start quietly, then save only newer story IDs during the disconnected window', () => {
+  assert.equal(watches.length, 4)
+  for (const { closed, observed, checks } of watches) {
+    const seen = new Set()
+    const [first] = checks
+    assert.equal(first.action, 'baseline')
+    assert.equal(first.matches.length, 0)
+    assert.equal(first.considered, 0)
+    let last = closed
+    for (const check of checks) {
+      assert.ok(check.at > last && check.at < observed)
+      assert.ok(check.received <= 12 && check.considered <= Math.min(6, check.received))
+      assert.ok(check.matches.length <= check.considered)
+      assert.equal(check.candidates.length, check.considered)
+      assert.ok(check.matches.every(m => check.candidates.includes(m.id)))
+      if (check.action === 'selected') assert.equal(check.matches.length, 1)
+      if (['skipped', 'no new results'].includes(check.action)) assert.equal(check.matches.length, 0)
+      for (const { id, published } of check.matches) {
+        assert.ok(published > first.at && published <= check.at)
+        assert.ok(!seen.has(id))
+        seen.add(id)
+      }
+      last = check.at
+    }
+  }
+  const alert = watches.find(w => w.session === 'Push')
+  assert.equal(alert.push, 'delivered')
+  const filtered = watches.find(w => w.session === 'Agent')
+  assert.equal(filtered.checks.length, 8)
+  assert.equal(filtered.checks.filter(c => c.action === 'skipped').length, 3)
+  assert.equal(filtered.checks.flatMap(c => c.candidates).length, 4)
+  assert.equal(filtered.checks.flatMap(c => c.matches).length, 0)
+  assert.equal(alert.checks[0].received, 12)
+  assert.ok(alert.checks.some(c => c.matches.some(m => m.id === '50980826')))
+})

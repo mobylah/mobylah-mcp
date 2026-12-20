@@ -30,8 +30,8 @@ test('connect, enumerate, pair, read, close and forget session headers', async (
   assert.equal((await client.connect()).name, 'fixture')
   await assert.rejects(client.connect(), /already/)
   const list = await client.tools()
-  assert.equal(list.length, 39)
-  for (const name of ['app_use', 'app_install_live', 'app_live_status', 'app_schedule', 'app_trigger', 'app_connect', 'app_worker', 'app_publish', 'app_scout', 'app_make', 'app_test', 'app_install', 'app_watch', 'app_watch_status', 'app_review_next', 'app_review_reply']) {
+  assert.equal(list.length, 40)
+  for (const name of ['app_use', 'app_install_live', 'app_live_status', 'app_schedule', 'app_trigger', 'app_connect', 'app_worker', 'app_monitor', 'app_publish', 'app_scout', 'app_make', 'app_test', 'app_install', 'app_watch', 'app_watch_status', 'app_review_next', 'app_review_reply']) {
     assert.ok(list.some(t => t.name === name))
   }
   assert.ok(!list.some(t => t.name.startsWith('app_local_')))
@@ -76,6 +76,11 @@ test('one call at a time', async () => {
 })
 
 for (const [name, reply, reason] of [
+  ['watch budget', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'Background capacity reached. private-data' }] }), /budget/],
+  ['active watch', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'Stop the existing automation for this app first.' }] }), /active automation/],
+  ['invalid interval', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'Choose 5 minutes to 7 days with room for a second check.' }] }), /second check/],
+  ['watch update', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'Review the latest Live App result.' }] }), /app_live_status/],
+  ['push device', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'Enable notifications on this phone before starting a push watch.' }] }), /notify/],
   ['owner control', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'The owner has control.' }] }), /took control/],
   ['approval required', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'Waiting for approval.' }] }), /Approve/],
   ['stale screen', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'Screen changed.' }] }), /changed/],

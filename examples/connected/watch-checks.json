@@ -1,0 +1,187 @@
+[
+  {
+    "session": "MCP example",
+    "topic": "MCP",
+    "closed": 1797796099469,
+    "observed": 1797796126972,
+    "checks": [
+      {
+        "at": 1797796115944,
+        "action": "baseline",
+        "received": 12,
+        "considered": 0,
+        "candidates": [],
+        "matches": []
+      }
+    ]
+  },
+  {
+    "session": "Push",
+    "topic": "*",
+    "closed": 1797796056520,
+    "observed": 1797796179340,
+    "push": "delivered",
+    "checks": [
+      {
+        "at": 1797796071908,
+        "action": "baseline",
+        "received": 12,
+        "considered": 0,
+        "candidates": [],
+        "matches": []
+      },
+      {
+        "at": 1797796134101,
+        "action": "imported",
+        "received": 1,
+        "considered": 1,
+        "candidates": [
+          "50980826"
+        ],
+        "matches": [
+          {
+            "id": "50980826",
+            "published": 1797796112000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "session": "WebKit",
+    "topic": "*",
+    "closed": 1797796356721,
+    "observed": 1797796577726,
+    "checks": [
+      {
+        "at": 1797796369943,
+        "action": "baseline",
+        "received": 12,
+        "considered": 0,
+        "candidates": [],
+        "matches": []
+      },
+      {
+        "at": 1797796431957,
+        "action": "no new results",
+        "received": 0,
+        "considered": 0,
+        "candidates": [],
+        "matches": []
+      },
+      {
+        "at": 1797796493962,
+        "action": "no new results",
+        "received": 0,
+        "considered": 0,
+        "candidates": [],
+        "matches": []
+      },
+      {
+        "at": 1797796556151,
+        "action": "imported",
+        "received": 3,
+        "considered": 3,
+        "candidates": [
+          "50980895",
+          "50980892",
+          "50980885"
+        ],
+        "matches": [
+          {
+            "id": "50980895",
+            "published": 1797796502000
+          },
+          {
+            "id": "50980892",
+            "published": 1797796495000
+          },
+          {
+            "id": "50980885",
+            "published": 1797796454000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "session": "Agent",
+    "topic": "*",
+    "closed": 1797795996238,
+    "observed": 1797796452243,
+    "model": "Qwen3 0.6B",
+    "checks": [
+      {
+        "at": 1797796011859,
+        "action": "baseline",
+        "received": 12,
+        "considered": 0,
+        "candidates": [],
+        "matches": []
+      },
+      {
+        "at": 1797796073884,
+        "action": "no new results",
+        "received": 0,
+        "considered": 0,
+        "candidates": [],
+        "matches": []
+      },
+      {
+        "at": 1797796136996,
+        "action": "skipped",
+        "received": 1,
+        "considered": 1,
+        "candidates": [
+          "50980826"
+        ],
+        "matches": []
+      },
+      {
+        "at": 1797796197895,
+        "action": "no new results",
+        "received": 1,
+        "considered": 0,
+        "candidates": [],
+        "matches": []
+      },
+      {
+        "at": 1797796261241,
+        "action": "skipped",
+        "received": 2,
+        "considered": 1,
+        "candidates": [
+          "50980830"
+        ],
+        "matches": []
+      },
+      {
+        "at": 1797796322272,
+        "action": "no new results",
+        "received": 2,
+        "considered": 0,
+        "candidates": [],
+        "matches": []
+      },
+      {
+        "at": 1797796385289,
+        "action": "skipped",
+        "received": 4,
+        "considered": 2,
+        "candidates": [
+          "50980867",
+          "50980852"
+        ],
+        "matches": []
+      },
+      {
+        "at": 1797796445976,
+        "action": "no new results",
+        "received": 4,
+        "considered": 0,
+        "candidates": [],
+        "matches": []
+      }
+    ]
+  }
+]

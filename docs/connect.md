@@ -1,5 +1,7 @@
 # Connect your agent
 
+**Only want new matches?** [Start a topic watch](topic-watches.md) through MCP or directly in Shortlist. The first check is silent. Optional push alerts open the app.
+
 **Want an agent to choose what to save?** Use [Agent Workers](agent-workers.md) to request a public search with a separate selection goal. Confirm the scope on My phone, then close the browser and disconnect. The hosted model handles the remaining checks.
 
 **Want fresh API results?** Install [Shortlist](https://mobylah.com/apps/shortlist). Pair with **Store** and **Use Live Apps**. On a fresh copy, [request a feed](connected.md) and review the topic and schedule on My phone. Confirm `scheduled` before closing the tab and disconnecting.
