@@ -36,4 +36,8 @@ The repository contains the public reference client, examples and tests. Mobylah
 
 [Lens](releases/1.7-preview.md) uses an independent, short-lived link. The first tab to accept it owns the exchange. Only an explicit send uploads a resized JPEG. The originating MCP session can read it once. The phone owner checks the reply before opening a destination or saving a card. Local scans and location pins stay out of the MCP session.
 
+### Background execution
+
+A paired client can ask for a watch on one version of an installed app. Approval happens on the phone. The hosted worker stores progress and supplies confirmed events to the isolated calculation. The client may then disconnect. Push is optional. The phone owner can inspect recent results and stop the watch. [Follow a live run](releases/1.10-preview.md).
+
 [Phone tools](tools.md) · [Store tasks](store.md) · [Security](../SECURITY.md) · [Home](../README.md)

@@ -608,6 +608,80 @@
     }
   },
   {
+    "name": "app_watch",
+    "description": "Propose a read-only Robinhood Chain ERC-20 Transfer watch on an installed private app. Owner must approve on the phone before disconnecting. Provide a token contract, optional wallet (empty for all transfers), hours 1–168 and fixed inputs only. Live fields are auto-bound by id and kind: transfers (json) is a JSON string with 1–48 NEW rows {id:txHash:logIndex,block,from,to,amount}, totalAmount (text) and totalCount (integer) accumulate from activation. Amounts are raw decimal strings in base units. Alternatively use mobylahPulse (json) alone for MOBYLAH on Robinhood Chain. JSON.parse gives one confirmed transaction {kind:buy|sell|transfer|other,amount,block,id,from,to,wallet?,wei?,basis?:input|output|pool}. Base units and wei are strings. Ignore other. Pool ETH is not wallet proceeds. This field enables host-formatted push details. At least one live field required. Mode edge alerts when output notify (boolean, or reached) becomes true. Mode match alerts on matching batches, even consecutive matches. Mode activity alerts on any new transfer batch. Five minute push cooldown. No RPC URLs or wallet actions.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "appId": {
+          "type": "string",
+          "maxLength": 38
+        },
+        "contract": {
+          "type": "string",
+          "maxLength": 42
+        },
+        "wallet": {
+          "type": "string",
+          "maxLength": 42
+        },
+        "hours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 168
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "edge",
+            "match",
+            "activity"
+          ]
+        },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "appId",
+        "contract",
+        "wallet",
+        "hours",
+        "mode",
+        "inputs"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "app_watch_status",
+    "description": "Read status, last block, counters and recent untrusted run summaries for a private app. Owner controls stop and notifications from Live.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "appId": {
+          "type": "string",
+          "maxLength": 38
+        }
+      },
+      "required": [
+        "appId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
     "name": "app_scout",
     "description": "Use only when the owner requests private apps. After phone_pair with Build private apps enabled, decide from the goal. Reuse a fitting installed tool. If a public app fits, use its normal Store review. If the missing ability is an isolated calculation or data transformation, design your own private app with app_make, app_test, app_install and immediately run its returned tool on the actual task. Never put task secrets in a test. No downloads or account access. This begins a new search and replaces the current uninstalled draft.",
     "inputSchema": {

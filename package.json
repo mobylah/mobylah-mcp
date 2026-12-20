@@ -20,6 +20,9 @@
     "test": "node --test tests/*.test.mjs",
     "watch": "node examples/review.mjs",
     "browser": "node examples/review.mjs --browser",
-    "ios:setup": "node builder/connect.mjs"
+    "ios:setup": "node builder/connect.mjs",
+    "pulse": "node examples/pulse/run.mjs",
+    "verify:pulse": "node examples/pulse/verify.mjs",
+    "verify:tools": "node examples/check-tools.mjs"
   }
 }

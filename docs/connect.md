@@ -2,6 +2,8 @@
 
 **Want your agent to build a missing tool?** Connect to the phone server below. In [My phone](https://mobylah.com/my-phone#connect), enable **Store** under **Change apps** and select **Build private apps** before approving the code. Keep this tab open. [Try Build Queue](private-apps.md).
 
+**Want alerts after disconnecting?** Follow [Pulse](releases/1.10-preview.md#install-through-mcp) to pair, approve a read-only watch and check its starting block. The phone owner chooses whether to enable push.
+
 **Running an installed app?** [Install Beacon](https://mobylah.com/my-phone?app=beacon#store) on **My phone** and use the phone endpoint below. Enable Store when pairing. [Review a schedule](store.md) before closing the tab.
 
 **Creating a native iOS app?** Open [Build an App](https://mobylah.com/build) and add `https://mobylah.com/build/mcp` as a separate server. It exposes `prepare_ios_app` and `ios_build_status`. For a personal provider or GitHub Actions, use the optional [stdio builder](../builder/README.md#connect-once).

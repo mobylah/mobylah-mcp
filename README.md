@@ -22,6 +22,18 @@
 
 **Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
 
+## Pulse keeps watching after your agent disconnects
+
+We closed the tab and disconnected MCP. Three minutes later, a wallet sold **40,864.88 MOBYLAH** on Robinhood Chain. Pulse sent a push with the seller, amount and ETH value at the pool. The next purchase appeared in the app.
+
+[Start a watch](https://mobylah.com/my-phone#live) · [See the live run](docs/releases/1.10-preview.md) · [Inspect the sale](https://robin.etherscan.io/tx/0x50815058bc8eb169c2d8dbd25ad232ab47ec3652d3702058085a12840f2a24bf)
+
+```sh
+npm run pulse
+```
+
+Replay four public transactions offline with Node.js 24+. For a live watch, run `npm run pulse -- --live`, pair with My phone and approve the request. Push is optional. Each watch can send at most one alert every five minutes. Pulse skips ambiguous trades and labels pool values separately from wallet payouts.
+
 ## What if your agent needs an app that doesn’t exist?
 
 One simulator, ten jobs, overlapping deadlines. Which builds should go first?
@@ -76,7 +88,7 @@ Describe your app to your coding agent. It can write Swift, package a complete X
 
 **For the GitHub Actions preview only**, use an initialized personal public repository with GitHub Actions enabled and no unrelated workflows. Each approved build goes to its own isolated branch. Your default branch stays untouched. Source, test data, logs and screenshots are public. You can keep the project local until you approve publishing it. Each test run uses a temporary simulator. The separate `mobylah-ios` stdio server runs beside your coding agent. Simulator startup can take several minutes or time out.
 
-## What happens after the MCP client disconnects?
+## Can an agent finish an iOS build after disconnecting?
 
 We sent a brief to an empty iOS project and closed the client. In **110.4 seconds**, a cloud worker wrote Swift, corrected an unsupported import and tested two ways of splitting the same token pool on an iPhone simulator.
 
@@ -177,6 +189,9 @@ Use Node.js 24 or later from the repository root. The optional browser check nee
 
 | Command | What it does |
 | --- | --- |
+| `npm run pulse` | Run [Pulse](examples/pulse/run.mjs) on recorded buys, sells and transfers. Add `-- --live` to request a one-hour watch. |
+| `npm run verify:pulse` | Cross-check the four examples against the public Robinhood Chain RPC. |
+| `npm run verify:tools` | Compare the hosted server’s public tools with [the schema snapshot](docs/tools.json) without pairing. |
 | `npm run verify:cloud` | Verify the recorded Fairshare build and UI checks offline. |
 | `npm run test:tide` | Compile and run 30 Swift fixture checks offline. |
 | `npm run build-queue` | Reproduce the forecast offline. Add `-- --live` to install or reuse the [private app](docs/private-apps.md) on a paired phone. |
@@ -192,7 +207,7 @@ Use Node.js 24 or later from the repository root. The optional browser check nee
 
 Each live example opens its own MCP session. Run these examples in a private terminal. The scripts need no model key. Agent Browser chooses links on the server.
 
-[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 archive](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [1.9 Fairshare](docs/releases/1.9-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
+[1.0 Guest phone](docs/releases/1.0.md) · [1.1 My phone](docs/releases/1.1.md) · [1.2 Store](docs/releases/1.2.md) · [1.3 archive](docs/releases/1.3-beta.md) · [1.4 preview](docs/releases/1.4-preview.md) · [1.5 preview](docs/releases/1.5-preview.md) · [1.6 preview](docs/releases/1.6-preview.md) · [1.7 Lens](docs/releases/1.7-preview.md) · [1.8 Tide](docs/releases/1.8-preview.md) · [1.9 Fairshare](docs/releases/1.9-preview.md) · [1.10 Pulse](docs/releases/1.10-preview.md) · [All releases](https://github.com/mobylah/mobylah-mcp/releases)
 
 <details>
 <summary>Access, privacy and supported apps</summary>

@@ -38,13 +38,17 @@ Run two SwiftUI apps on the same simulator. Follow a public Robinhood Chain tran
 
 Check how a cloud agent built Fairshare from an empty project and tested two screens on an iPhone simulator. The recorded run, Xcode project and offline verifier are public. Cloud provisioning is limited to internal tests. Editable controls and repeatability across different app briefs are still open questions.
 
+## Public preview · [Background Apps and Pulse 1.10](docs/releases/1.10-preview.md)
+
+Install a private app through MCP, approve a watch and disconnect. The hosted service supplies new Robinhood Chain events. Pulse distinguishes supported buys, sells and transfers, with optional Web Push and a transaction link.
+
 ## Public developer preview · [iOS Builder](builder/README.md)
 
 Bring a coding agent, write Swift from a blank project and run UI tests on a temporary iPhone Simulator in your own public GitHub repository. You can use a project without a fork. Pair [Build an App](https://mobylah.com/build) before submission to watch the screen live and inspect checkpoints after reconnecting. This uses a separate MCP server and the standard GitHub Actions runner. Private projects, device signing and interactive remote access are out of scope.
 
 ## Exploring
 
-- **Scheduled checks** — Run a scoped recurring task with a visible history, a usage limit and a stop switch.
+- **Scheduled checks** — Extend recurring tasks beyond the current Store and chain watches, with visible history, usage limits and a stop control.
 - **More Store apps** — Give developers a way to declare actions, limits and permissions that the owner can inspect before installing.
 
 These are directions for the public phone. Timing and scope can change.
