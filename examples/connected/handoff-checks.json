@@ -1,0 +1,98 @@
+[
+  {
+    "client": "MCP reference client",
+    "platform": "Chrome desktop",
+    "firstClosed": "2026-12-20T20:33:53.870Z",
+    "saved": "2026-12-20T20:34:11.113Z",
+    "reopened": "2026-12-20T20:34:20.372Z",
+    "source": "npm",
+    "query": "playwright",
+    "packages": [
+      {
+        "name": "playwright",
+        "version": "1.66.1"
+      },
+      {
+        "name": "@playwright/mcp",
+        "version": "0.0.88"
+      },
+      {
+        "name": "@vitest/browser-playwright",
+        "version": "5.1.2"
+      },
+      {
+        "name": "allure-playwright",
+        "version": "3.16.0"
+      },
+      {
+        "name": "@playwright/cli",
+        "version": "0.1.27"
+      },
+      {
+        "name": "eslint-plugin-playwright",
+        "version": "2.12.3"
+      }
+    ],
+    "secondSearch": {
+      "source": "hn",
+      "filter": "show",
+      "baseline": "2026-12-20T20:34:45.233Z",
+      "received": 12
+    },
+    "readOnly": {
+      "visible": [
+        "Shortlist"
+      ],
+      "previousMatches": 6,
+      "runs": 1
+    }
+  },
+  {
+    "client": "MCP reference client",
+    "platform": "WebKit mobile viewport",
+    "firstClosed": "2026-12-20T20:33:53.804Z",
+    "saved": "2026-12-20T20:34:09.903Z",
+    "reopened": "2026-12-20T20:34:20.306Z",
+    "source": "npm",
+    "query": "playwright",
+    "packages": [
+      {
+        "name": "playwright",
+        "version": "1.66.1"
+      },
+      {
+        "name": "@playwright/mcp",
+        "version": "0.0.88"
+      },
+      {
+        "name": "@vitest/browser-playwright",
+        "version": "5.1.2"
+      },
+      {
+        "name": "allure-playwright",
+        "version": "3.16.0"
+      },
+      {
+        "name": "@playwright/cli",
+        "version": "0.1.27"
+      },
+      {
+        "name": "eslint-plugin-playwright",
+        "version": "2.12.3"
+      }
+    ],
+    "secondSearch": {
+      "source": "hn",
+      "filter": "show",
+      "baseline": "2026-12-20T20:34:47.186Z",
+      "received": 12
+    },
+    "readOnly": {
+      "visible": [
+        "Shortlist"
+      ],
+      "previousMatches": 6,
+      "runs": 1
+    }
+  }
+]

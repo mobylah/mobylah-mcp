@@ -10,6 +10,8 @@ export class PhoneError extends Error {}
 
 // Only surface known, actionable errors. A server response may contain phone data.
 function toolError(text) {
+  if (/Outside this Live App (selection|permission)/.test(text)) return 'This pairing does not allow that Live App or action. Check apps_list and respect the selected access.'
+  if (/Choose a filter for this source/.test(text)) return 'Use show or ask for Hacker News, stable or prerelease for npm, or all for either source.'
   if (/File access ended|Pair this client with a video/.test(text)) return 'Pair the selected video in My phone → Files.'
   if (/already submitted|export is not ready/i.test(text)) return 'Check media_status before requesting another edit.'
   if (/No frame at that time/.test(text)) return 'Request a frame slightly earlier in the clip.'

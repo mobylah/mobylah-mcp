@@ -76,6 +76,8 @@ test('one call at a time', async () => {
 })
 
 for (const [name, reply, reason] of [
+  ['scoped Live App', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'Outside this Live App selection. private-data' }] }), /selected access/],
+  ['read-only Live App', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'Outside this Live App permission.' }] }), /selected access/],
   ['watch budget', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'Background capacity reached. private-data' }] }), /budget/],
   ['active watch', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'Stop the existing automation for this app first.' }] }), /active automation/],
   ['invalid interval', (_, ok) => ok({ isError: true, content: [{ type: 'text', text: 'Choose 5 minutes to 7 days with room for a second check.' }] }), /second check/],

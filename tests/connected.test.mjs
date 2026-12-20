@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { verify, propose, getCopy, history, settings, listing, version } from '../examples/connected/run.mjs'
+import { verify, propose, getCopy, history, handoff, settings, listing, version } from '../examples/connected/run.mjs'
+import handoffChecks from '../examples/connected/handoff-checks.json' with { type: 'json' }
 import tools from '../docs/tools.json' with { type: 'json' }
 
 const row = { name: 'Shortlist', id: listing, plan: 'free', liveApp: { digest: version, live: ['liveState'] } }
@@ -189,4 +190,43 @@ test('Show HN scope is optional, pinned on approval, and history reads only the 
   row.appId = 'local.' + 'b'.repeat(32)
   row.previous = []
   await assert.rejects(history(phone, state), /history/)
+})
+
+test('handoff reads only one selected read-only copy and never falls back to a write', async () => {
+  const copy = { ...state, listing, listingVersion: version, service: true, readOnly: true }
+  const calls = []
+  let apps = []
+  const phone = { async call(name, args) {
+    calls.push(name)
+    if (name === 'apps_list') return { apps }
+    assert.deepEqual(args, { id: state.appId })
+    if (name === 'app_live_status') return { ...state, worker: { query: '*', filter: 'show', watch: { checks: 1, matches: [] } } }
+    if (name === 'app_history') return { appId: state.appId, previous: [{ query: 'playwright', matches: [] }] }
+    assert.fail('Unexpected tool')
+  } }
+  for (apps of [[], [copy, copy], [{ ...copy, tool: {} }], [{ ...copy, readOnly: false }],
+    [{ ...copy, listingVersion: 'changed' }], [{ ...copy, appId: 'not a copy' }]]) {
+    await assert.rejects(handoff(phone), /read only/)
+    assert.deepEqual(calls.splice(0), ['apps_list'])
+  }
+  apps = [copy, { service: false }]
+  const result = await handoff(phone)
+  assert.equal(result.activeSearch.filter, 'show')
+  assert.equal(result.previous[0].query, 'playwright')
+  assert.deepEqual(calls, ['apps_list', 'app_live_status', 'app_history'])
+})
+
+test('hosted handoffs saved packages while disconnected and kept them through a quiet watch baseline', () => {
+  assert.deepEqual(handoffChecks.map(c => c.platform), ['Chrome desktop', 'WebKit mobile viewport'])
+  for (const c of handoffChecks) {
+    assert.ok(Date.parse(c.firstClosed) < Date.parse(c.saved))
+    assert.ok(Date.parse(c.saved) < Date.parse(c.reopened))
+    assert.ok(Date.parse(c.reopened) < Date.parse(c.secondSearch.baseline))
+    assert.equal(c.packages.length, 6)
+    assert.equal(new Set(c.packages.map(p => p.name)).size, 6)
+    assert.ok(c.packages.every(p => p.version))
+    assert.equal(c.secondSearch.filter, 'show')
+    assert.equal(c.secondSearch.received, 12)
+    assert.deepEqual(c.readOnly, { visible: ['Shortlist'], previousMatches: 6, runs: 1 })
+  }
 })

@@ -5,7 +5,7 @@ import { Mobylah } from '../../src/client.mjs'
 
 export const listing = 'mobylah.shortlist'
 export const version = 'ccbd6160e737c54721e5025ae54155e1c97aeb4d2ae104866ed3efb4ed33d153'
-export const modes = ['--connect', '--worker', '--watch', '--show', '--status', '--history']
+export const modes = ['--connect', '--worker', '--watch', '--show', '--status', '--history', '--handoff']
 
 export function verify(items, tools) {
   const app = items.find(a => a.id === listing)
@@ -90,6 +90,25 @@ export async function history(phone, state) {
   return result.previous
 }
 
+// Require a pairing limited to reading one installed Shortlist before fetching results.
+export async function handoff(phone) {
+  const { apps } = await phone.call('apps_list')
+  const live = apps.filter(a => a.service)
+  const [app] = live
+  if (live.length !== 1 || app.listing !== listing || app.listingVersion !== version ||
+      app.readOnly !== true || app.tool || !/^local\.[a-f0-9]{32}$/.test(app.appId))
+    throw Error('Pair with Selected · read only and choose only Shortlist under Live Apps.')
+  const id = app.appId
+  const current = await phone.call('app_live_status', { id })
+  if (current?.appId !== id || current.version !== app.version || !Number.isSafeInteger(current.run))
+    throw Error('Check the installed copy of Shortlist.')
+  const previous = await history(phone, current)
+  const w = current.worker
+  return { run: current.run, activeSearch: w && { source: w.source, query: w.query, filter: w.filter || 'all',
+    status: w.status, checks: w.watch?.checks ?? w.history?.length, matches: w.watch?.matches ?? w.history?.flatMap(h => h.saved) },
+    previous }
+}
+
 async function main(args) {
   const [mode] = args
   if (args.length > 1 || (mode && !modes.includes(mode))) throw Error('Use ' + modes.join(' or '))
@@ -107,8 +126,13 @@ async function main(args) {
       await sleep(300)
     }
     console.log('Open https://mobylah.com/my-phone#connect and enable Store and Use Live Apps.')
+    if (mode === '--handoff') console.log('Choose Selected · read only. Select just Shortlist under Live Apps.')
     console.log('Your pairing code', await phone.pair())
     await confirm('Paired with your phone?')
+    if (mode === '--handoff') {
+      console.log(JSON.stringify(await handoff(phone), null, 2))
+      return
+    }
     const review = async expected => confirm(expected === 'installed'
       ? 'Review the free install on My phone. Approved?'
       : 'Review the source, topic, frequency and output on My phone. Approved?')

@@ -1,5 +1,23 @@
 # Connect your agent
 
+## Choose Live Apps
+
+On [My phone](https://mobylah.com/my-phone#connect), enable **Store**, select **Use Live Apps** and choose the access level before entering your pairing code.
+
+| Live App access | What the agent can do |
+| --- | --- |
+| All · run and read | Use installed and future Store Live Apps, read results and request an install for owner approval. |
+| Selected · run and read | Use only the installed copies you tick, read results, export CSV and request background jobs for your approval. |
+| Selected · read only | Read results, current settings, schedules and search history for the copies you tick. No runs or new requests for those Live Apps. |
+
+Select 1–24 copies in a selected mode. A new pairing needs its own selection. Disconnect before switching clients. The setting covers Store Live Apps. Other phone permissions and browser tools are listed separately under **Agent access**. **Build private apps** is a separate, broader grant. It cannot be combined with a selection.
+
+Read access can expose saved output, the current search goal and schedule details. Share only what you intend the agent to see. Disconnecting ends interactive access. To end an approved background job, stop it in the app.
+
+[Try the two-connection example](releases/1.22-preview.md)
+
+## Common tasks
+
 **Only want new matches?** [Start a topic watch](topic-watches.md) through MCP or directly in Shortlist. The first check is silent. Optional push alerts open the app.
 
 **Want an agent to choose what to save?** Use [Agent Workers](agent-workers.md) to request a public search with a separate selection goal. Confirm the scope on My phone, then close the browser and disconnect. The hosted model handles the remaining checks.

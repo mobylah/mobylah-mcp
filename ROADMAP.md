@@ -86,14 +86,12 @@ Watch new Hacker News stories or npm package releases. [Start a watch](docs/topi
 
 Return to older searches with `app_history`. Pick a story category or package release type before a watch considers fresh matches.
 
+## Public preview · [Live App Access 1.22](docs/releases/1.22-preview.md)
+
+Choose installed Store Live Apps per MCP pairing. Let another agent review a search without being able to run the app or change the watch.
+
 ## Public developer preview · [iOS Builder](builder/README.md)
 
 Bring a coding agent, write Swift from a blank project and run UI tests on a temporary iPhone Simulator in your own public GitHub repository. You can use a project without a fork. Pair [Build an App](https://mobylah.com/build) before submission to watch the screen live and inspect checkpoints after reconnecting. This uses a separate MCP server and the standard GitHub Actions runner. Private projects, device signing and interactive remote access are out of scope.
-
-## Exploring
-
-- **More Store apps** — Explore finer controls over which installed apps an agent may use on each connection.
-
-These are directions for the public phone. Timing and scope can change.
 
 [How it works](docs/architecture.md) · [Contribute](CONTRIBUTING.md) · [Home](README.md)

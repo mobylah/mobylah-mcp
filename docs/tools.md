@@ -83,7 +83,9 @@ For a [private app](private-apps.md), enable Store and explicitly grant **Build 
 | `app_install` | `draft` | Private app and its assigned tool, only after passing |
 | `app_use` | `tool`, `inputs` | Run an installed tool by name when discovery is cached. Private runs replace the last result. |
 
-For compatible Store apps, read `tool.name` and `tool.inputSchema` from `apps_list`. Call the returned tool with its fields, or pass them as `inputs` to `app_use`. These immediate tools need no simulator.
+For [selected Live Apps](connect.md#choose-live-apps), refresh `tools/list` after pairing and read `apps_list`. Each read-only Live App has `readOnly: true` and no `tool`. Use `app_live_status` and `app_history` with its local id. A cached tool name cannot grant access. Other phone permissions are separate.
+
+For compatible Store apps with run permission, read `tool.name` and `tool.inputSchema` from `apps_list`. Call the returned tool with its fields, or pass them as `inputs` to `app_use`. These immediate tools need no simulator.
 
 ### Live Apps with server processing
 
