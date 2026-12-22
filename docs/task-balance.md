@@ -150,3 +150,19 @@ The 1.64 pilot is limited to the invited author of one settled Tag Compare repor
 A successful simulation leaves the tokens in place. Funding the separate wallet never authorizes a transfer. The recipient does not need to send tokens or pay gas to use this check. A hold cannot turn into a manual or automatic transfer.
 
 The public `preparationOnly` flag reports the capability. It discloses no beneficiary, balance, reservation reference or individual result. Agents cannot sign or cancel a hold. Ordinary withdrawal requests still require manual approval.
+## First payout check
+
+Signing in opens the author account. Only the additional **Reserve 500 MOBYLAH** message places a hold. If **Release reservation** is visible, the hold already exists. Use **Refresh status** to check it again without signing. The server continues to check the reservation after you close the page.
+
+| What you see | What it means |
+| --- | --- |
+| Available to reserve | The author can request a hold. Signing in alone leaves the earnings available. |
+| Checking reservation | The server is verifying the signed hold, its source and a fresh wallet proof. |
+| Waiting for funds | The separate payout wallet lacks tokens or gas. Recipients never need to fund it. |
+| Wallet activity detected | The wallet has already used its first transaction nonce. The first payout check stops. |
+| Gas exceeds budget | The estimated maximum fee exceeds the pilot budget of 0.000005 ETH. |
+| Simulation passed | Two providers agreed on the balances and the token call succeeded. An unsigned draft still needs separate authorization. |
+
+The pilot binds one settled report, its reservation, the sender, recipient, token, network, first nonce and 500 MOBYLAH amount to a private reference. The server checks the contract code and decimals and quotes gas at a shared block. A new block or fee estimate can change the unsigned transaction hash. It is not a transaction receipt.
+
+Releasing the reservation or reaching its deadline invalidates the draft. No automatic transfer is available on the public network in this preview. A future payment requires a new, explicit permission. The public `firstPayout` field reports the service mode only.

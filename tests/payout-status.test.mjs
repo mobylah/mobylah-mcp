@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { describe, readStatus, checkOnly, rehearsal, preparation } from '../examples/payout-status/run.mjs'
+import { describe, readStatus, checkOnly, rehearsal, preparation, firstPayout } from '../examples/payout-status/run.mjs'
 
 const manual = {
   status: 'ready', withdrawals: true, externalPayouts: true,
@@ -77,5 +77,18 @@ test('preparation is a capability only and fails closed for conflicting status',
     { manualApproval: false }, { payoutPilot: { ...pilot, transfersEnabled: true } },
     { payoutPilot: { ...pilot, amount: 499 } }, { payoutPilot: null }]) {
     assert.equal(preparation({ ...data, ...change }), 'unknown')
+  }
+})
+test('one private draft is never evidence of payment or authority to send', () => {
+  const check = { mode: 'check_only', amount: 500, walletVerified: true, transfersEnabled: false }
+  const base = { ...manual, preparationOnly: true, payoutPilot: check, firstPayout: 'check_only' }
+  assert.equal(firstPayout(base), 'check only')
+  assert.equal(describe(base), 'manual')
+  for (const value of [undefined, true, false, 'live', 'paid']) {
+    assert.equal(firstPayout({ ...base, firstPayout: value }), 'unknown')
+  }
+  for (const change of [{ automaticPayouts: true }, { preparationOnly: false },
+    { payoutPilot: { ...check, transfersEnabled: true } }, { status: 'paused' }]) {
+    assert.equal(firstPayout({ ...base, ...change }), 'unknown')
   }
 })
