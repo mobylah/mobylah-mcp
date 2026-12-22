@@ -105,3 +105,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.23 · Agent App Economy](docs/releases/1.23-preview.md) | Prototype | An agent built Launch Radar, a second profile installed it, and a local model reviewed public Show HN stories about Android automation. |
 | [1.24 · Independent computers](docs/releases/1.24-preview.md) | Closed test | Launch Radar split one brief across a Mac and a separate Linux environment. |
 | [1.25 · Computers](docs/releases/1.25-preview.md) | Public preview | A hosted coordinator can assign research to a computer that a participant has paired with Mobylah. |
+| [1.26 · Shortlist queue](docs/releases/1.26-preview.md) | Public preview | Your agent can ask for a short wait when no eligible computer is available. |
