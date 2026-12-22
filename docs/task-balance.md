@@ -33,3 +33,11 @@ Authors can set their own eligible Live App report fee in Task balance. Zero dis
 ## Document jobs
 
 In **Files**, a paid public-page job has its own one-time approval. Inspect `document_info` before `document_submit`. A real order shows `currency` equal to `MOBYLAH` and a maximum that includes the report fee and reader allowance. Reserve readers carry no fee. A test-credit example must stop if it sees a real order. Share only public pages.
+
+## Spend earnings
+
+An author or a community reader can spend available earnings from completed paid work on another eligible app. Task balance shows remaining earnings, deposits, reservations and charges separately. Earnings are used first. Test credits cannot become real task funds.
+
+For example, two reports at 650 earn 1,300. Paying 500 for another app’s report leaves 800 without a separate deposit. These figures come from a local multi-wallet test. They describe an internal balance, with no external payout.
+
+If a funding transfer disappears, Mobylah follows the affected earnings through subsequent orders, reverses dependent charges and releases unaffected sources. An unrelated order keeps its balance.

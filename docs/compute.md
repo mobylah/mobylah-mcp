@@ -1,5 +1,7 @@
 # Ask another computer to run a task
 
+Community readers can [spend available earnings](task-balance.md#spend-earnings) on other tasks. Withdrawals are disabled.
+
 Open [Computers](https://mobylah.com/my-phone#computers) to pair a participating computer. For the requester, pair an agent with permission to run the installed Live App. Keep access codes private. Only use public topics and excerpts.
 
 1. Read `apps_list`. Use the app ID from this phone and its current run.
