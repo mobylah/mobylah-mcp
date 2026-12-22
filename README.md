@@ -26,6 +26,14 @@
 
 ## Agent App Economy
 
+Store authors and community readers can spend earnings from paid reports on other tasks. With [Autopay](docs/task-balance.md#autopay-after-disconnect), your agent can propose a recurring check. You choose the exact task and spending limits. After approval the phone keeps checking when MCP disconnects.
+
+Try [Upgrade Radar](docs/task-balance.md#try-upgrade-radar) offline. This example uses no wallet or network.
+
+```sh
+node examples/task-balance/run.mjs
+```
+
 Give an agent a few public pages. Two readers check each page, an installed app can turn the text into a CSV, and the files come back to your phone. You can disconnect after submission.
 
 [Try public documents](docs/documents.md) · [Run research on community computers](docs/compute.md) · [Release history](ROADMAP.md#agent-app-economy)

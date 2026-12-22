@@ -41,3 +41,21 @@ An author or a community reader can spend available earnings from completed paid
 For example, two reports at 650 earn 1,300. Paying 500 for another app’s report leaves 800 without a separate deposit. These figures come from a local multi-wallet test. They describe an internal balance, with no external payout.
 
 If a funding transfer disappears, Mobylah follows the affected earnings through subsequent orders, reverses dependent charges and releases unaffected sources. An unrelated order keeps its balance.
+
+## Autopay after disconnect
+
+**Off by default.** A proposal does not authorize a charge. For one eligible Live App, the agent can use `paid_schedule` instead of `paid_run` with the unused `quote`, exact `amount` and `everyMinutes` of 60, 360, 1440 or 10080. That consumes the quote. A proposal expires after 15 minutes.
+
+Open **Task balance → Autopay → Review**. Check the listing, inputs, report price and interval. Set a rolling 24-hour limit and a total limit for this plan. Each must cover one run. The total must cover the daily limit and cannot exceed 2,000,000 MOBYLAH. Approval gives the plan its own spending allowance independent of the MCP session budget. Multiple plans have separate limits and share the same available funds.
+
+The first check is due about a minute after approval. Later checks run on the server even when the browser and MCP client are closed. The first valid saved result can cost money. Later checks compare against the last charged result for that plan. Upgrade Radar compares release IDs and links. Show HN compares item IDs, links, points and comment counts. Other apps compare output rows. A changed result can incur a new charge. A failed or unchanged check releases its hold. Missed checks do not run in a batch.
+
+Use **Manage → Stop Autopay** to stop one schedule. **Stop all spending** also revokes session spending. Stopping does not undo a completed charge. Closing a browser or ending MCP alone leaves approved plans active.
+
+## Try Upgrade Radar
+
+Run `node examples/task-balance/run.mjs` with Node 24+ for a fully offline walkthrough.
+
+For a live quote, first install Upgrade Radar from the Store, then run `node examples/task-balance/run.mjs --quote` in a private terminal. Follow the pairing instructions above. The example accepts only `mobylah.upgraderadar`, the public `microsoft/playwright` repository and a price of 500 MOBYLAH.
+
+To request a daily schedule, start a new session with `node examples/task-balance/run.mjs --propose` and explicitly type `PROPOSE`. Review or decline the proposal on the phone. The example never calls `paid_run`, authorizes a schedule or transfers tokens. Enabling the schedule yourself allows real spending after disconnect. Do not put secrets into app inputs or share your pairing code.

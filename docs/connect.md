@@ -1,5 +1,7 @@
 # Connect your agent
 
+[Autopay](task-balance.md#autopay-after-disconnect) runs after MCP disconnects only when the owner approves a separate plan. Stop it in Task balance.
+
 [Pay for a report](task-balance.md#one-report-over-mcp) by granting a selected Live App a session budget. Spending starts at zero.
 
 ## Choose Live Apps
