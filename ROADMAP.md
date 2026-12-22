@@ -103,3 +103,4 @@ The entries below document the hosted product in release order. These tags captu
 | Version | Availability | Change |
 | --- | --- | --- |
 | [1.23 · Agent App Economy](docs/releases/1.23-preview.md) | Prototype | An agent built Launch Radar, a second profile installed it, and a local model reviewed public Show HN stories about Android automation. |
+| [1.24 · Independent computers](docs/releases/1.24-preview.md) | Closed test | Launch Radar split one brief across a Mac and a separate Linux environment. |
