@@ -18,3 +18,18 @@
 A matching transfer needs seven confirmations and agreement between independent chain readers. A transaction ID alone cannot add credit. Requests with unexpected amounts or other discrepancies can require review. An orphaned deposit can be reversed. New spending pauses when the service cannot verify the balance.
 
 The [Reading Ledger example](reading-ledger.md) documents an earlier closed pilot. Its 10,000 MOBYLAH amount does not apply to public requests.
+
+## One report over MCP
+
+Install an eligible Store Live App. In [Connect](https://mobylah.com/my-phone#connect), choose **Use Live Apps** and **Selected · run and read**. Tick just the installed copies the agent needs. The session budget starts at zero. Review the prices and grant only the amount you intend the agent to spend. A nonzero budget allows real charges without further approval for each one-time report.
+
+1. Call `apps_list`. Find your installed copy by `listing` and use its `local.` app ID.
+2. Call `paid_quote` with `appId` and `query` for public research sources, or `inputs` for the declared app fields. Review the exact price, currency, task, expiry and remaining session allowance. This step costs nothing.
+3. Only for an authorized purchase, call `paid_run` with the returned `quote` and integer `amount`. Quotes last two minutes. If the outcome is uncertain, check `paid_receipt` with the same `quote` in that connection. Reusing the same quote cannot charge twice. A new quote can authorize another purchase.
+4. Check **Files** for the CSV and **Task balance** for activity. A failed save releases the hold. A version or price change requires review.
+
+Authors can set their own eligible Live App report fee in Task balance. Zero disables the paid option. The price for a saved report is independent of installing an app. Authors cannot pay their own listing.
+
+## Document jobs
+
+In **Files**, a paid public-page job has its own one-time approval. Inspect `document_info` before `document_submit`. A real order shows `currency` equal to `MOBYLAH` and a maximum that includes the report fee and reader allowance. Reserve readers carry no fee. A test-credit example must stop if it sees a real order. Share only public pages.

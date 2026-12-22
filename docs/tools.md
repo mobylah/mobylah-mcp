@@ -1,5 +1,7 @@
 # Mobylah MCP reference
 
+For selected Store Live Apps with a budget, see [paid_quote, paid_run and paid_receipt](task-balance.md#one-report-over-mcp).
+
 The [reference client](../src/client.mjs) targets the hosted phone at `https://mobylah.com/phone/mcp`. It uses JSON responses over Streamable HTTP. It runs in Node.js 24+ and implements the subset needed by these examples.
 
 ## Read public pages in Files

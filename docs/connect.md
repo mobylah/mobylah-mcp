@@ -1,5 +1,7 @@
 # Connect your agent
 
+[Pay for a report](task-balance.md#one-report-over-mcp) by granting a selected Live App a session budget. Spending starts at zero.
+
 ## Choose Live Apps
 
 On [My phone](https://mobylah.com/my-phone#connect), enable **Store**, select **Use Live Apps** and choose the access level before entering your pairing code.

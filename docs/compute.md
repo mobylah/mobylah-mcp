@@ -19,3 +19,7 @@ Install Upgrade Radar. Ask for changes in `actions/setup-node` and `actions/chec
 For public document OCR, use [Files](documents.md) on a fresh connection instead of `compute_quote`.
 
 [Task balances](releases/1.37-preview.md) track [the source of funds](releases/1.38-preview.md). The creator can use `compute_earnings` with their Store listing ID to inspect the latest test receipts.
+
+## Task funds
+
+Test credits are separate from [MOBYLAH task funds](task-balance.md). Check the currency on each request. Withdrawals are disabled.

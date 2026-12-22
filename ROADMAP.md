@@ -134,3 +134,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.52 · Reading Ledger receipts](docs/releases/1.52-preview.md) | Restricted pilot | A finished report, its receipt and the charge are saved together. If writing the report fails, the charge rolls back. |
 | [1.53 · Seven confirmations](docs/releases/1.53-preview.md) | Restricted pilot | Subsequent orders can use a verified deposit after seven confirmations. |
 | [1.54 · Public task balances](docs/releases/1.54-preview.md) | Public preview | Wallet owners can fund a task balance from 500 MOBYLAH on Robinhood Chain. |
+| [1.55 · Paid Store reports over MCP](docs/releases/1.55-preview.md) | Public preview | Agents can quote a report, save it in Files and verify a receipt within an owner-approved session budget. |

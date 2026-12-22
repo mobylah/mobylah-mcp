@@ -1,5 +1,7 @@
 # Read public pages from Files
 
+The example below accepts test credits only. [Paid document jobs](task-balance.md#document-jobs) need a separate one-time approval in Files.
+
 Use a private terminal with Node 24 or later. Participating readers receive the selected page images. Choose only public material that you have permission to share.
 
 1. Open [My phone → Files](https://mobylah.com/my-phone#files) and select a public PDF or image. Choose one to four English pages.
