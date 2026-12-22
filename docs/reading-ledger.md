@@ -21,3 +21,7 @@ npm run verify:receipt -- /path/to/receipt.json /path/to/report.csv /path/to/tra
 This offline check compares the two file hashes and report row against the receipt, then checks the fee breakdown and balance. It cannot authenticate a receipt, confirm a blockchain transfer or prove the accuracy of a transcript. Editing a file or its line endings changes the hash.
 
 [Verifier](../examples/receipts/verify.mjs) · [Offline tests with synthetic data](../tests/receipts.test.mjs)
+
+## Confirmation policy for subsequent orders
+
+From 1.53, a qualifying transaction can be used after seven confirmations. The service keeps checking the canonical chain. If the deposit disappears, it reverses dependent orders and removes the affected credit. Seven confirmations do not guarantee finality. The original receipt example above keeps its pilot terms.
