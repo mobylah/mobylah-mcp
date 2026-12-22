@@ -146,3 +146,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.64 · Prepare a payout](docs/releases/1.64-preview.md) | Private pilot | The invited author can reserve the 500 MOBYLAH earned on Tag Compare for a wallet and gas check. The hold expires automatically. |
 | [1.65 · First payout check](docs/releases/1.65-preview.md) | Private pilot | The server verifies one reservation against the token contract and two network providers. An unsigned draft stays private. |
 | [1.66 · Payout wallet funding](docs/releases/1.66-preview.md) | Private pilot | The server compares balances across seven blocks and repeats the 500 MOBYLAH simulation with an explicit gas limit and price. |
+| [1.67 · One-time withdrawal](docs/releases/1.67-preview.md) | Private pilot | The invited author can sign one real withdrawal of 500 MOBYLAH. Public requests still require manual approval. |

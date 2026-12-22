@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { describe, readStatus, checkOnly, rehearsal, preparation, firstPayout, fundingCheck } from '../examples/payout-status/run.mjs'
+import { oneTimeWithdrawal, describe, readStatus, checkOnly, rehearsal, preparation, firstPayout, fundingCheck } from '../examples/payout-status/run.mjs'
 
 const manual = {
   status: 'ready', withdrawals: true, externalPayouts: true,
@@ -105,4 +105,15 @@ test('funding mode is only a capability, independent of individual balances and 
     assert.equal(fundingCheck({ ...data, ...change }), 'unknown')
   }
   assert.equal(fundingCheck(null), 'unknown')
+})
+
+test('one private authorization does not enable public automation or establish payment', () => {
+  const one = { ...manual, version: '1.67', privateWithdrawal: 'one_signed_request', min: 500, confirmations: 7 }
+  assert.equal(describe(one), 'manual')
+  assert.equal(oneTimeWithdrawal(one), 'one private instruction')
+  for (const change of [{ min: 0 }, { automaticPayouts: true }, { privateWithdrawal: true },
+    { version: '1.66' }, { confirmations: 1 }, { status: 'paused' }, { earningsOnly: false }]) {
+    assert.equal(oneTimeWithdrawal({ ...one, ...change }), 'unknown')
+  }
+  assert.equal(oneTimeWithdrawal(null), 'unknown')
 })

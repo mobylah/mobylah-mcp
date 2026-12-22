@@ -44,6 +44,12 @@ export function fundingCheck(data) {
   return 'balance check only'
 }
 
+export function oneTimeWithdrawal(data) {
+  return describe(data) === 'manual' && data?.privateWithdrawal === 'one_signed_request' &&
+    data.version === '1.67' && data.min === 500 && data.confirmations === 7
+    ? 'one private instruction' : 'unknown'
+}
+
 async function snapshot(request = fetch) {
   const res = await request(url, {
     method: 'GET', redirect: 'error', credentials: 'omit', cache: 'no-store',
@@ -65,16 +71,19 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const data = args.length ? await snapshot() : {
     status: 'ready', withdrawals: true, externalPayouts: true, earningsOnly: true,
     automaticChecks: true, manualApproval: true, automaticPayouts: false,
+    version: '1.67', privateWithdrawal: 'one_signed_request', min: 500,
     fundingCheck: 'balance_check_only', confirmations: 7, firstPayout: 'check_only', preparationOnly: true, signatureCheck: true, payoutPilot: { mode: 'check_only', amount: 500, transfersEnabled: false, walletVerified: true }
   }
   const mode = describe(data)
   console.log(args.length ? 'Public service' : 'Offline example')
   console.log({
-    manual: 'Mobylah checks earnings automatically. A reviewer must sign the transfer.',
+    manual: 'Mobylah checks earnings automatically. A reviewer signs public payouts.',
     automatic: 'The service reports automatic payouts for eligible requests.',
     unavailable: 'Cannot confirm an active payout method. Check Task balance.'
   }[mode])
-  if (fundingCheck(data) === 'balance check only') {
+  if (oneTimeWithdrawal(data) === 'one private instruction') {
+    console.log('Private pilot · One invited author can sign a separate withdrawal for 500 MOBYLAH. Payment status is private.')
+  } else if (fundingCheck(data) === 'balance check only') {
     console.log('Private pilot · Seven-block balance check and repeat simulation for 500 MOBYLAH. Transfers disabled.')
   } else if (firstPayout(data) === 'check only') {
     console.log('Private pilot · The 500 MOBYLAH draft cannot sign or send a transfer.')

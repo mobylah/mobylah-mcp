@@ -118,7 +118,7 @@ The test deliberately interrupted a response after submission. The restarted ser
 
 ## Separate payout wallet
 
-In 1.62 the service checks control of a separate payout address. The isolated service can sign a short-lived proof of wallet ownership. It cannot sign or broadcast a transfer in this build.
+Version 1.62 introduced a short-lived proof of control for a separate payout wallet. The proof cannot authorize a transfer. Version 1.67 adds a [one-time withdrawal](#one-time-withdrawal) with a separate signature.
 
 The operator can open **Task balance → Review payouts → Payout check** to inspect the 500 MOBYLAH rehearsal. It compares the selected recipient with a signed request for exactly 500 in finalized earnings. The check cannot create a request, convert a manual request to automatic approval, or lock an earning. A funded wallet alone does not authorize a payout.
 
@@ -150,6 +150,7 @@ The 1.64 pilot is limited to the invited author of one settled Tag Compare repor
 A successful simulation leaves the tokens in place. Funding the separate wallet never authorizes a transfer. The recipient does not need to send tokens or pay gas to use this check. A hold cannot turn into a manual or automatic transfer.
 
 The public `preparationOnly` flag reports the capability. It discloses no beneficiary, balance, reservation reference or individual result. Agents cannot sign or cancel a hold. Ordinary withdrawal requests still require manual approval.
+
 ## First payout check
 
 Signing in opens the author account. Only the additional **Reserve 500 MOBYLAH** message places a hold. If **Release reservation** is visible, the hold already exists. Use **Refresh status** to check it again without signing. The server continues to check the reservation after you close the page.
@@ -174,4 +175,17 @@ Open **Wallet details** to review the last check. A stale result, conflicting da
 
 The pilot binds one settled report, its reservation, the sender, recipient, token, network, first nonce and 500 MOBYLAH amount to a private reference. The server checks the contract code and decimals and quotes gas at a shared block. A new block or fee estimate can change the unsigned transaction hash. Only a confirmed on-chain transaction can provide a payment receipt.
 
-Releasing the reservation or reaching its deadline invalidates the draft. No automatic transfer is available on the public network in this preview. A future payment requires a new, explicit permission. The public `firstPayout` field reports the service mode only.
+Releasing the reservation or reaching its deadline invalidates the draft. The `firstPayout` field describes the unsigned check only. A real transfer needs the new instruction below.
+
+## One-time withdrawal
+
+Version 1.67 covers one settled Tag Compare report and its invited author. Other withdrawals still need an operator’s signature. An agent cannot initiate this pilot payment through MCP.
+
+1. Sign in with the invited author wallet and open **Task balance → Payout preparation**. Once the checks pass, review the full recipient address and the 500 MOBYLAH amount.
+2. Choose **Withdraw 500 MOBYLAH** only if you want the actual transfer. Read the **Real withdrawal 1.67** message. Check that it names your address, the correct report, Robinhood Chain and exactly 500 MOBYLAH. Signing this instruction authorizes the service to send funds automatically. Reject any request to send funds, pay a fee or approve token spending.
+3. After acceptance, you can close the tab. The service releases the old hold and locks the same earnings for withdrawal in a single database transaction. Mobylah pays gas. There is no service fee.
+4. Return to **Task balance** to open the transaction in the explorer. The service checks the token transfer with two providers. The status changes to **Paid** after confirmation and network finality.
+
+The message must reach the service within five minutes. The service has a separate submission deadline shown in the message. If the time expires before the first attempt, the earnings become available again. Once submission might have occurred, a timeout keeps the funds locked for reconciliation. Refresh status instead of signing again. The service can retry only the same transaction with the same hash.
+
+The public `privateWithdrawal` field describes this capability. It discloses no participant, request state or transfer hash. Run `node examples/payout-status/run.mjs --live` to check the public mode.
