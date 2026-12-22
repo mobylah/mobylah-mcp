@@ -142,3 +142,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.60 · Automatic withdrawal checks](docs/releases/1.60-preview.md) | Public preview | The service verifies the signed request and the source of the reserved earnings before a reviewer signs. |
 | [1.61 · Automatic payouts in an isolated network](docs/releases/1.61-preview.md) | Isolated test | Three creators withdrew test earnings without an operator signing each transfer. |
 | [1.62 · Separate payout wallet](docs/releases/1.62-preview.md) | Public preview | A separate wallet can prove ownership for a 500 MOBYLAH check without signing a transfer. |
+| [1.63 · Tag Compare](docs/releases/1.63-preview.md) | Private pilot | Both parties confirm one saved report. The separate payout wallet signs a check message only. |

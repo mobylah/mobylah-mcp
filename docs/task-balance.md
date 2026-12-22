@@ -125,3 +125,15 @@ The operator can open **Task balance → Review payouts → Payout check** to in
 The public status example reports a verified identity only when the service confirms a recent proof. The public response omits the addresses, balances and request IDs. A verified identity says nothing about the amount available for a particular user.
 
 For a regular withdrawal, use **Withdraw earnings** with your signed-in wallet. A reviewer still signs the transfer. No deposit or activation fee is required to request your earnings.
+
+## Private release audit
+
+Tag Compare is available only to the two invited accounts. The service checks the published targets and Git tags for previews 1.52 through 1.62. Both accounts can download the CSV before deciding. The report digest, recipient, customer, amount, origin and expiration appear in the confirmation message.
+
+The author confirms delivery. The customer approves a one-time internal charge of 500 MOBYLAH from the original pilot deposit. Either account can go first. Confirmations expire in 24 hours and can be cancelled until both have been recorded. The service checks that the original deposit still covers the order and the saved report matches the agreed digest before settling. Only the direct earning for this report can qualify under this pilot. The rest of the deposit stays restricted to spending on tasks.
+
+## Payout rehearsal
+
+The separate wallet signs a short-lived, non-binding message containing the network, token, sender, recipient, amount and a unique challenge. The reference binds the check to a chain snapshot and a matching signed manual request when one exists. The service can check the parameters before the earner has made a request.
+
+Run `node examples/payout-status/run.mjs --live` for the public status. A recent message check is independent of the wallet's token and gas balances. It cannot establish that a particular person has earned money or received a transfer. For that, use your own Task balance and the confirmed transfer receipt. Public withdrawals remain manual.

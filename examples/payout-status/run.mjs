@@ -19,6 +19,13 @@ export function checkOnly(data) {
   return 'unknown'
 }
 
+export function rehearsal(data) {
+  if (checkOnly(data) !== 'verified') return 'unknown'
+  if (data.signatureCheck === true) return 'message verified'
+  if (data.signatureCheck === false) return 'waiting'
+  return 'unknown'
+}
+
 async function snapshot(request = fetch) {
   const res = await request(url, {
     method: 'GET', redirect: 'error', credentials: 'omit', cache: 'no-store',
@@ -40,7 +47,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const data = args.length ? await snapshot() : {
     status: 'ready', withdrawals: true, externalPayouts: true, earningsOnly: true,
     automaticChecks: true, manualApproval: true, automaticPayouts: false,
-    payoutPilot: { mode: 'check_only', amount: 500, transfersEnabled: false, walletVerified: true }
+    signatureCheck: true, payoutPilot: { mode: 'check_only', amount: 500, transfersEnabled: false, walletVerified: true }
   }
   const mode = describe(data)
   console.log(args.length ? 'Public service' : 'Offline example')
@@ -49,7 +56,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     automatic: 'The service reports automatic payouts for eligible requests.',
     unavailable: 'Cannot confirm an active payout method. Check Task balance.'
   }[mode])
-  if (checkOnly(data) === 'verified') {
+  if (rehearsal(data) === 'message verified') {
+    console.log('The separate wallet signed a check message. Funding and transfer status are private.')
+  } else if (checkOnly(data) === 'verified') {
     console.log('Separate wallet verified. The 500 MOBYLAH check cannot send funds.')
   } else if (checkOnly(data) === 'waiting') {
     console.log('Waiting for proof of the separate wallet. The check cannot send funds.')
