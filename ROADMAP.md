@@ -119,3 +119,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.37 · Task funding](docs/releases/1.37-preview.md) | Test balances | A requester can cover work from a phone balance. The app and readers receive separate accounting entries for an accepted result. |
 | [1.38 · Funding sources](docs/releases/1.38-preview.md) | Test balances | Starter funds and covered earnings now keep their origin when a task is settled. |
 | [1.39 · Deposit matching](docs/releases/1.39-preview.md) | Historical replay | The deposit checker can distinguish a direct token transfer from an unrelated token event. |
+| [1.40 · Transfer monitoring](docs/releases/1.40-preview.md) | Read-only preview | The server follows new token events without a browser or an attached MCP client. |
