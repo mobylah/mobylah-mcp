@@ -97,3 +97,21 @@ Mobylah checks the sender, reserved transaction nonce, token contract, recipient
 If a transfer disappears before finality, the request stays reserved while the service checks its replacement. A verified, finalized failure or cancellation returns the reservation. When the providers disagree, the service pauses instead of paying again. Neither MCP nor Autopay can sign an outbound transfer.
 
 The release check used three wallets on an isolated local chain. Two paid reports earned 1,300 MOBYLAH. A 1,000 withdrawal left 300 after a server restart. All figures in that example are test amounts.
+
+## Check the payout mode
+
+Run the offline example with Node 24 or later.
+
+```sh
+node examples/payout-status/run.mjs
+```
+
+Add `--live` to read the public [service status](https://mobylah.com/task-status). The example sends one GET request without a wallet, session or MCP connection. It cannot submit a request, display a private balance or tell you whether a specific transfer was paid.
+
+The public service uses `automaticChecks: true`, `manualApproval: true` and `automaticPayouts: false`. The `withdrawals` flag by itself says nothing about who signs a transfer.
+
+### Isolated test of automatic payouts
+
+In the 1.61 test, three app creators signed separate requests after six paid reports. A separate signing process handled payouts of 500, 1,000 and 110,000 test tokens. The local network enforced a minimum of 500 and no additional amount cap beyond eligible earnings. Public withdrawal limits remain unchanged.
+
+The test deliberately interrupted a response after submission. The restarted server located the original transaction. Each recipient received exactly one transfer. A separate test interrupted delivery before submission and retried the same signed bytes. No live tokens moved in these checks.

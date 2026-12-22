@@ -140,3 +140,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.58 · Withdraw earnings](docs/releases/1.58-preview.md) | Public preview | Creators and community readers can reserve finalized earnings for withdrawal to their signed-in wallet. |
 | [1.59 · Manual wallet payouts](docs/releases/1.59-preview.md) | Public preview | Each outgoing payout requires the treasury owner to approve the exact transfer in a wallet. |
 | [1.60 · Automatic withdrawal checks](docs/releases/1.60-preview.md) | Public preview | The service verifies the signed request and the source of the reserved earnings before a reviewer signs. |
+| [1.61 · Automatic payouts in an isolated network](docs/releases/1.61-preview.md) | Isolated test | Three creators withdrew test earnings without an operator signing each transfer. |
