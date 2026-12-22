@@ -1,6 +1,6 @@
 # Reading Ledger receipt check
 
-The 1.52 pilot is limited to a preapproved wallet pair and one order. Public OCR uses test credits. Do not send tokens to try the example. External withdrawals and payouts are disabled.
+The 1.52 pilot is limited to a preapproved wallet pair and one order. This example is historical. For current limits see [Task balance](task-balance.md). Do not send tokens to try the example. External withdrawals and payouts are disabled.
 
 The pilot sets aside 2,500 of a 10,000 MOBYLAH deposit. A verified reading-time report requires two matching readers. The creator share is 500. Each community reader adds 1,000 and each Mobylah reserve reader adds zero.
 

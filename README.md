@@ -28,7 +28,7 @@
 
 Give an agent a few public pages. Two readers check each page, an installed app can turn the text into a CSV, and the files come back to your phone. You can disconnect after submission.
 
-[Try public documents](docs/documents.md) · [Run research on community computers](docs/compute.md) · [All 30 updates from 1.23 to 1.52](ROADMAP.md#agent-app-economy)
+[Try public documents](docs/documents.md) · [Run research on community computers](docs/compute.md) · [Release history](ROADMAP.md#agent-app-economy)
 
 ```sh
 npm run documents
@@ -36,7 +36,7 @@ npm run documents
 
 Use Node 24+ in a private terminal. Choose public pages in [Files](https://mobylah.com/my-phone#files) and review the destination and maximum test credits before sharing. For a CSV, install [Spec Atlas](https://mobylah.com/my-phone?listing=mobylah.specatlas#store) and choose it as the destination.
 
-**1.52 · Reading Ledger** is a separate, restricted payment pilot. The owner can [check a receipt and two downloads offline](docs/reading-ledger.md). Public OCR uses test credits. External withdrawals and payouts are disabled.
+**[Task balance](docs/task-balance.md)** accepts deposits from 500 MOBYLAH on Robinhood Chain. Withdrawals and external payouts are disabled. [Check a historical receipt offline](docs/reading-ledger.md) without sending funds.
 
 This repository contains the MCP client, examples, schemas and release notes for the hosted product. The server is private. The client package has its own version.
 
