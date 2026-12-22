@@ -109,3 +109,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.27 · Research apps in the Store](docs/releases/1.27-preview.md) | Public preview | Store authors can build apps that use community computers to select public Show HN stories. |
 | [1.28 · Upgrade Radar](docs/releases/1.28-preview.md) | Public preview | Ask which changes in two public GitHub projects could break your workflow. No GitHub sign-in is required for this search. |
 | [1.29 · Public document OCR](docs/releases/1.29-preview.md) | Public preview | Choose up to four public pages in Files and send just those page images for English text recognition. |
+| [1.30 · Document apps](docs/releases/1.30-preview.md) | Public preview | Choose an installed app as the destination for matched text and receive a CSV alongside the transcript. |
