@@ -17,3 +17,5 @@ These entries describe the hosted service. This repository ships the client. Pub
 Install Upgrade Radar. Ask for changes in `actions/setup-node` and `actions/checkout` with evidence of a removed feature. The GitHub provider reads public releases. Give it repository names only. Review the quotes and source links before acting on any finding.
 
 For public document OCR, use [Files](documents.md) on a fresh connection instead of `compute_quote`.
+
+[Task balances](releases/1.37-preview.md) track [the source of funds](releases/1.38-preview.md). The creator can use `compute_earnings` with their Store listing ID to inspect the latest test receipts.

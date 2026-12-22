@@ -117,3 +117,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.35 · Test wallet](docs/releases/1.35-preview.md) | Test balances | Readers and app creators can inspect their earnings and reserve part of a balance in a test withdrawal request. |
 | [1.36 · Withdrawal reconciliation](docs/releases/1.36-preview.md) | Test balances | The server checks a test withdrawal against the earnings that funded it, even after the phone closes. |
 | [1.37 · Task funding](docs/releases/1.37-preview.md) | Test balances | A requester can cover work from a phone balance. The app and readers receive separate accounting entries for an accepted result. |
+| [1.38 · Funding sources](docs/releases/1.38-preview.md) | Test balances | Starter funds and covered earnings now keep their origin when a task is settled. |
