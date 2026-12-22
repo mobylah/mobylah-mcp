@@ -121,3 +121,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.39 · Deposit matching](docs/releases/1.39-preview.md) | Historical replay | The deposit checker can distinguish a direct token transfer from an unrelated token event. |
 | [1.40 · Transfer monitoring](docs/releases/1.40-preview.md) | Read-only preview | The server follows new token events without a browser or an attached MCP client. |
 | [1.41 · Reserve reconciliation](docs/releases/1.41-preview.md) | Closed test | The service compares the token balance at the receiving account with the amount owed on the internal ledger. |
+| [1.42 · Receiving wallet proof](docs/releases/1.42-preview.md) | Closed test | The operator can prove control of the designated receiving account by signing a message. |
