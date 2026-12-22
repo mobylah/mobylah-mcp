@@ -26,6 +26,12 @@ export function rehearsal(data) {
   return 'unknown'
 }
 
+// Service capability only. Never infer that a particular person has a hold.
+export function preparation(data) {
+  if (data?.preparationOnly !== true || checkOnly(data) === 'unknown') return 'unknown'
+  return 'hold only'
+}
+
 async function snapshot(request = fetch) {
   const res = await request(url, {
     method: 'GET', redirect: 'error', credentials: 'omit', cache: 'no-store',
@@ -47,7 +53,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const data = args.length ? await snapshot() : {
     status: 'ready', withdrawals: true, externalPayouts: true, earningsOnly: true,
     automaticChecks: true, manualApproval: true, automaticPayouts: false,
-    signatureCheck: true, payoutPilot: { mode: 'check_only', amount: 500, transfersEnabled: false, walletVerified: true }
+    preparationOnly: true, signatureCheck: true, payoutPilot: { mode: 'check_only', amount: 500, transfersEnabled: false, walletVerified: true }
   }
   const mode = describe(data)
   console.log(args.length ? 'Public service' : 'Offline example')
@@ -56,6 +62,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     automatic: 'The service reports automatic payouts for eligible requests.',
     unavailable: 'Cannot confirm an active payout method. Check Task balance.'
   }[mode])
+  if (preparation(data) === 'hold only') {
+    console.log('Private pilot · A 500 MOBYLAH hold cannot trigger a transfer.')
+  }
   if (rehearsal(data) === 'message verified') {
     console.log('The separate wallet signed a check message. Funding and transfer status are private.')
   } else if (checkOnly(data) === 'verified') {

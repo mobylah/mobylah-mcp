@@ -134,6 +134,19 @@ The author confirms delivery. The customer approves a one-time internal charge o
 
 ## Payout rehearsal
 
-The separate wallet signs a short-lived, non-binding message containing the network, token, sender, recipient, amount and a unique challenge. The reference binds the check to a chain snapshot and a matching signed manual request when one exists. The service can check the parameters before the earner has made a request.
+The separate wallet signs a short-lived, non-binding message containing the network, token, sender, recipient, amount and a unique challenge. The reference binds the check to a chain snapshot and a matching manual request or a signed preparation hold when one exists. The service can check the parameters before the earner has made a request.
 
 Run `node examples/payout-status/run.mjs --live` for the public status. A recent message check is independent of the wallet's token and gas balances. It cannot establish that a particular person has earned money or received a transfer. For that, use your own Task balance and the confirmed transfer receipt. Public withdrawals remain manual.
+
+## Prepare a payout
+
+The 1.64 pilot is limited to the invited author of one settled Tag Compare report. The customer’s signature on the order confirms internal payment for that report. Preparing a payout requires a separate message from the author.
+
+1. Sign in with the author wallet. Open **Task balance → Payout preparation**. If you see the customer account, sign out under **My phone** and reconnect with the author wallet.
+2. Check the recipient, network and order in **Wallet details**. Choose **Reserve 500 MOBYLAH**. The message states the amount, wallets, order, reference and deadlines. Reject any transaction or token approval prompt.
+3. The service holds those earnings for up to 24 hours. During the hold the same earnings cannot pay for a task or enter the withdrawal queue. Choose **Release reservation** to restore them sooner.
+4. The server checks the separate wallet in the background. Choose **Refresh status** to see the latest result. When both network providers agree on funds and gas, the service checks an exact 500 MOBYLAH transfer using read-only calls. The wallet proof must match the current reservation.
+
+A successful simulation leaves the tokens in place. Funding the separate wallet never authorizes a transfer. The recipient does not need to send tokens or pay gas to use this check. A hold cannot turn into a manual or automatic transfer.
+
+The public `preparationOnly` flag reports the capability. It discloses no beneficiary, balance, reservation reference or individual result. Agents cannot sign or cancel a hold. Ordinary withdrawal requests still require manual approval.

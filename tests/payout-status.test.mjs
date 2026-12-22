@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { describe, readStatus, checkOnly, rehearsal } from '../examples/payout-status/run.mjs'
+import { describe, readStatus, checkOnly, rehearsal, preparation } from '../examples/payout-status/run.mjs'
 
 const manual = {
   status: 'ready', withdrawals: true, externalPayouts: true,
@@ -62,5 +62,20 @@ test('a check message alone never proves payment or changes manual approval', ()
   assert.equal(rehearsal({ ...ready, status: 'paused' }), 'unknown')
   for (const change of [{ amount: 501 }, { transfersEnabled: true }, { walletVerified: false }]) {
     assert.equal(rehearsal({ ...ready, payoutPilot: { ...data.payoutPilot, ...change } }), 'unknown')
+  }
+})
+test('preparation is a capability only and fails closed for conflicting status', () => {
+  const pilot = { mode: 'check_only', amount: 500, walletVerified: true, transfersEnabled: false }
+  const data = { ...manual, preparationOnly: true, payoutPilot: pilot }
+  assert.equal(preparation(data), 'hold only')
+  assert.equal(preparation({ ...data, signatureCheck: true }), 'hold only')
+  assert.equal(preparation({ ...data, payoutPilot: { ...pilot, walletVerified: false } }), 'hold only')
+  for (const preparationOnly of [undefined, false, 1, 'true']) {
+    assert.equal(preparation({ ...data, preparationOnly }), 'unknown')
+  }
+  for (const change of [{ status: 'paused' }, { automaticPayouts: true }, { earningsOnly: false },
+    { manualApproval: false }, { payoutPilot: { ...pilot, transfersEnabled: true } },
+    { payoutPilot: { ...pilot, amount: 499 } }, { payoutPilot: null }]) {
+    assert.equal(preparation({ ...data, ...change }), 'unknown')
   }
 })
