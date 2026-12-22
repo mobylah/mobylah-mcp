@@ -104,7 +104,7 @@ The first command uses offline data. The second makes a read-only request to [th
 
 ## Payout reserve
 
-An earnings withdrawal sends tokens to the wallet that signed the request. A refill moves tokens from the intake wallet to the dedicated payout wallet. These operations have separate permissions. Automatic withdrawals remain active when funds are available. Version 1.69 introduced monitoring. Version 1.70 adds a separately authorized, single-use pilot.
+An earnings withdrawal sends tokens to the wallet that signed the request. A refill moves tokens from the intake wallet to the dedicated payout wallet. These operations have separate permissions. Automatic withdrawals remain active when funds are available. Version 1.69 introduced monitoring. Version 1.70 introduced a single-use pilot. Version 1.71 links a refill to its withdrawal.
 
 The monitor compares both wallet balances at the same chain block. It totals active signed requests, subtracts available payout tokens, and checks whether the intake can cover the difference while preserving funds for other obligations. It adds no buffer. Pending manual requests and completed withdrawals do not trigger refills. The operator funds ETH for gas manually.
 
@@ -125,7 +125,7 @@ The operator deploys a contract, verifies its code and grants it an allowance of
 
 A new signed request must exceed the payout wallet balance before the pilot can use that permission. The service checks the signature, finalized earnings, other obligations and available gas. The contract rechecks the wallet balances and moves exactly the shortfall to a fixed destination. It can succeed once. Its remaining allowance cannot fund another refill. The operator may revoke any unused approval. If the current payout balance covers a request, the normal withdrawal path applies.
 
-For version 1.70, `refill.mode` is `single` and `refill.limit` is 500. Read `refill.stage` separately from `refill.status`.
+In versions 1.70 and 1.71, `refill.mode` is `single` and `refill.limit` is 500. Read `refill.stage` separately from `refill.status`.
 
 | Pilot stage | Meaning |
 | --- | --- |
@@ -136,6 +136,27 @@ For version 1.70, `refill.mode` is `single` and `refill.limit` is 500. Read `ref
 | `checking`, `paused`, `stopped`, `relay_gas`, `check_allowance` | Additional funding is unavailable. |
 
 The payout wallet's existing balance can still cover eligible requests independently of this pilot. The public status describes the service only. Check your own withdrawal on the phone.
+
+### Withdrawal receipts
+
+1. Open [Withdraw earnings](https://mobylah.com/my-phone?setup=balance&order=withdraw#computers) with the wallet that requested the payout.
+2. In **History**, expand **Withdrawal receipt** for a paid automatic request. The phone lists the 15 most recent requests.
+3. Check **Your payout** on the explorer or choose **Save receipt · JSON**. The file contains your wallet address and transaction details. Keep it private.
+
+A direct payout has one transaction. When a refill was needed, the receipt also shows **Reserve top-up**. For example, if the payout wallet holds 125 MOBYLAH and a signed request is for 500, the reserve moves 375 internally. The recipient gets 500 once. Only the payout counts against earnings. The service fee is zero.
+
+If the connection drops, reopen the same request. Mobylah looks up the original transaction and checks the token transfer and contract event against the request on two providers. A disagreement keeps the request pending. The refill needs seven confirmations before the payout can proceed. A receipt becomes available after the payout reaches finality.
+
+The [public status](https://mobylah.com/task-status) reports `refill.reconciliation` for the single-use pilot. This field cannot confirm your own payment.
+
+| State | Meaning |
+| --- | --- |
+| `idle` | No withdrawal has locked the pilot. |
+| `checking` | A request is waiting for a matching transfer and confirmations. |
+| `unused` | The payout wallet had enough funds before the signer issued a refill. |
+| `verified` | The refill matches the request. The payout is still pending. |
+| `complete` | The linked payout reached finality. |
+| `failed` | The refill succeeded but the payout failed. The earnings were returned. |
 
 ## Separate payout wallet
 

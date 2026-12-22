@@ -185,3 +185,26 @@ test('1.70 refuses to infer a larger, recurring or unknown authority', () => {
     assert.equal(refillStatus({ ...pilot170, refill: { ...pilot170.refill, ...change } }), 'unknown')
   }
 })
+
+const pilot171 = { ...pilot170, version: '1.71', refill: {
+  ...pilot170.refill, stage: 'armed', reconciliation: 'idle', transfersEnabled: true
+} }
+test('1.71 keeps withdrawal availability separate from the single refill record', () => {
+  assert.equal(describe(pilot171), 'automatic')
+  assert.equal(refillStatus(pilot171), 'covered')
+  assert.equal(describe({ ...pilot171, recipientConsent: false }), 'unavailable')
+  for (const [stage, reconciliation] of [
+    ['armed', 'checking'], ['armed', 'unused'], ['pending', 'checking'], ['spent', 'verified'],
+    ['spent', 'complete'], ['spent', 'failed'], ['paused', 'idle']
+  ]) {
+    const refill = { ...pilot171.refill, stage, reconciliation, transfersEnabled: false }
+    assert.equal(refillStatus({ ...pilot171, refill }), 'covered')
+    assert.equal(refillStatus({ ...pilot171, refill: { ...refill, transfersEnabled: true } }), 'unknown')
+  }
+})
+test('1.71 rejects missing, unknown or broader reserve authority', () => {
+  for (const change of [{ reconciliation: undefined }, { reconciliation: 'paid' }, { mode: 'recurring' },
+    { limit: 501 }, { gas: 'automatic' }, { stage: 'spent' }, { transfersEnabled: false }]) {
+    assert.equal(refillStatus({ ...pilot171, refill: { ...pilot171.refill, ...change } }), 'unknown')
+  }
+})

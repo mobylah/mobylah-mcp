@@ -46,7 +46,9 @@ Use Node 24+ in a private terminal. Choose public pages in [Files](https://mobyl
 
 **[Withdraw earnings](https://mobylah.com/my-phone?setup=balance&order=withdraw#computers)** · Store creators and community readers can receive finalized earnings on Robinhood Chain. Enter at least 500 whole MOBYLAH and sign once with the wallet that earned them. The service pays gas and finishes the transfer even if you close the phone. Open requests from before 1.68 stay under manual review.
 
-**[Payout reserve](docs/task-balance.md#payout-reserve)** · The 1.70 pilot can cover a shortfall once, up to 500 MOBYLAH, after the operator approves the contract. Withdrawing earnings requires no token allowance from you. You can [check the status](examples/payout-status/run.mjs) without connecting a wallet.
+**[Withdrawal receipts](docs/task-balance.md#withdrawal-receipts)** · Open [Withdraw earnings](https://mobylah.com/my-phone?setup=balance&order=withdraw#computers) with the earning wallet. Expand a paid automatic withdrawal in History to see the payout and save a JSON receipt. If Mobylah topped up its payout wallet for that request, the receipt shows both transactions and one amount received.
+
+**[Payout reserve](docs/task-balance.md#payout-reserve)** · The pilot can cover one shortfall of up to 500 MOBYLAH. Only the operator grants a token allowance. You can [check service status](examples/payout-status/run.mjs) without a wallet.
 
 **[Task balance](docs/task-balance.md)** · Deposits fund tasks only. You can give an agent a spending budget without giving it withdrawal access. [Check the payout mode](docs/task-balance.md#check-the-payout-mode) without a wallet or [track a signed request](docs/task-balance.md#track-a-payout) on your phone.
 
