@@ -119,6 +119,20 @@ The status example also reads `refill` from [the public endpoint](https://mobyla
 | `checking` | A current, consistent observation is pending. |
 | `paused` | Monitoring is paused or the underlying checks are unavailable. |
 
+### Reserve budget
+
+From 1.72 the service reports `refill.mode` as `budget`. The contract has a lifetime budget of 10,000 MOBYLAH. It covers at most 500 per signed request and sends only the missing amount to the designated payout wallet. A larger shortfall cannot be split across repeated calls for the same request. If the payout wallet already has enough, no refill is needed.
+
+Only the operator uses the reserve page. The operator must revoke the previous allowance before granting the new one. Ordinary users never need to grant a token allowance to withdraw earnings.
+
+- `revoke_previous` means the earlier permission is still present.
+- `awaiting_approval` and `approval_pending` mean the replacement permission is not yet active.
+- `armed` enables checks for an eligible shortfall. `pending` means a refill is being verified.
+- `refill.remaining` is the unspent lifetime budget as a decimal string. `refill.refills` counts confirmed refills. Both may be null during startup.
+- `spent`, `revoked` and `stopped` disable further refills. Reapproving the token cannot reset the contract budget.
+
+A remaining budget does not guarantee liquidity. Read the stage, coverage and payout status separately. Run `node examples/payout-status/run.mjs --live` for a read-only check.
+
 ### Single refill pilot
 
 The operator deploys a contract, verifies its code and grants it an allowance of exactly 500 MOBYLAH from the intake wallet. **People withdrawing earnings never need to approve a token allowance.** The existing withdrawal minimum of 500 applies to the user's request. The internal refill can be smaller.

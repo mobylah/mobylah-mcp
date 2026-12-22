@@ -48,7 +48,7 @@ Use Node 24+ in a private terminal. Choose public pages in [Files](https://mobyl
 
 **[Withdrawal receipts](docs/task-balance.md#withdrawal-receipts)** · Open [Withdraw earnings](https://mobylah.com/my-phone?setup=balance&order=withdraw#computers) with the earning wallet. Expand a paid automatic withdrawal in History to see the payout and save a JSON receipt. If Mobylah topped up its payout wallet for that request, the receipt shows both transactions and one amount received.
 
-**[Payout reserve](docs/task-balance.md#payout-reserve)** · The pilot can cover one shortfall of up to 500 MOBYLAH. Only the operator grants a token allowance. You can [check service status](examples/payout-status/run.mjs) without a wallet.
+**[Payout reserve](docs/task-balance.md#payout-reserve)** · After operator approval, the reserve covers up to 500 MOBYLAH per signed withdrawal shortfall and 10,000 over the contract’s lifetime. Only the operator grants a token allowance. You can [check service status](examples/payout-status/run.mjs) without a wallet.
 
 **[Task balance](docs/task-balance.md)** · Deposits fund tasks only. You can give an agent a spending budget without giving it withdrawal access. [Check the payout mode](docs/task-balance.md#check-the-payout-mode) without a wallet or [track a signed request](docs/task-balance.md#track-a-payout) on your phone.
 

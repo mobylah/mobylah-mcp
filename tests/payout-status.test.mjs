@@ -208,3 +208,20 @@ test('1.71 rejects missing, unknown or broader reserve authority', () => {
     assert.equal(refillStatus({ ...pilot171, refill: { ...pilot171.refill, ...change } }), 'unknown')
   }
 })
+
+const reserve172 = { ...pilot171, version: '1.72', refill: {
+  ...pilot171.refill, mode: 'budget', budget: 10000, remaining: '10000', refills: 0,
+  stage: 'revoke_previous', transfersEnabled: false
+} }
+test('1.72 keeps existing payouts available during migration and validates exact reserve amounts', () => {
+  assert.equal(describe(reserve172), 'automatic')
+  const read = changes => refillStatus({ ...reserve172, refill: { ...reserve172.refill, ...changes } })
+  assert.equal(read({}), 'covered')
+  assert.equal(read({ stage: 'armed', refills: 1, remaining: '9999.999999999999999999', transfersEnabled: true }), 'covered')
+  assert.equal(read({ stage: 'spent', refills: 20, remaining: '0' }), 'covered')
+  for (const change of [{ limit: 501 }, { budget: 10001 }, { transfersEnabled: true }, { refills: 1 },
+    { remaining: '10000.000000000000000001' }, { remaining: '9999.90' }, { remaining: 'NaN' },
+    { stage: 'armed' }, { stage: 'spent' }, { gas: 'automatic' }, { stage: 'operator' }]) {
+    assert.equal(read(change), 'unknown')
+  }
+})
