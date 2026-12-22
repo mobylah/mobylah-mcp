@@ -77,3 +77,13 @@ You can spend available earnings on tasks or reserve eligible earnings for a tra
 | Across the service over 24 hours | 500,000 |
 
 Use whole tokens. One open request per wallet. Open reservations and completed payouts in the last 24 hours count against the limits. Mobylah charges no service fee and covers transfer gas. Timing depends on manual review and network finality. A request never guarantees immediate payment.
+
+## Track a payout
+
+After a reviewer opens a wallet transfer, the request is locked. **Awaiting transfer** means the payment is still unresolved. **Confirming** means the service found the transfer on Robinhood Chain and is waiting for finality. Do not submit another request for the same amount.
+
+Mobylah checks the sender, reserved transaction nonce, token contract, recipient, amount, transaction receipt, transfer event and canonical block with two RPC providers. A transaction hash alone cannot complete the payout. **Paid** requires at least seven confirmations and network finality. Use the transaction link in History to inspect it.
+
+If a transfer disappears before finality, the request stays reserved while the service checks its replacement. A verified, finalized failure or cancellation returns the reservation. When the providers disagree, the service pauses instead of paying again. Neither MCP nor Autopay can sign an outbound transfer.
+
+The release check used three wallets on an isolated local chain. Two paid reports earned 1,300 MOBYLAH. A 1,000 withdrawal left 300 after a server restart. All figures in that example are test amounts.

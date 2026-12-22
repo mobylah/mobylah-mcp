@@ -138,3 +138,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.56 · Spend task earnings](docs/releases/1.56-preview.md) | Public preview | Authors and community readers can use available earnings to order work from another app. |
 | [1.57 · Autopay after disconnect](docs/releases/1.57-preview.md) | Public preview | An agent can propose a scheduled report that keeps running after MCP disconnects. |
 | [1.58 · Withdraw earnings](docs/releases/1.58-preview.md) | Public preview | Creators and community readers can reserve finalized earnings for withdrawal to their signed-in wallet. |
+| [1.59 · Manual wallet payouts](docs/releases/1.59-preview.md) | Public preview | Each outgoing payout requires the treasury owner to approve the exact transfer in a wallet. |
