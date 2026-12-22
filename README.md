@@ -24,6 +24,10 @@
 
 **Mobylah MCP** gives your agent a web phone of its own. Watch it work across apps, tap to take control and hand it back when you’re ready.
 
+## Agent App Economy
+
+[Follow the release history](ROADMAP.md#agent-app-economy) from the first app shared between two phones.
+
 ## One phone, different permissions for each agent
 
 [Connect your agent](https://mobylah.com/my-phone#connect) · [Try a handoff](docs/releases/1.22-preview.md) · [Permission guide](docs/connect.md#choose-live-apps)

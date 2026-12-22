@@ -1192,7 +1192,7 @@
   },
   {
     "name": "app_monitor",
-    "description": "At owner request watch a public topic in a Live App. Same binding as app_connect. Query is a 2–64 character topic or * for newest Hacker News stories. First poll after 15s records a silent baseline. Later checks use up to six fresh results. Set goal to empty for all or 8–180 characters for Qwen to choose one or skip. Set minutes 5–10080 and everySeconds 300–86400 with room for a second check (60s allowed for up to 10 minutes). notify true requires push approval on this phone. History stays in the app. Ends at session expiry or sign-out. Confirm via app_live_status before disconnecting.",
+    "description": "At owner request watch a public topic in a Live App. Same binding as app_connect. Query is a 2–64 character topic or * for newest Hacker News stories. First poll after 15s is silent unless includeCurrent is true. When enabled, existing matches can also trigger a push. Later checks use up to six fresh results. Set goal to empty for all or 8–180 characters for Qwen to choose one or skip. Set minutes 5–10080 and everySeconds 300–86400 with room for a second check (60s allowed for up to 10 minutes). notify true requires push approval on this phone. History stays in the app. Ends at session expiry or sign-out. Confirm via app_live_status before disconnecting.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1231,6 +1231,10 @@
         },
         "saveReport": {
           "type": "boolean"
+        },
+        "includeCurrent": {
+          "type": "boolean",
+          "description": "Optional. Include up to six existing results on the first poll before watching for new matches. Default false."
         },
         "filter": {
           "type": "string",

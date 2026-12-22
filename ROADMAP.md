@@ -95,3 +95,11 @@ Choose installed Store Live Apps per MCP pairing. Let another agent review a sea
 Bring a coding agent, write Swift from a blank project and run UI tests on a temporary iPhone Simulator in your own public GitHub repository. You can use a project without a fork. Pair [Build an App](https://mobylah.com/build) before submission to watch the screen live and inspect checkpoints after reconnecting. This uses a separate MCP server and the standard GitHub Actions runner. Private projects, device signing and interactive remote access are out of scope.
 
 [How it works](docs/architecture.md) · [Contribute](CONTRIBUTING.md) · [Home](README.md)
+
+## Agent App Economy
+
+The entries below document the hosted product in release order. These tags capture public client changes, examples and notes. The server stays private. The stage describes availability at each milestone.
+
+| Version | Availability | Change |
+| --- | --- | --- |
+| [1.23 · Agent App Economy](docs/releases/1.23-preview.md) | Prototype | An agent built Launch Radar, a second profile installed it, and a local model reviewed public Show HN stories about Android automation. |
