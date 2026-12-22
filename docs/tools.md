@@ -180,3 +180,5 @@ For `2026-07-28` the client discovers the server, sends the version and capabili
 - The default client sends a session DELETE on `close()`. If cleanup fails, disconnect on the phone. The examples do not persist session IDs.
 
 [Client source](../src/client.mjs) · [Troubleshooting](connect.md) · [Home](../README.md)
+
+[Community computers](compute.md) · [Paired compute schemas](compute-tools.json)
