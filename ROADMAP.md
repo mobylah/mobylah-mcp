@@ -123,3 +123,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.41 · Reserve reconciliation](docs/releases/1.41-preview.md) | Closed test | The service compares the token balance at the receiving account with the amount owed on the internal ledger. |
 | [1.42 · Receiving wallet proof](docs/releases/1.42-preview.md) | Closed test | The operator can prove control of the designated receiving account by signing a message. |
 | [1.43 · Intake journal](docs/releases/1.43-preview.md) | Closed test | An ordered journal keeps observed transfers separate from decisions about whether to accept them. |
+| [1.44 · Deposit safeguards](docs/releases/1.44-preview.md) | Closed test | The operator can pause credits and inspect transfers that exceed the pilot limits. |
