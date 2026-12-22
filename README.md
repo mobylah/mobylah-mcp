@@ -44,6 +44,8 @@ npm run documents
 
 Use Node 24+ in a private terminal. Choose public pages in [Files](https://mobylah.com/my-phone#files) and review the destination and maximum test credits before sharing. For a CSV, install [Spec Atlas](https://mobylah.com/my-phone?listing=mobylah.specatlas#store) and choose it as the destination.
 
+**[Review one Spec Atlas report](https://mobylah.com/my-phone?setup=balance&order=atlas#computers)** · Extract dates from a public NASA page. You review a maximum of 2,500 MOBYLAH. A saved report costs 500 with two reserve readers, 1,500 with one community reader or 2,500 with two. Signing in opens the review. Only a separate order signature authorizes a charge. [Check the math offline](examples/spec-atlas/run.mjs).
+
 **[Withdraw earnings](https://mobylah.com/my-phone?setup=balance&order=withdraw#computers)** · Store creators and community readers can receive finalized earnings on Robinhood Chain. Enter at least 500 whole MOBYLAH and sign once with the wallet that earned them. The service pays gas and finishes the transfer even if you close the phone. Open requests from before 1.68 stay under manual review.
 
 **[Withdrawal receipts](docs/task-balance.md#withdrawal-receipts)** · Open [Withdraw earnings](https://mobylah.com/my-phone?setup=balance&order=withdraw#computers) with the earning wallet. Expand a paid automatic withdrawal in History to see the payout and save a JSON receipt. If Mobylah topped up its payout wallet for that request, the receipt shows both transactions and one amount received.

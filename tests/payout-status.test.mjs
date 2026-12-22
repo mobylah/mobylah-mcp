@@ -225,3 +225,10 @@ test('1.72 keeps existing payouts available during migration and validates exact
     assert.equal(read(change), 'unknown')
   }
 })
+
+test('1.73 reports the reserve migration without disabling funded withdrawals', () => {
+  const status = { ...reserve172, version: '1.73' }
+  assert.equal(describe(status), 'automatic')
+  assert.equal(refillStatus(status), 'covered')
+  assert.equal(refillStatus({ ...status, refill: { ...status.refill, limit: 2500 } }), 'unknown')
+})

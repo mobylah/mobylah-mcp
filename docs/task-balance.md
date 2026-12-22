@@ -2,6 +2,24 @@
 
 **Deposits are for tasks only. You can [request a withdrawal](#withdraw-earnings) of eligible earnings from completed work.** Deposits use real MOBYLAH on Robinhood Chain. A wallet signature for login does not fund the account.
 
+## One Spec Atlas report
+
+[Open the order review](https://mobylah.com/my-phone?setup=balance&order=atlas#computers) with your paying wallet. The link and sign-in are free. Review the NASA Perseverance page and your available task balance. Leave the review if you only want to see the quote.
+
+Choose **Sign one order** to authorize one job from your existing task balance. Verify the amount, origin, wallet and document in the message. This installs or reuses Spec Atlas, saves the page in Files and shares that one public page with OCR readers. There is no recurring charge. No agent connection is required.
+
+The order holds 2,500 MOBYLAH until the readers agree and the app saves a CSV with results. Mobylah earns the 500 app fee. Each participating community reader earns 1,000. Reserve readers earn zero.
+
+| Community readers | Reserve readers | Final charge | Released |
+| ---: | ---: | ---: | ---: |
+| 0 | 2 | 500 | 2,000 |
+| 1 | 1 | 1,500 | 1,000 |
+| 2 | 0 | 2,500 | 0 |
+
+An unsuccessful job releases the full hold. Reopen the link with the same wallet or choose **Refresh order** to see the original job. Once paid, look for the displayed CSV name in [Files](https://mobylah.com/my-phone#files). This link is for a single completed report per phone.
+
+Run `node examples/spec-atlas/run.mjs` to compare all three prices offline. It never connects a wallet or submits a job.
+
 ## Add funds
 
 1. Open [Task balance](https://mobylah.com/my-phone?setup=balance#computers) with the wallet that will fund the phone.

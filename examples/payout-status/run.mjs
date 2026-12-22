@@ -5,7 +5,7 @@ const url = 'https://mobylah.com/task-status'
 export function describe(data) {
   if (data?.status !== 'ready' || data.withdrawals !== true || data.externalPayouts !== true ||
       data.earningsOnly !== true || data.automaticChecks !== true) return 'unavailable'
-  if (['1.68', '1.69', '1.70', '1.71', '1.72'].includes(data.version)) {
+  if (['1.68', '1.69', '1.70', '1.71', '1.72', '1.73'].includes(data.version)) {
     if (data.recipientConsent !== true || data.withdrawalFunding !== 'ready' ||
         data.withdrawalMinimum !== 500 || data.withdrawalMaximum !== null ||
         data.manualApproval !== false || data.automaticPayouts !== true) return 'unavailable'
@@ -16,7 +16,7 @@ export function describe(data) {
   return 'unavailable'
 }
 
-const budgetVersions = ['1.72']
+const budgetVersions = ['1.72', '1.73']
 
 function hasBudget(data, r) {
   if (!budgetVersions.includes(data?.version) || r?.mode !== 'budget' ||
@@ -113,7 +113,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const data = args.length ? await snapshot() : {
     status: 'ready', withdrawals: true, externalPayouts: true, earningsOnly: true,
     automaticChecks: true, manualApproval: false, automaticPayouts: true,
-    version: '1.72', refill: { mode: 'budget', budget: 10000, remaining: '10000', refills: 0, stage: 'revoke_previous', reconciliation: 'idle', limit: 500, policy: 'requests', asset: 'MOBYLAH', gas: 'manual', transfersEnabled: false, status: 'covered' },
+    version: '1.73', refill: { mode: 'budget', budget: 10000, remaining: '10000', refills: 0, stage: 'revoke_previous', reconciliation: 'idle', limit: 500, policy: 'requests', asset: 'MOBYLAH', gas: 'manual', transfersEnabled: false, status: 'covered' },
     recipientConsent: true, withdrawalFunding: 'ready',
     withdrawalMinimum: 500, withdrawalMaximum: null
   }
@@ -121,7 +121,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   console.log(args.length ? 'Public service' : 'Offline example')
   console.log({
     manual: 'Mobylah checks earnings automatically. A reviewer signs public payouts.',
-    automatic: ['1.68', '1.69', '1.70', '1.71', '1.72'].includes(data.version)
+    automatic: ['1.68', '1.69', '1.70', '1.71', '1.72', '1.73'].includes(data.version)
       ? 'Automatic withdrawals from 500 MOBYLAH. The earning wallet signs each request. Mobylah pays gas.'
       : 'Automatic payouts for eligible requests.',
     unavailable: 'Cannot confirm an active payout method. Check Task balance.'

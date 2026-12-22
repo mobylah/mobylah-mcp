@@ -152,3 +152,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.70 · Single refill](docs/releases/1.70-preview.md) | Limited pilot | Check whether one reserve refill is authorized for a verified withdrawal shortfall. |
 | [1.71 · Withdrawal receipts](docs/releases/1.71-preview.md) | Public preview | Match a reserve refill to one signed withdrawal, recover after an interruption and save the payout receipt. |
 | [1.72 · Reserve budget](docs/releases/1.72-preview.md) | Operator setup | Check the remaining budget and whether the reserve can cover a signed withdrawal shortfall. |
+| [1.73 · Signed Spec Atlas order](docs/releases/1.73-preview.md) | Public preview | Approve one NASA report, see the final cost and find the CSV in Files. |
