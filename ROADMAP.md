@@ -128,3 +128,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.46 · Sender verification](docs/releases/1.46-preview.md) | Closed test | A second wallet can prove that it controls the sending side of a specific deposit plan. |
 | [1.47 · Deposit rehearsal](docs/releases/1.47-preview.md) | Simulation | The pilot can simulate the proposed deposit and the cost of a Reading Ledger report before any transfer. |
 | [1.48 · Automatic rehearsal](docs/releases/1.48-preview.md) | Simulation | A funded sender can trigger the rehearsal on the server after the owner has closed the phone. |
+| [1.49 · Funding progress](docs/releases/1.49-preview.md) | Simulation | The phone distinguishes a newly observed balance from a completed deposit rehearsal. |
