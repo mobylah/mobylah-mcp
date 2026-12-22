@@ -5,7 +5,7 @@ const url = 'https://mobylah.com/task-status'
 export function describe(data) {
   if (data?.status !== 'ready' || data.withdrawals !== true || data.externalPayouts !== true ||
       data.earningsOnly !== true || data.automaticChecks !== true) return 'unavailable'
-  if (['1.68', '1.69'].includes(data.version)) {
+  if (['1.68', '1.69', '1.70'].includes(data.version)) {
     if (data.recipientConsent !== true || data.withdrawalFunding !== 'ready' ||
         data.withdrawalMinimum !== 500 || data.withdrawalMaximum !== null ||
         data.manualApproval !== false || data.automaticPayouts !== true) return 'unavailable'
@@ -19,8 +19,12 @@ export function describe(data) {
 // A withdrawal and an internal refill are different operations.
 export function refillStatus(data) {
   const r = data?.refill
-  if (data?.version !== '1.69' || r?.mode !== 'observe' ||
-      r.transfersEnabled !== false || r.gas !== 'manual' ||
+  const observe = data?.version === '1.69' && r?.mode === 'observe' && r.transfersEnabled === false
+  const pilot = data?.version === '1.70' && r?.mode === 'single' && r.limit === 500 &&
+    ['awaiting_gas', 'deploying', 'awaiting_approval', 'approval_pending', 'check_allowance', 'relay_gas',
+      'armed', 'pending', 'spent', 'paused', 'stopped', 'checking'].includes(r.stage) &&
+    r.transfersEnabled === (r.stage === 'armed')
+  if ((!observe && !pilot) || r.gas !== 'manual' ||
       r.policy !== 'requests' || r.asset !== 'MOBYLAH') return 'unknown'
   if (data.status !== 'ready' || data.earningsOnly !== true || data.recipientConsent !== true) return 'unavailable'
   return ['covered', 'checking', 'paused', 'gas', 'shortfall', 'needed'].includes(r.status)
@@ -88,7 +92,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const data = args.length ? await snapshot() : {
     status: 'ready', withdrawals: true, externalPayouts: true, earningsOnly: true,
     automaticChecks: true, manualApproval: false, automaticPayouts: true,
-    version: '1.69', refill: { mode: 'observe', policy: 'requests', asset: 'MOBYLAH', gas: 'manual', transfersEnabled: false, status: 'covered' },
+    version: '1.70', refill: { mode: 'single', stage: 'awaiting_approval', limit: 500, policy: 'requests', asset: 'MOBYLAH', gas: 'manual', transfersEnabled: false, status: 'covered' },
     recipientConsent: true, withdrawalFunding: 'ready',
     withdrawalMinimum: 500, withdrawalMaximum: null
   }
@@ -96,14 +100,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   console.log(args.length ? 'Public service' : 'Offline example')
   console.log({
     manual: 'Mobylah checks earnings automatically. A reviewer signs public payouts.',
-    automatic: ['1.68', '1.69'].includes(data.version)
+    automatic: ['1.68', '1.69', '1.70'].includes(data.version)
       ? 'Automatic withdrawals from 500 MOBYLAH. The earning wallet signs each request. Mobylah pays gas.'
       : 'Automatic payouts for eligible requests.',
     unavailable: 'Cannot confirm an active payout method. Check Task balance.'
   }[mode])
   const funding = refillStatus(data)
   if (funding !== 'unknown' && funding !== 'unavailable') {
-    console.log('Payout reserve · ' + funding + '. Monitoring only. Automatic refills are off. ETH is funded manually.')
+    const note = data.version === '1.70'
+      ? 'One refill up to 500 MOBYLAH · ' + data.refill.stage.replaceAll('_', ' ') + '.'
+      : 'Monitoring only. Automatic refills are off.'
+    console.log('Payout reserve · ' + funding + '. ' + note + ' ETH is funded manually.')
   }
   if (oneTimeWithdrawal(data) === 'one private instruction') {
     console.log('Private pilot · One invited author can sign a separate withdrawal for 500 MOBYLAH. Payment status is private.')

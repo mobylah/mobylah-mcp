@@ -104,7 +104,7 @@ The first command uses offline data. The second makes a read-only request to [th
 
 ## Payout reserve
 
-An earnings withdrawal sends tokens to the wallet that signed the request. A refill moves tokens from the intake wallet to the dedicated payout wallet. These operations have separate permissions. Automatic withdrawals remain active when funds are available. The hosted 1.69 refill monitor has no transfer permission.
+An earnings withdrawal sends tokens to the wallet that signed the request. A refill moves tokens from the intake wallet to the dedicated payout wallet. These operations have separate permissions. Automatic withdrawals remain active when funds are available. Version 1.69 introduced monitoring. Version 1.70 adds a separately authorized, single-use pilot.
 
 The monitor compares both wallet balances at the same chain block. It totals active signed requests, subtracts available payout tokens, and checks whether the intake can cover the difference while preserving funds for other obligations. It adds no buffer. Pending manual requests and completed withdrawals do not trigger refills. The operator funds ETH for gas manually.
 
@@ -113,13 +113,29 @@ The status example also reads `refill` from [the public endpoint](https://mobyla
 | Status | Meaning |
 | --- | --- |
 | `covered` | The current signed queue has no token shortfall. This can include an empty queue. |
-| `needed` | A token shortfall was detected. The monitor cannot move funds. |
+| `needed` | A token shortfall was detected. Check the separate pilot stage. |
 | `shortfall` | A transfer would leave insufficient backing for other obligations. |
 | `gas` | Payout gas is insufficient. ETH top-ups are manual. |
 | `checking` | A current, consistent observation is pending. |
 | `paused` | Monitoring is paused or the underlying checks are unavailable. |
 
-The current withdrawal form still limits new requests to available payout funds. A shortfall can prevent a new request from being signed. The local rehearsal also tested admitting requests against a limited treasury allowance. This additional capacity is disabled on the public service.
+### Single refill pilot
+
+The operator deploys a contract, verifies its code and grants it an allowance of exactly 500 MOBYLAH from the intake wallet. **People withdrawing earnings never need to approve a token allowance.** The existing withdrawal minimum of 500 applies to the user's request. The internal refill can be smaller.
+
+A new signed request must exceed the payout wallet balance before the pilot can use that permission. The service checks the signature, finalized earnings, other obligations and available gas. The contract rechecks the wallet balances and moves exactly the shortfall to a fixed destination. It can succeed once. Its remaining allowance cannot fund another refill. The operator may revoke any unused approval. If the current payout balance covers a request, the normal withdrawal path applies.
+
+For version 1.70, `refill.mode` is `single` and `refill.limit` is 500. Read `refill.stage` separately from `refill.status`.
+
+| Pilot stage | Meaning |
+| --- | --- |
+| `awaiting_gas`, `deploying` | The operator needs to fund the executor or wait for deployment. |
+| `awaiting_approval`, `approval_pending` | The contract needs an operator approval or more confirmations. |
+| `armed` | A verified shortfall may use the permission. This does not indicate a transfer. |
+| `pending`, `spent` | The operator is reconciling the single attempt or the contract has been used. |
+| `checking`, `paused`, `stopped`, `relay_gas`, `check_allowance` | Additional funding is unavailable. |
+
+The payout wallet's existing balance can still cover eligible requests independently of this pilot. The public status describes the service only. Check your own withdrawal on the phone.
 
 ## Separate payout wallet
 

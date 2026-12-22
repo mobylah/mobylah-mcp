@@ -165,3 +165,23 @@ test('1.69 makes no claims about absent, inconsistent or future authorization', 
     assert.equal(refillStatus({ ...observed, refill: { ...observed.refill, [key]: undefined } }), 'unknown')
   }
 })
+
+const pilot170 = { ...observed, version: '1.70', refill: {
+  ...observed.refill, mode: 'single', limit: 500, stage: 'awaiting_gas'
+} }
+test('1.70 withdrawal availability is independent of the reserve permission', () => {
+  assert.equal(describe(pilot170), 'automatic')
+  assert.equal(refillStatus(pilot170), 'covered')
+  assert.equal(describe({ ...pilot170, recipientConsent: false }), 'unavailable')
+  for (const stage of ['awaiting_approval', 'pending', 'spent', 'checking', 'relay_gas', 'stopped', 'armed']) {
+    const refill = { ...pilot170.refill, stage, transfersEnabled: stage === 'armed' }
+    assert.equal(refillStatus({ ...pilot170, refill }), 'covered')
+    assert.equal(refillStatus({ ...pilot170, refill: { ...refill, transfersEnabled: !refill.transfersEnabled } }), 'unknown')
+  }
+})
+test('1.70 refuses to infer a larger, recurring or unknown authority', () => {
+  for (const change of [{ limit: 501 }, { limit: null }, { mode: 'recurring' }, { stage: 'done' },
+    { gas: 'auto' }, { policy: 'buffer' }, { asset: 'ETH' }]) {
+    assert.equal(refillStatus({ ...pilot170, refill: { ...pilot170.refill, ...change } }), 'unknown')
+  }
+})

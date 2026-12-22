@@ -149,3 +149,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.67 · One-time withdrawal](docs/releases/1.67-preview.md) | Private pilot | The invited author can sign one real withdrawal of 500 MOBYLAH. Public requests in this version required manual approval. |
 | [1.68 · Automatic earnings withdrawals](docs/releases/1.68-preview.md) | Public preview | Sign once to receive 500 MOBYLAH or more from finalized task earnings. The phone tracks the transfer after disconnect. |
 | [1.69 · Payout reserve](docs/releases/1.69-preview.md) | Monitoring | Measure the shortfall for signed withdrawals. Treasury transfers were tested on an isolated chain only. |
+| [1.70 · Single refill](docs/releases/1.70-preview.md) | Limited pilot | Check whether one reserve refill is authorized for a verified withdrawal shortfall. |
