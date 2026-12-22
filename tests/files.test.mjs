@@ -10,7 +10,7 @@ test('video reference stays in sync with the full public snapshot', () => {
   assert.equal(media.length, 5)
   assert.deepEqual(media, tools.filter(t => t.name.startsWith('media_')))
   const pair = tools.find(t => t.name === 'phone_pair').inputSchema
-  assert.deepEqual(pair.properties.scope.enum, ['video'])
+  assert.deepEqual(pair.properties.scope.enum, ['video', 'document'])
   assert.deepEqual(pair.required, [])
 })
 

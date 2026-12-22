@@ -30,6 +30,7 @@
     "live-apps": "node examples/live-apps/run.mjs",
     "verify:files": "node examples/files.mjs",
     "shortlist": "node examples/connected/run.mjs",
-    "verify:tools": "node examples/check-tools.mjs"
+    "verify:tools": "node examples/check-tools.mjs",
+    "documents": "node examples/documents/run.mjs"
   }
 }

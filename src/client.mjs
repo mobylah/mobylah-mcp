@@ -168,7 +168,7 @@ export class Mobylah {
   }
 
   async pair({ scope } = {}) {
-    if (scope !== undefined && scope !== 'video') throw new PhoneError('Unsupported pairing scope.')
+    if (scope !== undefined && scope !== 'video' && scope !== 'document') throw new PhoneError('Unsupported pairing scope.')
     const [{ text: offer }] = await this.#content('phone_pair', scope ? {scope} : {})
     const code = offer.match(/\b[A-F0-9]{5}-[A-F0-9]{5}\b/)?.[0]
     if (!code) throw new PhoneError('No new code. Check whether this phone is already paired.')

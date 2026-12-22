@@ -30,7 +30,7 @@ test('connect, enumerate, pair, read, close and forget session headers', async (
   assert.equal((await client.connect()).name, 'fixture')
   await assert.rejects(client.connect(), /already/)
   const list = await client.tools()
-  assert.equal(list.length, 41)
+  assert.equal(list.length, 44)
   for (const name of ['app_use', 'app_install_live', 'app_live_status', 'app_schedule', 'app_trigger', 'app_connect', 'app_worker', 'app_monitor', 'app_history', 'app_publish', 'app_scout', 'app_make', 'app_test', 'app_install', 'app_watch', 'app_watch_status', 'app_review_next', 'app_review_reply']) {
     assert.ok(list.some(t => t.name === name))
   }
@@ -125,6 +125,14 @@ test('Lens rejects a claimed photo with no image', async () => {
   const { client } = session((_, ok) => ok({ content: [{ type: 'text', text: '{"status":"received"}' }] }))
   await client.connect()
   await assert.rejects(client.call('lens_read'), /Invalid tool output/)
+  await client.close()
+})
+
+test('a document code explicitly requests a Files document grant', async () => {
+  const { client, requests } = session(() => assert.fail())
+  await client.connect()
+  assert.equal(await client.pair({ scope: 'document' }), sampleCode)
+  assert.deepEqual(requests.at(-1).body.params.arguments, { scope: 'document' })
   await client.close()
 })
 

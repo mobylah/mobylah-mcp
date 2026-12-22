@@ -15,3 +15,5 @@ These entries describe the hosted service. This repository ships the client. Pub
 ## Try a release review
 
 Install Upgrade Radar. Ask for changes in `actions/setup-node` and `actions/checkout` with evidence of a removed feature. The GitHub provider reads public releases. Give it repository names only. Review the quotes and source links before acting on any finding.
+
+For public document OCR, use [Files](documents.md) on a fresh connection instead of `compute_quote`.
