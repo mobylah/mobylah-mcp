@@ -14,3 +14,7 @@ The example requests dates and measurements. For an agent integration, pair a fr
 ## Send the result to an app
 
 Install [Spec Atlas](https://mobylah.com/my-phone?listing=mobylah.specatlas#store) first. Choose it in Files before sharing. Confirm the listing in `document_info`. Your agent cannot change this destination. Look for the saved CSV and check the source references. D2:P1 means the first page of the second document.
+
+## Read the test credit quote
+
+Two readings per page cost at most two credits together. An app report adds up to half a credit once per saved CSV. A two-page app task therefore has a maximum of 4.5 credits. A simulated MOBYLAH amount is an accounting illustration. Test credits cannot be redeemed.

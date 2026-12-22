@@ -1,7 +1,7 @@
 [
   {
     "name": "compute_earnings",
-    "description": "Read aggregate nonredeemable test credits and orders with matches for your own public Live App. Use the Store listing id. Requires creator access.",
+    "description": "Read your own published app’s test credits, provider costs and ten most recent receipts. Documents count once per saved CSV. No payouts. Use the Store listing id. Requires creator access.",
     "inputSchema": {
       "type": "object",
       "properties": {
