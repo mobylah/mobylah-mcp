@@ -112,3 +112,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.30 · Document apps](docs/releases/1.30-preview.md) | Public preview | Choose an installed app as the destination for matched text and receive a CSV alongside the transcript. |
 | [1.31 · Reader recovery](docs/releases/1.31-preview.md) | Public preview | A disconnected reader no longer forces the owner to submit the document again. |
 | [1.32 · Reader selection](docs/releases/1.32-preview.md) | Public preview | Mobylah chooses among eligible document readers using price, speed and reliability. |
+| [1.33 · Reader statements](docs/releases/1.33-preview.md) | Test balances | Computer owners can review how much each accepted reading contributed to their test balance. |
