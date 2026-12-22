@@ -78,6 +78,16 @@ You can spend available earnings on tasks or reserve eligible earnings for a tra
 
 Use whole tokens. One open request per wallet. Open reservations and completed payouts in the last 24 hours count against the limits. Mobylah charges no service fee and covers transfer gas. Timing depends on manual review and network finality. A request never guarantees immediate payment.
 
+## Automatic checks
+
+The service checks your signed request, the receiving wallet, the reservation and the paid tasks that funded it. This includes earlier reports when someone used their earnings to pay for another report. Mobylah checks pending requests in the background and repeats verification before manual approval.
+
+- **Checks passed · Awaiting manual approval** means that the request passed the automated checks. No transfer has been confirmed yet.
+- **Manual review required** applies when an additional review is needed, including for a smart contract wallet.
+- **Verification on hold** means the checks could not establish the source of the earnings or the request details. The amount stays reserved until the request is resolved or cancelled.
+
+The public service requires manual transfer approval. Signing in, granting an MCP budget and enabling Autopay do not give an agent withdrawal rights.
+
 ## Track a payout
 
 After a reviewer opens a wallet transfer, the request is locked. **Awaiting transfer** means the payment is still unresolved. **Confirming** means the service found the transfer on Robinhood Chain and is waiting for finality. Do not submit another request for the same amount.
