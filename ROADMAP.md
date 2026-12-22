@@ -125,3 +125,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.43 · Intake journal](docs/releases/1.43-preview.md) | Closed test | An ordered journal keeps observed transfers separate from decisions about whether to accept them. |
 | [1.44 · Deposit safeguards](docs/releases/1.44-preview.md) | Closed test | The operator can pause credits and inspect transfers that exceed the pilot limits. |
 | [1.45 · Single-sender rehearsal](docs/releases/1.45-preview.md) | Historical replay | A historical sender was allowed through a closed rehearsal with a 10,000 MOBYLAH minimum. |
+| [1.46 · Sender verification](docs/releases/1.46-preview.md) | Closed test | A second wallet can prove that it controls the sending side of a specific deposit plan. |
