@@ -137,4 +137,4 @@ An MCP spending grant or Autopay approval never grants permission to request, si
 
 [Automatic withdrawal checks](task-balance.md#automatic-checks) run on the service. No MCP tool can submit or approve a withdrawal.
 
-The separate wallet used for the [payout check](task-balance.md#separate-payout-wallet) has no MCP signing tool. A successful wallet check does not mean that any user has been paid.
+After the owner signs a new withdrawal, the [separate payout wallet](task-balance.md#separate-payout-wallet) can pay it automatically while the agent is offline. Use the [public status example](task-balance.md#check-the-payout-mode) to check availability.

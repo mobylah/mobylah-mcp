@@ -117,3 +117,25 @@ test('one private authorization does not enable public automation or establish p
   }
   assert.equal(oneTimeWithdrawal(null), 'unknown')
 })
+
+const earnings = {
+  ...manual, version: '1.68', manualApproval: false, automaticPayouts: true,
+  recipientConsent: true, withdrawalFunding: 'ready', withdrawalMinimum: 500, withdrawalMaximum: null
+}
+
+test('1.68 reports signed withdrawals only for funded automatic payouts', async () => {
+  assert.equal(describe(earnings), 'automatic')
+  assert.equal(oneTimeWithdrawal(earnings), 'unknown')
+  assert.equal(await readStatus(async () => Response.json(earnings)), 'automatic')
+})
+
+test('1.68 stays unavailable when the wallet is waiting, paused or the policy is incomplete', () => {
+  for (const withdrawalFunding of [undefined, 'checking', 'paused', 'liquidity', 'gas']) {
+    assert.equal(describe({ ...earnings, withdrawalFunding }), 'unavailable')
+  }
+  for (const change of [{ automaticPayouts: false }, { recipientConsent: false },
+    { withdrawalMinimum: 499 }, { withdrawalMaximum: 100000 }, { manualApproval: true },
+    { earningsOnly: false }, { automaticChecks: false }, { status: 'paused' }]) {
+    assert.equal(describe({ ...earnings, ...change }), 'unavailable')
+  }
+})

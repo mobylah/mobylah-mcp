@@ -62,130 +62,50 @@ To request a daily schedule, start a new session with `node examples/task-balanc
 
 ## Withdraw earnings
 
-You can spend available earnings on tasks or reserve eligible earnings for a transfer to the wallet you used to sign in. A deposit, promotional credit, test payout, private pilot balance or unsaved report does not qualify. Earnings from a paid report can become spendable before its source deposit reaches network finality. Withdrawal eligibility waits for finality throughout the chain of paid tasks.
+Open [Withdraw earnings](https://mobylah.com/my-phone?setup=balance&order=withdraw#computers) with the wallet that earned the tokens. Store creators and community readers can withdraw finalized earnings from completed, paid work. Deposits, test credits and unconfirmed earnings stay out of the withdrawal balance.
 
-1. Open [Task balance](https://mobylah.com/my-phone?setup=balance#computers) and select **Withdraw earnings**.
-2. Review finalized earnings, the receiving wallet and the amount. You cannot enter a different destination.
-3. Sign the request message in your wallet. Check the origin, token, wallet and amount. A request does not require a token approval, wallet transfer or gas payment from you.
-4. Track the request in **History**. While it is **In review**, you can cancel it. Cancelling or declining returns the reserved amount to earnings. Autopay and connected agents cannot spend a reservation.
+1. Enter a whole amount starting at 500 MOBYLAH. The maximum shown is the smaller of your available finalized earnings and the unreserved tokens in the payout wallet. There is no separate per-request or daily cap for new automatic requests.
+2. Select **Review request**. Check the network, exact amount and receiving address. The destination is the wallet you used to sign in. Mobylah covers network gas and charges no service fee.
+3. Choose **Sign request** and review the message in your wallet. This signature authorizes a real transfer to your wallet. You never need to fund the payout wallet, approve a token allowance or share a key.
+4. Close the tab if you like. The server finishes processing in the background. Only one withdrawal per wallet can be open at a time.
 
-| Withdrawal limit | MOBYLAH |
-| --- | ---: |
-| Minimum per request | 500 |
-| Maximum per request | 100,000 |
-| Per wallet over 24 hours | 100,000 |
-| Across the service over 24 hours | 500,000 |
-
-Use whole tokens. One open request per wallet. Open reservations and completed payouts in the last 24 hours count against the limits. Mobylah charges no service fee and covers transfer gas. Timing depends on manual review and network finality. A request never guarantees immediate payment.
+The owner must sign each request. An MCP session, a task budget or an Autopay approval cannot authorize a withdrawal. Requests submitted before 1.68 keep their original approval process.
 
 ## Automatic checks
 
-The service checks your signed request, the receiving wallet, the reservation and the paid tasks that funded it. This includes earlier reports when someone used their earnings to pay for another report. Mobylah checks pending requests in the background and repeats verification before manual approval.
+The service verifies the wallet signature and traces earnings back through completed tasks to finalized deposits. Income can become spendable on tasks before it qualifies for withdrawal. Reserved earnings cannot be spent on tasks or withdrawn again.
 
-- **Checks passed · Awaiting manual approval** means that the request passed the automated checks. No transfer has been confirmed yet.
-- **Manual review required** applies when an additional review is needed, including for a smart contract wallet.
-- **Verification on hold** means the checks could not establish the source of the earnings or the request details. The amount stays reserved until the request is resolved or cancelled.
-
-The public service requires manual transfer approval. Signing in, granting an MCP budget and enabling Autopay do not give an agent withdrawal rights.
+The service checks available tokens, gas and the proposed transfer before sending it. If the payout wallet needs funding or checks are unavailable, check back later. You can cancel while queued. A transfer already in progress may take time to appear.
 
 ## Track a payout
 
-After a reviewer opens a wallet transfer, the request is locked. **Awaiting transfer** means the payment is still unresolved. **Confirming** means the service found the transfer on Robinhood Chain and is waiting for finality. Do not submit another request for the same amount.
+Reopen **Task balance → Withdraw earnings** with the same wallet and select **Refresh status**. If the connection dropped during submission, check the existing request before you do anything else.
 
-Mobylah checks the sender, reserved transaction nonce, token contract, recipient, amount, transaction receipt, transfer event and canonical block with two RPC providers. A transaction hash alone cannot complete the payout. **Paid** requires at least seven confirmations and network finality. Use the transaction link in History to inspect it.
+| Status | What happens next |
+| --- | --- |
+| Queued | Your amount is reserved. You may still cancel and release it. |
+| Processing | The service has locked the request to a transaction number. Keep the request open. |
+| Confirming | Follow the transaction link while the service checks the canonical block and waits for network finality. |
+| Paid | The token transfer has been verified. The entry remains in History. |
+| Returned | A finalized failure released the reservation. Check the available balance before retrying. |
 
-If a transfer disappears before finality, the request stays reserved while the service checks its replacement. A verified, finalized failure or cancellation returns the reservation. When the providers disagree, the service pauses instead of paying again. Neither MCP nor Autopay can sign an outbound transfer.
-
-The release check used three wallets on an isolated local chain. Two paid reports earned 1,300 MOBYLAH. A 1,000 withdrawal left 300 after a server restart. All figures in that example are test amounts.
+The service checks the transaction and the token transfer event with two network providers. If a network reply is lost, the service can retry the same signed transaction. An inconclusive result keeps the reservation in place.
 
 ## Check the payout mode
 
-Run the offline example with Node 24 or later.
+Run the example with Node.js 24 or newer.
 
 ```sh
 node examples/payout-status/run.mjs
+node examples/payout-status/run.mjs --live
 ```
 
-Add `--live` to read the public [service status](https://mobylah.com/task-status). The example sends one GET request without a wallet, session or MCP connection. It cannot submit a request, display a private balance or tell you whether a specific transfer was paid.
-
-The public service uses `automaticChecks: true`, `manualApproval: true` and `automaticPayouts: false`. The `withdrawals` flag by itself says nothing about who signs a transfer.
-
-### Isolated test of automatic payouts
-
-In the 1.61 test, three app creators signed separate requests after six paid reports. A separate signing process handled payouts of 500, 1,000 and 110,000 test tokens. The local network enforced a minimum of 500 and no additional amount cap beyond eligible earnings. Public withdrawal limits remain unchanged.
-
-The test deliberately interrupted a response after submission. The restarted server located the original transaction. Each recipient received exactly one transfer. A separate test interrupted delivery before submission and retried the same signed bytes. No live tokens moved in these checks.
+The first command uses offline data. The second makes a read-only request to [the public status endpoint](https://mobylah.com/task-status). The result describes service availability. A private withdrawal can be tracked only in your own account.
 
 ## Separate payout wallet
 
-Version 1.62 introduced a short-lived proof of control for a separate payout wallet. The proof cannot authorize a transfer. Version 1.67 adds a [one-time withdrawal](#one-time-withdrawal) with a separate signature.
+The payout wallet is separate from the deposit wallet. It has no public signing tool. The earlier [proof of control](releases/1.62-preview.md), [reservation](releases/1.64-preview.md) and [one-time payment](releases/1.67-preview.md) were limited pilots.
 
-The operator can open **Task balance → Review payouts → Payout check** to inspect the 500 MOBYLAH rehearsal. It compares the selected recipient with a signed request for exactly 500 in finalized earnings. The check cannot create a request, convert a manual request to automatic approval, or lock an earning. A funded wallet alone does not authorize a payout.
+## Local verification
 
-The public status example reports a verified identity only when the service confirms a recent proof. The public response omits the addresses, balances and request IDs. A verified identity says nothing about the amount available for a particular user.
-
-For a regular withdrawal, use **Withdraw earnings** with your signed-in wallet. A reviewer still signs the transfer. No deposit or activation fee is required to request your earnings.
-
-## Private release audit
-
-Tag Compare is available only to the two invited accounts. The service checks the published targets and Git tags for previews 1.52 through 1.62. Both accounts can download the CSV before deciding. The report digest, recipient, customer, amount, origin and expiration appear in the confirmation message.
-
-The author confirms delivery. The customer approves a one-time internal charge of 500 MOBYLAH from the original pilot deposit. Either account can go first. Confirmations expire in 24 hours and can be cancelled until both have been recorded. The service checks that the original deposit still covers the order and the saved report matches the agreed digest before settling. Only the direct earning for this report can qualify under this pilot. The rest of the deposit stays restricted to spending on tasks.
-
-## Payout rehearsal
-
-The separate wallet signs a short-lived, non-binding message containing the network, token, sender, recipient, amount and a unique challenge. The reference binds the check to a chain snapshot and a matching manual request or a signed preparation hold when one exists. The service can check the parameters before the earner has made a request.
-
-Run `node examples/payout-status/run.mjs --live` for the public status. A recent message check is independent of the wallet's token and gas balances. It cannot establish that a particular person has earned money or received a transfer. For that, use your own Task balance and the confirmed transfer receipt. Public withdrawals remain manual.
-
-## Prepare a payout
-
-The 1.64 pilot is limited to the invited author of one settled Tag Compare report. The customer’s signature on the order confirms internal payment for that report. Preparing a payout requires a separate message from the author.
-
-1. Sign in with the author wallet. Open **Task balance → Payout preparation**. If you see the customer account, sign out under **My phone** and reconnect with the author wallet.
-2. Check the recipient, network and order in **Wallet details**. Choose **Reserve 500 MOBYLAH**. The message states the amount, wallets, order, reference and deadlines. Reject any transaction or token approval prompt.
-3. The service holds those earnings for up to 24 hours. During the hold the same earnings cannot pay for a task or enter the withdrawal queue. Choose **Release reservation** to restore them sooner.
-4. The server checks the separate wallet in the background. Choose **Refresh status** to see the latest result. When both network providers agree on funds and gas, the service checks an exact 500 MOBYLAH transfer using read-only calls. The wallet proof must match the current reservation.
-
-A successful simulation leaves the tokens in place. Funding the separate wallet never authorizes a transfer. The recipient does not need to send tokens or pay gas to use this check. A hold cannot turn into a manual or automatic transfer.
-
-The public `preparationOnly` flag reports the capability. It discloses no beneficiary, balance, reservation reference or individual result. Agents cannot sign or cancel a hold. Ordinary withdrawal requests still require manual approval.
-
-## First payout check
-
-Signing in opens the author account. Only the additional **Reserve 500 MOBYLAH** message places a hold. If **Release reservation** is visible, the hold already exists. Use **Refresh status** to check it again without signing. The server continues to check the reservation after you close the page.
-
-| What you see | What it means |
-| --- | --- |
-| Available to reserve | The author can request a hold. Signing in alone leaves the earnings available. |
-| Checking reservation | The server is verifying the signed hold, its source and a fresh wallet proof. |
-| Waiting for funds | The separate payout wallet lacks tokens or gas. Recipients never need to fund it. |
-| Confirming funds | Both balances cover the check at the latest shared block. The earlier balance check is pending. Do not send more. |
-| Wallet activity detected | The wallet has already used its first transaction nonce. The first payout check stops. |
-| Gas exceeds budget | The estimated maximum fee exceeds the pilot budget of 0.000005 ETH. |
-| Simulation passed | Both providers checked the balances and repeated the 500 MOBYLAH call with the proposed gas settings. No top-up is needed. A payout requires separate authorization. |
-
-### Funding the payout wallet
-
-The operator manages a separate payout wallet. Recipients never have to pay to unlock their earnings. The funding check runs on the server while the phone is closed. It never credits an incoming transfer to anyone’s task balance.
-
-The check compares the wallet’s MOBYLAH and ETH balances at the latest block shared by both providers and six blocks earlier. Both snapshots must cover 500 MOBYLAH and the maximum fee for this draft. A reference estimate while funds are missing cannot pass the simulation. Once covered, both providers repeat the call from the payout wallet using the exact recipient, amount, gas price and gas limit. Any excess stays in the wallet.
-
-Open **Wallet details** to review the last check. A stale result, conflicting data, changed network history or a released hold prevents the server from displaying a valid draft. The public `fundingCheck` flag only documents support for these checks. It never contains a balance, recipient, deposit or payment status.
-
-The pilot binds one settled report, its reservation, the sender, recipient, token, network, first nonce and 500 MOBYLAH amount to a private reference. The server checks the contract code and decimals and quotes gas at a shared block. A new block or fee estimate can change the unsigned transaction hash. Only a confirmed on-chain transaction can provide a payment receipt.
-
-Releasing the reservation or reaching its deadline invalidates the draft. The `firstPayout` field describes the unsigned check only. A real transfer needs the new instruction below.
-
-## One-time withdrawal
-
-Version 1.67 covers one settled Tag Compare report and its invited author. Other withdrawals still need an operator’s signature. An agent cannot initiate this pilot payment through MCP.
-
-1. Sign in with the invited author wallet and open **Task balance → Payout preparation**. Once the checks pass, review the full recipient address and the 500 MOBYLAH amount.
-2. Choose **Withdraw 500 MOBYLAH** only if you want the actual transfer. Read the **Real withdrawal 1.67** message. Check that it names your address, the correct report, Robinhood Chain and exactly 500 MOBYLAH. Signing this instruction authorizes the service to send funds automatically. Reject any request to send funds, pay a fee or approve token spending.
-3. After acceptance, you can close the tab. The service releases the old hold and locks the same earnings for withdrawal in a single database transaction. Mobylah pays gas. There is no service fee.
-4. Return to **Task balance** to open the transaction in the explorer. The service checks the token transfer with two providers. The status changes to **Paid** after confirmation and network finality.
-
-The message must reach the service within five minutes. The service has a separate submission deadline shown in the message. If the time expires before the first attempt, the earnings become available again. Once submission might have occurred, a timeout keeps the funds locked for reconciliation. Refresh status instead of signing again. The service can retry only the same transaction with the same hash.
-
-The public `privateWithdrawal` field describes this capability. It discloses no participant, request state or transfer hash. Run `node examples/payout-status/run.mjs --live` to check the public mode.
+Four recipient wallets received 500, 550,001, 1,000 and 1,500 test tokens on an isolated chain, including a contract wallet. The test covered duplicate submissions, interrupted responses, restarts and replacement of a block before finality. The final ledger contained four automatic debits and the canonical chain contained four matching transfers. An earlier manual request stayed pending.

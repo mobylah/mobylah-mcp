@@ -138,12 +138,13 @@ The entries below document the hosted product in release order. These tags captu
 | [1.56 · Spend task earnings](docs/releases/1.56-preview.md) | Public preview | Authors and community readers can use available earnings to order work from another app. |
 | [1.57 · Autopay after disconnect](docs/releases/1.57-preview.md) | Public preview | An agent can propose a scheduled report that keeps running after MCP disconnects. |
 | [1.58 · Withdraw earnings](docs/releases/1.58-preview.md) | Public preview | Creators and community readers can reserve finalized earnings for withdrawal to their signed-in wallet. |
-| [1.59 · Manual wallet payouts](docs/releases/1.59-preview.md) | Public preview | Each outgoing payout requires the treasury owner to approve the exact transfer in a wallet. |
-| [1.60 · Automatic withdrawal checks](docs/releases/1.60-preview.md) | Public preview | The service verifies the signed request and the source of the reserved earnings before a reviewer signs. |
+| [1.59 · Manual wallet payouts](docs/releases/1.59-preview.md) | Public preview | Requests made under the former manual process still need treasury approval. |
+| [1.60 · Automatic withdrawal checks](docs/releases/1.60-preview.md) | Public preview | The service verifies the signed request and the source of the reserved earnings. |
 | [1.61 · Automatic payouts in an isolated network](docs/releases/1.61-preview.md) | Isolated test | Three creators withdrew test earnings without an operator signing each transfer. |
 | [1.62 · Separate payout wallet](docs/releases/1.62-preview.md) | Public preview | A separate wallet can prove ownership for a 500 MOBYLAH check without signing a transfer. |
 | [1.63 · Tag Compare](docs/releases/1.63-preview.md) | Private pilot | Both parties confirm one saved report. The separate payout wallet signs a check message only. |
 | [1.64 · Prepare a payout](docs/releases/1.64-preview.md) | Private pilot | The invited author can reserve the 500 MOBYLAH earned on Tag Compare for a wallet and gas check. The hold expires automatically. |
 | [1.65 · First payout check](docs/releases/1.65-preview.md) | Private pilot | The server verifies one reservation against the token contract and two network providers. An unsigned draft stays private. |
 | [1.66 · Payout wallet funding](docs/releases/1.66-preview.md) | Private pilot | The server compares balances across seven blocks and repeats the 500 MOBYLAH simulation with an explicit gas limit and price. |
-| [1.67 · One-time withdrawal](docs/releases/1.67-preview.md) | Private pilot | The invited author can sign one real withdrawal of 500 MOBYLAH. Public requests still require manual approval. |
+| [1.67 · One-time withdrawal](docs/releases/1.67-preview.md) | Private pilot | The invited author can sign one real withdrawal of 500 MOBYLAH. Public requests in this version required manual approval. |
+| [1.68 · Automatic earnings withdrawals](docs/releases/1.68-preview.md) | Public preview | Sign once to receive 500 MOBYLAH or more from finalized task earnings. The phone tracks the transfer after disconnect. |

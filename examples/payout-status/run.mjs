@@ -5,6 +5,12 @@ const url = 'https://mobylah.com/task-status'
 export function describe(data) {
   if (data?.status !== 'ready' || data.withdrawals !== true || data.externalPayouts !== true ||
       data.earningsOnly !== true || data.automaticChecks !== true) return 'unavailable'
+  if (data.version === '1.68') {
+    if (data.recipientConsent !== true || data.withdrawalFunding !== 'ready' ||
+        data.withdrawalMinimum !== 500 || data.withdrawalMaximum !== null ||
+        data.manualApproval !== false || data.automaticPayouts !== true) return 'unavailable'
+    return 'automatic'
+  }
   if (data.manualApproval === true && data.automaticPayouts === false) return 'manual'
   if (data.manualApproval === false && data.automaticPayouts === true) return 'automatic'
   return 'unavailable'
@@ -70,15 +76,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   const data = args.length ? await snapshot() : {
     status: 'ready', withdrawals: true, externalPayouts: true, earningsOnly: true,
-    automaticChecks: true, manualApproval: true, automaticPayouts: false,
-    version: '1.67', privateWithdrawal: 'one_signed_request', min: 500,
-    fundingCheck: 'balance_check_only', confirmations: 7, firstPayout: 'check_only', preparationOnly: true, signatureCheck: true, payoutPilot: { mode: 'check_only', amount: 500, transfersEnabled: false, walletVerified: true }
+    automaticChecks: true, manualApproval: false, automaticPayouts: true,
+    version: '1.68', recipientConsent: true, withdrawalFunding: 'ready',
+    withdrawalMinimum: 500, withdrawalMaximum: null
   }
   const mode = describe(data)
   console.log(args.length ? 'Public service' : 'Offline example')
   console.log({
     manual: 'Mobylah checks earnings automatically. A reviewer signs public payouts.',
-    automatic: 'The service reports automatic payouts for eligible requests.',
+    automatic: data.version === '1.68'
+      ? 'Automatic withdrawals from 500 MOBYLAH. The earning wallet signs each request. Mobylah pays gas.'
+      : 'Automatic payouts for eligible requests.',
     unavailable: 'Cannot confirm an active payout method. Check Task balance.'
   }[mode])
   if (oneTimeWithdrawal(data) === 'one private instruction') {
