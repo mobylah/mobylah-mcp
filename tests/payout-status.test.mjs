@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { oneTimeWithdrawal, describe, readStatus, checkOnly, rehearsal, preparation, firstPayout, fundingCheck } from '../examples/payout-status/run.mjs'
+import { refillStatus, oneTimeWithdrawal, describe, readStatus, checkOnly, rehearsal, preparation, firstPayout, fundingCheck } from '../examples/payout-status/run.mjs'
 
 const manual = {
   status: 'ready', withdrawals: true, externalPayouts: true,
@@ -137,5 +137,31 @@ test('1.68 stays unavailable when the wallet is waiting, paused or the policy is
     { withdrawalMinimum: 499 }, { withdrawalMaximum: 100000 }, { manualApproval: true },
     { earningsOnly: false }, { automaticChecks: false }, { status: 'paused' }]) {
     assert.equal(describe({ ...earnings, ...change }), 'unavailable')
+  }
+})
+
+const observed = { ...earnings, version: '1.69', refill: {
+  mode: 'observe', policy: 'requests', asset: 'MOBYLAH', status: 'covered',
+  transfersEnabled: false, gas: 'manual'
+} }
+
+test('1.69 distinguishes active user payouts from observation-only treasury refills', () => {
+  for (const status of ['covered', 'checking', 'paused', 'gas', 'shortfall', 'needed']) {
+    const data = { ...observed, refill: { ...observed.refill, status } }
+    assert.equal(describe(data), 'automatic')
+    assert.equal(refillStatus(data), status)
+  }
+  assert.equal(describe({ ...observed, recipientConsent: false }), 'unavailable')
+  assert.equal(describe({ ...observed, withdrawalFunding: 'gas' }), 'unavailable')
+  assert.equal(refillStatus({ ...observed, status: 'paused' }), 'unavailable')
+})
+test('1.69 makes no claims about absent, inconsistent or future authorization', () => {
+  assert.equal(refillStatus(earnings), 'unknown')
+  for (const change of [{ transfersEnabled: true }, { mode: 'send' }, { asset: 'ETH' },
+    { gas: 'automatic' }, { policy: 'inventory' }, { status: 'complete' }]) {
+    assert.equal(refillStatus({ ...observed, refill: { ...observed.refill, ...change } }), 'unknown')
+  }
+  for (const key of Object.keys(observed.refill)) {
+    assert.equal(refillStatus({ ...observed, refill: { ...observed.refill, [key]: undefined } }), 'unknown')
   }
 })

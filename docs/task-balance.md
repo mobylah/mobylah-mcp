@@ -102,6 +102,25 @@ node examples/payout-status/run.mjs --live
 
 The first command uses offline data. The second makes a read-only request to [the public status endpoint](https://mobylah.com/task-status). The result describes service availability. A private withdrawal can be tracked only in your own account.
 
+## Payout reserve
+
+An earnings withdrawal sends tokens to the wallet that signed the request. A refill moves tokens from the intake wallet to the dedicated payout wallet. These operations have separate permissions. Automatic withdrawals remain active when funds are available. The hosted 1.69 refill monitor has no transfer permission.
+
+The monitor compares both wallet balances at the same chain block. It totals active signed requests, subtracts available payout tokens, and checks whether the intake can cover the difference while preserving funds for other obligations. It adds no buffer. Pending manual requests and completed withdrawals do not trigger refills. The operator funds ETH for gas manually.
+
+The status example also reads `refill` from [the public endpoint](https://mobylah.com/task-status). In observe mode, `transfersEnabled` is false. The endpoint publishes no wallet addresses, request amounts or transaction details.
+
+| Status | Meaning |
+| --- | --- |
+| `covered` | The current signed queue has no token shortfall. This can include an empty queue. |
+| `needed` | A token shortfall was detected. The monitor cannot move funds. |
+| `shortfall` | A transfer would leave insufficient backing for other obligations. |
+| `gas` | Payout gas is insufficient. ETH top-ups are manual. |
+| `checking` | A current, consistent observation is pending. |
+| `paused` | Monitoring is paused or the underlying checks are unavailable. |
+
+The current withdrawal form still limits new requests to available payout funds. A shortfall can prevent a new request from being signed. The local rehearsal also tested admitting requests against a limited treasury allowance. This additional capacity is disabled on the public service.
+
 ## Separate payout wallet
 
 The payout wallet is separate from the deposit wallet. It has no public signing tool. The earlier [proof of control](releases/1.62-preview.md), [reservation](releases/1.64-preview.md) and [one-time payment](releases/1.67-preview.md) were limited pilots.

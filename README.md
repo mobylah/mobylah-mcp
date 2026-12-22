@@ -46,6 +46,8 @@ Use Node 24+ in a private terminal. Choose public pages in [Files](https://mobyl
 
 **[Withdraw earnings](https://mobylah.com/my-phone?setup=balance&order=withdraw#computers)** · Store creators and community readers can receive finalized earnings on Robinhood Chain. Enter at least 500 whole MOBYLAH and sign once with the wallet that earned them. The service pays gas and finishes the transfer even if you close the phone. Open requests from before 1.68 stay under manual review.
 
+**[Payout reserve](docs/task-balance.md#payout-reserve)** · Version 1.69 measures the MOBYLAH needed to cover signed withdrawal requests. Automatic treasury refills remain disabled. You can [check the status](examples/payout-status/run.mjs) without connecting a wallet.
+
 **[Task balance](docs/task-balance.md)** · Deposits fund tasks only. You can give an agent a spending budget without giving it withdrawal access. [Check the payout mode](docs/task-balance.md#check-the-payout-mode) without a wallet or [track a signed request](docs/task-balance.md#track-a-payout) on your phone.
 
 This repository contains the MCP client, examples, schemas and release notes for the hosted product. The server is private. The client package has its own version.

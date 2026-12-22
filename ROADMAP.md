@@ -148,3 +148,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.66 · Payout wallet funding](docs/releases/1.66-preview.md) | Private pilot | The server compares balances across seven blocks and repeats the 500 MOBYLAH simulation with an explicit gas limit and price. |
 | [1.67 · One-time withdrawal](docs/releases/1.67-preview.md) | Private pilot | The invited author can sign one real withdrawal of 500 MOBYLAH. Public requests in this version required manual approval. |
 | [1.68 · Automatic earnings withdrawals](docs/releases/1.68-preview.md) | Public preview | Sign once to receive 500 MOBYLAH or more from finalized task earnings. The phone tracks the transfer after disconnect. |
+| [1.69 · Payout reserve](docs/releases/1.69-preview.md) | Monitoring | Measure the shortfall for signed withdrawals. Treasury transfers were tested on an isolated chain only. |
