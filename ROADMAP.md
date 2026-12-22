@@ -114,3 +114,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.32 · Reader selection](docs/releases/1.32-preview.md) | Public preview | Mobylah chooses among eligible document readers using price, speed and reliability. |
 | [1.33 · Reader statements](docs/releases/1.33-preview.md) | Test balances | Computer owners can review how much each accepted reading contributed to their test balance. |
 | [1.34 · Creator share](docs/releases/1.34-preview.md) | Test balances | A saved app CSV earns a single creator fee of half a test credit, regardless of the page count. |
+| [1.35 · Test wallet](docs/releases/1.35-preview.md) | Test balances | Readers and app creators can inspect their earnings and reserve part of a balance in a test withdrawal request. |
