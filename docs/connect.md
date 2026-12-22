@@ -136,3 +136,5 @@ You can [start from the same board](https://mobylah.com/lights/b33b) as the [Jav
 An MCP spending grant or Autopay approval never grants permission to request, sign or direct a withdrawal. Use [Withdraw earnings](task-balance.md#withdraw-earnings) on the phone with your own wallet. Do not send signatures or pairing codes to someone offering to release a payout.
 
 [Automatic withdrawal checks](task-balance.md#automatic-checks) run on the service. No MCP tool can submit or approve a withdrawal.
+
+The separate wallet used for the [payout check](task-balance.md#separate-payout-wallet) has no MCP signing tool. A successful wallet check does not mean that any user has been paid.

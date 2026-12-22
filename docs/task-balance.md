@@ -115,3 +115,13 @@ The public service uses `automaticChecks: true`, `manualApproval: true` and `aut
 In the 1.61 test, three app creators signed separate requests after six paid reports. A separate signing process handled payouts of 500, 1,000 and 110,000 test tokens. The local network enforced a minimum of 500 and no additional amount cap beyond eligible earnings. Public withdrawal limits remain unchanged.
 
 The test deliberately interrupted a response after submission. The restarted server located the original transaction. Each recipient received exactly one transfer. A separate test interrupted delivery before submission and retried the same signed bytes. No live tokens moved in these checks.
+
+## Separate payout wallet
+
+In 1.62 the service checks control of a separate payout address. The isolated service can sign a short-lived proof of wallet ownership. It cannot sign or broadcast a transfer in this build.
+
+The operator can open **Task balance → Review payouts → Payout check** to inspect the 500 MOBYLAH rehearsal. It compares the selected recipient with a signed request for exactly 500 in finalized earnings. The check cannot create a request, convert a manual request to automatic approval, or lock an earning. A funded wallet alone does not authorize a payout.
+
+The public status example reports a verified identity only when the service confirms a recent proof. The public response omits the addresses, balances and request IDs. A verified identity says nothing about the amount available for a particular user.
+
+For a regular withdrawal, use **Withdraw earnings** with your signed-in wallet. A reviewer still signs the transfer. No deposit or activation fee is required to request your earnings.

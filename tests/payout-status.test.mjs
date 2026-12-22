@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { describe, readStatus } from '../examples/payout-status/run.mjs'
+import { describe, readStatus, checkOnly } from '../examples/payout-status/run.mjs'
 
 const manual = {
   status: 'ready', withdrawals: true, externalPayouts: true,
@@ -36,4 +36,17 @@ test('reads the fixed public endpoint without cookies, body or redirects', async
   assert.equal(calls, 1)
   assert.equal(mode, 'manual')
   await assert.rejects(readStatus(async () => new Response(null, { status: 503 })))
+})
+
+test('wallet identity never implies approval or a paid withdrawal', () => {
+  const proposal = { mode: 'check_only', amount: 500, transfersEnabled: false, walletVerified: true }
+  const read = patch => checkOnly({ ...manual, payoutPilot: { ...proposal, ...patch } })
+  assert.equal(read({}), 'verified')
+  assert.equal(read({ walletVerified: false }), 'waiting')
+  for (const field of Object.keys(proposal)) assert.equal(read({ [field]: undefined }), 'unknown')
+  for (const patch of [{ amount: 501 }, { mode: 'live' }, { transfersEnabled: true }]) {
+    assert.equal(read(patch), 'unknown')
+  }
+  assert.equal(checkOnly({ ...manual, manualApproval: false, payoutPilot: proposal }), 'unknown')
+  assert.equal(checkOnly({ ...manual, status: 'paused', payoutPilot: proposal }), 'unknown')
 })
