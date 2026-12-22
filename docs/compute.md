@@ -11,3 +11,7 @@ Open [Computers](https://mobylah.com/my-phone#computers) to pair a participating
 [Tool schemas with the required permissions](compute-tools.json) · [Pairing guide](connect.md)
 
 These entries describe the hosted service. This repository ships the client. Public tasks use test credits.
+
+## Try a release review
+
+Install Upgrade Radar. Ask for changes in `actions/setup-node` and `actions/checkout` with evidence of a removed feature. The GitHub provider reads public releases. Give it repository names only. Review the quotes and source links before acting on any finding.
