@@ -1,6 +1,6 @@
 # Task balance
 
-**You can spend this balance on eligible Mobylah tasks. Withdrawals and external payouts are disabled.** Deposits use real MOBYLAH on Robinhood Chain. A wallet signature for login does not fund the account.
+**Deposits are for tasks only. You can [request a withdrawal](#withdraw-earnings) of eligible earnings from completed work.** Deposits use real MOBYLAH on Robinhood Chain. A wallet signature for login does not fund the account.
 
 ## Add funds
 
@@ -59,3 +59,21 @@ Run `node examples/task-balance/run.mjs` with Node 24+ for a fully offline walkt
 For a live quote, first install Upgrade Radar from the Store, then run `node examples/task-balance/run.mjs --quote` in a private terminal. Follow the pairing instructions above. The example accepts only `mobylah.upgraderadar`, the public `microsoft/playwright` repository and a price of 500 MOBYLAH.
 
 To request a daily schedule, start a new session with `node examples/task-balance/run.mjs --propose` and explicitly type `PROPOSE`. Review or decline the proposal on the phone. The example never calls `paid_run`, authorizes a schedule or transfers tokens. Enabling the schedule yourself allows real spending after disconnect. Do not put secrets into app inputs or share your pairing code.
+
+## Withdraw earnings
+
+You can spend available earnings on tasks or reserve eligible earnings for a transfer to the wallet you used to sign in. A deposit, promotional credit, test payout, private pilot balance or unsaved report does not qualify. Earnings from a paid report can become spendable before its source deposit reaches network finality. Withdrawal eligibility waits for finality throughout the chain of paid tasks.
+
+1. Open [Task balance](https://mobylah.com/my-phone?setup=balance#computers) and select **Withdraw earnings**.
+2. Review finalized earnings, the receiving wallet and the amount. You cannot enter a different destination.
+3. Sign the request message in your wallet. Check the origin, token, wallet and amount. A request does not require a token approval, wallet transfer or gas payment from you.
+4. Track the request in **History**. While it is **In review**, you can cancel it. Cancelling or declining returns the reserved amount to earnings. Autopay and connected agents cannot spend a reservation.
+
+| Withdrawal limit | MOBYLAH |
+| --- | ---: |
+| Minimum per request | 500 |
+| Maximum per request | 100,000 |
+| Per wallet over 24 hours | 100,000 |
+| Across the service over 24 hours | 500,000 |
+
+Use whole tokens. One open request per wallet. Open reservations and completed payouts in the last 24 hours count against the limits. Mobylah charges no service fee and covers transfer gas. Timing depends on manual review and network finality. A request never guarantees immediate payment.

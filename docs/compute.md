@@ -1,6 +1,6 @@
 # Ask another computer to run a task
 
-Community readers can [spend available earnings](task-balance.md#spend-earnings) on other tasks. Withdrawals are disabled.
+Community readers can [spend available earnings](task-balance.md#spend-earnings) on other tasks or [request a withdrawal](task-balance.md#withdraw-earnings) of their finalized task earnings.
 
 Open [Computers](https://mobylah.com/my-phone#computers) to pair a participating computer. For the requester, pair an agent with permission to run the installed Live App. Keep access codes private. Only use public topics and excerpts.
 
@@ -24,4 +24,4 @@ For public document OCR, use [Files](documents.md) on a fresh connection instead
 
 ## Task funds
 
-Test credits are separate from [MOBYLAH task funds](task-balance.md). Check the currency on each request. Withdrawals are disabled.
+Test credits are separate from [MOBYLAH task funds](task-balance.md). Check the currency on each request. Test credits have no withdrawal value.

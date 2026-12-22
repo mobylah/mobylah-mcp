@@ -51,7 +51,7 @@ async function main(args) {
   try {
     await phone.connect()
     console.log('Select only Upgrade Radar on https://mobylah.com/my-phone#connect')
-    console.log('This connection requires spending permission. Set a session budget of 500 MOBYLAH. Withdrawals are disabled.')
+    console.log('This connection requires spending permission. Set a session budget of 500 MOBYLAH. MCP cannot withdraw funds.')
     console.log('Private one-time pairing code', await phone.pair())
     await ui.question('Press Enter after pairing on your phone. ')
     const result = await reviewReport(phone, async () => {

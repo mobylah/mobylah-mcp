@@ -130,3 +130,7 @@ You can [start from the same board](https://mobylah.com/lights/b33b) as the [Jav
 | Session ended | Check whether the last action took effect before pairing again. |
 
 [Tool reference](tools.md) · [Store walkthrough](store.md) · [Home](../README.md)
+
+## Wallet permissions
+
+An MCP spending grant or Autopay approval never grants permission to request, sign or direct a withdrawal. Use [Withdraw earnings](task-balance.md#withdraw-earnings) on the phone with your own wallet. Do not send signatures or pairing codes to someone offering to release a payout.
