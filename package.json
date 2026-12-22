@@ -31,6 +31,7 @@
     "verify:files": "node examples/files.mjs",
     "shortlist": "node examples/connected/run.mjs",
     "verify:tools": "node examples/check-tools.mjs",
-    "documents": "node examples/documents/run.mjs"
+    "documents": "node examples/documents/run.mjs",
+    "verify:receipt": "node examples/receipts/verify.mjs"
   }
 }

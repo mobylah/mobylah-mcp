@@ -131,3 +131,4 @@ The entries below document the hosted product in release order. These tags captu
 | [1.49 · Funding progress](docs/releases/1.49-preview.md) | Simulation | The phone distinguishes a newly observed balance from a completed deposit rehearsal. |
 | [1.50 · Reading Ledger pilot](docs/releases/1.50-preview.md) | Restricted pilot | One verified sender can review a single deposit of 10,000 MOBYLAH for a reading-time report. |
 | [1.51 · Reserve readers](docs/releases/1.51-preview.md) | Public OCR and restricted pilot | Mobylah hosts three reader processes so approved public pages can still be processed when community capacity is low. |
+| [1.52 · Reading Ledger receipts](docs/releases/1.52-preview.md) | Restricted pilot | A finished report, its receipt and the charge are saved together. If writing the report fails, the charge rolls back. |
