@@ -159,10 +159,19 @@ Signing in opens the author account. Only the additional **Reserve 500 MOBYLAH**
 | Available to reserve | The author can request a hold. Signing in alone leaves the earnings available. |
 | Checking reservation | The server is verifying the signed hold, its source and a fresh wallet proof. |
 | Waiting for funds | The separate payout wallet lacks tokens or gas. Recipients never need to fund it. |
+| Confirming funds | Both balances cover the check at the latest shared block. The earlier balance check is pending. Do not send more. |
 | Wallet activity detected | The wallet has already used its first transaction nonce. The first payout check stops. |
 | Gas exceeds budget | The estimated maximum fee exceeds the pilot budget of 0.000005 ETH. |
-| Simulation passed | Two providers agreed on the balances and the token call succeeded. An unsigned draft still needs separate authorization. |
+| Simulation passed | Both providers checked the balances and repeated the 500 MOBYLAH call with the proposed gas settings. No top-up is needed. A payout requires separate authorization. |
 
-The pilot binds one settled report, its reservation, the sender, recipient, token, network, first nonce and 500 MOBYLAH amount to a private reference. The server checks the contract code and decimals and quotes gas at a shared block. A new block or fee estimate can change the unsigned transaction hash. It is not a transaction receipt.
+### Funding the payout wallet
+
+The operator manages a separate payout wallet. Recipients never have to pay to unlock their earnings. The funding check runs on the server while the phone is closed. It never credits an incoming transfer to anyone’s task balance.
+
+The check compares the wallet’s MOBYLAH and ETH balances at the latest block shared by both providers and six blocks earlier. Both snapshots must cover 500 MOBYLAH and the maximum fee for this draft. A reference estimate while funds are missing cannot pass the simulation. Once covered, both providers repeat the call from the payout wallet using the exact recipient, amount, gas price and gas limit. Any excess stays in the wallet.
+
+Open **Wallet details** to review the last check. A stale result, conflicting data, changed network history or a released hold prevents the server from displaying a valid draft. The public `fundingCheck` flag only documents support for these checks. It never contains a balance, recipient, deposit or payment status.
+
+The pilot binds one settled report, its reservation, the sender, recipient, token, network, first nonce and 500 MOBYLAH amount to a private reference. The server checks the contract code and decimals and quotes gas at a shared block. A new block or fee estimate can change the unsigned transaction hash. Only a confirmed on-chain transaction can provide a payment receipt.
 
 Releasing the reservation or reaching its deadline invalidates the draft. No automatic transfer is available on the public network in this preview. A future payment requires a new, explicit permission. The public `firstPayout` field reports the service mode only.

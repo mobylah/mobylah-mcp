@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { describe, readStatus, checkOnly, rehearsal, preparation, firstPayout } from '../examples/payout-status/run.mjs'
+import { describe, readStatus, checkOnly, rehearsal, preparation, firstPayout, fundingCheck } from '../examples/payout-status/run.mjs'
 
 const manual = {
   status: 'ready', withdrawals: true, externalPayouts: true,
@@ -91,4 +91,18 @@ test('one private draft is never evidence of payment or authority to send', () =
     { payoutPilot: { ...check, transfersEnabled: true } }, { status: 'paused' }]) {
     assert.equal(firstPayout({ ...base, ...change }), 'unknown')
   }
+})
+test('funding mode is only a capability, independent of individual balances and payments', () => {
+  const data = { ...manual, firstPayout: 'check_only', preparationOnly: true, signatureCheck: true,
+    fundingCheck: 'balance_check_only', confirmations: 7,
+    payoutPilot: { mode: 'check_only', amount: 500, walletVerified: true, transfersEnabled: false } }
+  assert.equal(fundingCheck(data), 'balance check only')
+  assert.equal(describe(data), 'manual')
+  for (const change of [{ status: 'unavailable' }, { fundingCheck: 'funded' }, { fundingCheck: true },
+    { firstPayout: undefined }, { signatureCheck: false }, { confirmations: 1 }, { confirmations: '7' },
+    { automaticPayouts: true }, { manualApproval: false }, { payoutPilot: { ...data.payoutPilot, transfersEnabled: true } },
+    { payoutPilot: { ...data.payoutPilot, walletVerified: false } }, { preparationOnly: false }]) {
+    assert.equal(fundingCheck({ ...data, ...change }), 'unknown')
+  }
+  assert.equal(fundingCheck(null), 'unknown')
 })

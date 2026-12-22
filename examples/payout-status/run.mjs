@@ -37,6 +37,13 @@ export function firstPayout(data) {
   return 'check only'
 }
 
+// The public API can advertise a capability without disclosing any wallet activity.
+export function fundingCheck(data) {
+  if (firstPayout(data) !== 'check only' || data?.fundingCheck !== 'balance_check_only' ||
+      data.confirmations !== 7 || rehearsal(data) !== 'message verified') return 'unknown'
+  return 'balance check only'
+}
+
 async function snapshot(request = fetch) {
   const res = await request(url, {
     method: 'GET', redirect: 'error', credentials: 'omit', cache: 'no-store',
@@ -58,7 +65,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const data = args.length ? await snapshot() : {
     status: 'ready', withdrawals: true, externalPayouts: true, earningsOnly: true,
     automaticChecks: true, manualApproval: true, automaticPayouts: false,
-    firstPayout: 'check_only', preparationOnly: true, signatureCheck: true, payoutPilot: { mode: 'check_only', amount: 500, transfersEnabled: false, walletVerified: true }
+    fundingCheck: 'balance_check_only', confirmations: 7, firstPayout: 'check_only', preparationOnly: true, signatureCheck: true, payoutPilot: { mode: 'check_only', amount: 500, transfersEnabled: false, walletVerified: true }
   }
   const mode = describe(data)
   console.log(args.length ? 'Public service' : 'Offline example')
@@ -67,7 +74,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     automatic: 'The service reports automatic payouts for eligible requests.',
     unavailable: 'Cannot confirm an active payout method. Check Task balance.'
   }[mode])
-  if (firstPayout(data) === 'check only') {
+  if (fundingCheck(data) === 'balance check only') {
+    console.log('Private pilot · Seven-block balance check and repeat simulation for 500 MOBYLAH. Transfers disabled.')
+  } else if (firstPayout(data) === 'check only') {
     console.log('Private pilot · The 500 MOBYLAH draft cannot sign or send a transfer.')
   } else if (preparation(data) === 'hold only') {
     console.log('Private pilot · A 500 MOBYLAH hold cannot trigger a transfer.')
